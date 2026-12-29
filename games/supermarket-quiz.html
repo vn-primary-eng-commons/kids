@@ -249,26 +249,43 @@ let scores = [0,0,0,0];
 let muted = false;
 let currentCorrectLabel = '';  // Để lưu label đúng sau shuffle
 
-/* ========== ÂM THANH LOCAL TỪ FOLDER SOUND/ ========== */
+/* ========== ÂM THANH WEB AUDIO API FALLBACK (TRÁNH 404 KHI THIẾU FILE) ========== */
+function createQuizSfx(freq, duration = 0.15, type = 'sine') {
+  return {
+    currentTime: 0,
+    loop: false,
+    volume: 0.5,
+    preload: 'auto',
+    pause() {},
+    addEventListener() {},
+    play() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return Promise.resolve();
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(this.volume * 0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+        osc.onended = () => ctx.close().catch(() => {});
+      } catch (_) {}
+      return Promise.resolve();
+    }
+  };
+}
 const sounds = {
-  bg: new Audio("../sound/bg-music.mp3"),
-  buzz: new Audio("../sound/buzz.mp3"),
-  correct: new Audio("../sound/correct.wav"),
-  wrong: new Audio("../sound/wrong.wav"),
-  clap: new Audio("../sound/clap.wav")
+  bg: { currentTime: 0, loop: true, volume: 0.05, preload: 'auto', pause() {}, addEventListener() {}, play() { return Promise.resolve(); } },
+  buzz: createQuizSfx(440, 0.12, 'triangle'),
+  correct: createQuizSfx(660, 0.2, 'sine'),
+  wrong: createQuizSfx(220, 0.22, 'sawtooth'),
+  clap: createQuizSfx(523.25, 0.25, 'triangle')
 };
-sounds.bg.loop = true;
-sounds.bg.volume = 0.05;
-sounds.buzz.volume = 0.5;
-sounds.correct.volume = 0.7;
-sounds.wrong.volume = 0.5;
-sounds.clap.volume = 0.8;
-
-// Preload audio (bắt đầu load ngay, tránh delay khi reload)
-Object.values(sounds).forEach(sound => {
-  sound.preload = 'auto';
-  sound.addEventListener('error', (e) => console.log(`Audio error: ${sound.src} - File có thể thiếu trong folder sound/`));
-});
 
 /* elements */
 const wrap = document.getElementById('wrap');
