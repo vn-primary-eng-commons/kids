@@ -314,10 +314,10 @@
 
   <div id="fireworks"></div>
 
-<audio id="sndRoll" src="../images/games/treasure_hunt/sound/roll.mp3" preload="auto"></audio>
-<audio id="sndCorrect" src="../images/games/treasure_hunt/sound/correct.mp3" preload="auto"></audio>
-<audio id="sndWrong" src="../images/games/treasure_hunt/sound/wrong.mp3" preload="auto"></audio>
-<audio id="sndWin" src="../images/games/treasure_hunt/sound/win.mp3" preload="auto"></audio>
+<audio id="sndRoll" preload="none"></audio>
+<audio id="sndCorrect" preload="none"></audio>
+<audio id="sndWrong" preload="none"></audio>
+<audio id="sndWin" preload="none"></audio>
 
 <script src="../js/core/game-bridge.js"></script>
 <script>
@@ -358,10 +358,34 @@ const wordBank = document.getElementById("wordBank");
 const answerArea = document.getElementById("answerArea");
 const submitRearrangeBtn = document.getElementById("submitRearrangeBtn");
 
-const sndRoll = document.getElementById("sndRoll");
-const sndCorrect = document.getElementById("sndCorrect");
-const sndWrong = document.getElementById("sndWrong");
-const sndWin = document.getElementById("sndWin");
+const createRaceSfx = (freq, dur, type = "sine") => ({
+  currentTime: 0,
+  volume: 0.5,
+  pause() {},
+  play() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return Promise.resolve();
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+      osc.onended = () => ctx.close().catch(() => {});
+    } catch (_) {}
+    return Promise.resolve();
+  }
+});
+const sndRoll = createRaceSfx(320, 0.14, "triangle");
+const sndCorrect = createRaceSfx(660, 0.18, "sine");
+const sndWrong = createRaceSfx(220, 0.2, "sawtooth");
+const sndWin = createRaceSfx(784, 0.3, "triangle");
 
 function attachMediaGuards() {
   [cat, mouse, turnIcon, diceImg].forEach((img) => {
@@ -377,10 +401,7 @@ function initAssets() {
   mouse.src = ASSETS.mouse;
   turnIcon.src = ASSETS.mouse;
   diceImg.src = ASSETS.dice(1);
-  sndRoll.src = ASSETS.audio.roll;
-  sndCorrect.src = ASSETS.audio.correct;
-  sndWrong.src = ASSETS.audio.wrong;
-  sndWin.src = ASSETS.audio.win;
+  // Audio SFX dùng Web Audio API fallback (tránh 404 khi thiếu file)
   attachMediaGuards();
 }
 
