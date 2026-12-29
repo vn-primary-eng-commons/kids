@@ -5,12 +5,13 @@ import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10
 
 // Thay bằng thông tin thật lấy từ Firebase Console -> Project settings
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAHOVPh1na64nPVRgWNSkSlItkpQS2Bi2c",
+  authDomain: "kids-c9373.firebaseapp.com",
+  projectId: "kids-c9373",
+  storageBucket: "kids-c9373.firebasestorage.app",
+  messagingSenderId: "862800115482",
+  appId: "1:862800115482:web:f80d3292c9b20ab0d35ea3",
+  measurementId: "G-WELLM9S5DC"
 };
 
 export const app = initializeApp(firebaseConfig);

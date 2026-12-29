@@ -35,7 +35,15 @@
     import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const firebaseConfig = { /* Dán cấu hình Firebase của bạn */ };
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHOVPh1na64nPVRgWNSkSlItkpQS2Bi2c",
+      authDomain: "kids-c9373.firebaseapp.com",
+      projectId: "kids-c9373",
+      storageBucket: "kids-c9373.firebasestorage.app",
+      messagingSenderId: "862800115482",
+      appId: "1:862800115482:web:f80d3292c9b20ab0d35ea3",
+      measurementId: "G-WELLM9S5DC"
+    };
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
