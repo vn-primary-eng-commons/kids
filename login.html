@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập &amp; Đăng ký – Global Success Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --accent: #4f46e5;
+      --ok: #10b981;
+      --err: #dc2626;
+      --bg: #eef6ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #eef2ff 50%, #f0fdf4 100%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: var(--text);
+    }
+    .card {
+      width: min(470px, 100%);
+      background: var(--card);
+      border: 1.5px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .brand p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .env-warn {
+      display: none;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    }
+    .form-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-pane.active {
+      display: flex;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      border-color: var(--primary);
+    }
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary {
+      background: linear-gradient(125deg, var(--primary), var(--accent));
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .row-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .text-link {
+      color: var(--primary);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .text-link:hover { text-decoration: underline; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+      line-height: 1.45;
+    }
+    .msg.show { display: block; }
+    .msg.ok { background: #dcfce7; color: #166534; }
+    .msg.err { background: #fee2e2; color: #991b1b; }
+    .divider {
+      border: none;
+      border-top: 1.5px solid #e2e8f0;
+      margin: 20px 0 16px;
+    }
+    .activate-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-link {
+      margin-top: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <h1>Global Success Online</h1>
+      <p>Đăng nhập hoặc tạo tài khoản học tập</p>
+    </div>
+
+    <div class="env-warn" id="envWarn">
+      ⚠️ Bạn đang mở file trực tiếp từ ổ đĩa (<code>file://</code>). Để thử đăng nhập/đăng ký Firebase thật, hãy chạy qua <b>Live Server (http://localhost)</b> hoặc đẩy lên <b>GitHub Pages</b>.
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabLogin">Đăng nhập</button>
+      <button type="button" class="tab-btn" id="tabRegister">Đăng ký</button>
+    </div>
+
+    <!-- FORM ĐĂNG NHẬP -->
+    <form class="form-pane active" id="loginForm">
+      <div>
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="ten@gmail.com" autocomplete="email" required />
+      </div>
+      <div>
+        <label for="loginPassword">Mật khẩu</label>
+        <div class="input-wrap">
+          <input id="loginPassword" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required />
+          <button type="button" class="toggle-pw" data-target="loginPassword" title="Hiện/ẩn mật khẩu">👁️</button>
+        </div>
+      </div>
+      <div class="row-link">
+        <span style="color:#64748b;">Chưa có tài khoản? <button type="button" class="text-link" id="goRegister">Đăng ký ngay</button></span>
+        <button type="button" class="text-link" id="forgotBtn">Quên mật khẩu?</button>
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Đăng nhập</button>
+    </form>
+
+    <!-- FORM ĐĂNG KÝ -->
+    <form class="form-pane" id="registerForm">
+      <div>
+        <label for="regName">Họ và tên</label>
+        <input id="regName" type="text" placeholder="Ví dụ: Nguyễn Minh An" required />
+      </div>
+      <div>
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" placeholder="ten@gmail.com" autocomplete="email" required />
+      </div>
+      <div>
+        <label for="regPassword">Mật khẩu (ít nhất 6 ký tự)</label>
+        <div class="input-wrap">
+          <input id="regPassword" type="password" placeholder="Tạo mật khẩu" autocomplete="new-password" minlength="6" required />
+          <button type="button" class="toggle-pw" data-target="regPassword" title="Hiện/ẩn mật khẩu">👁️</button>
+        </div>
+      </div>
+      <div>
+        <label for="regPassword2">Nhập lại mật khẩu</label>
+        <div class="input-wrap">
+          <input id="regPassword2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" minlength="6" required />
+          <button type="button" class="toggle-pw" data-target="regPassword2" title="Hiện/ẩn mật khẩu">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="regSubmitBtn">Tạo tài khoản</button>
+      <div class="row-link" style="justify-content:center;">
+        <span style="color:#64748b;">Đã có tài khoản? <button type="button" class="text-link" id="goLogin">Đăng nhập</button></span>
+      </div>
+    </form>
+
+    <div class="msg" id="msgBox"></div>
+
+    <hr class="divider" />
+
+    <!-- KÍCH HOẠT GIÁO VIÊN -->
+    <div class="activate-box">
+      <label for="codeInput">Mã kích hoạt giáo viên (mở khóa Game Studio)</label>
+      <input id="codeInput" type="text" placeholder="VD: GV-MHOA-2026" />
+      <button type="button" class="btn btn-secondary" id="activateBtn">Kích hoạt quyền Game Studio</button>
+    </div>
+
+    <div class="footer-link">
+      <a href="index.html" class="text-link">← Về trang chính</a>
+    </div>
+  </div>
+
+  <script>
+    // Cảnh báo khi mở bằng file://
+    if (location.protocol === "file:") {
+      document.getElementById("envWarn").style.display = "block";
+    }
+
+    // Chuyển tab Đăng nhập / Đăng ký
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const msgBox = document.getElementById("msgBox");
+
+    function showMsg(text, type = "ok") {
+      msgBox.textContent = text;
+      msgBox.className = "msg show " + type;
+    }
+
+    function switchTab(mode) {
+      const isLogin = mode === "login";
+      tabLogin.classList.toggle("active", isLogin);
+      tabRegister.classList.toggle("active", !isLogin);
+      loginForm.classList.toggle("active", isLogin);
+      registerForm.classList.toggle("active", !isLogin);
+      msgBox.className = "msg";
+    }
+
+    tabLogin.onclick = () => switchTab("login");
+    tabRegister.onclick = () => switchTab("register");
+    document.getElementById("goRegister").onclick = () => switchTab("register");
+    document.getElementById("goLogin").onclick = () => switchTab("login");
+
+    // Hiện / ẩn mật khẩu
+    document.querySelectorAll(".toggle-pw").forEach((btn) => {
+      btn.onclick = () => {
+        const inp = document.getElementById(btn.dataset.target);
+        if (!inp) return;
+        const show = inp.type === "password";
+        inp.type = show ? "text" : "password";
+        btn.textContent = show ? "🙈" : "👁️";
+      };
+    });
+
+    window.showAuthMsg = showMsg;
+  </script>
+
+  <script type="module">
+    import { auth, db, app } from "./js/core/firebase-auth.js";
+    import {
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
+
+    const functions = getFunctions(app, "asia-southeast1");
+
+    function viError(err) {
+      const code = err?.code || "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found")
+        return "Sai email hoặc mật khẩu.";
+      if (code === "auth/email-already-in-use")
+        return "Email này đã được đăng ký rồi. Bạn hãy chuyển sang tab Đăng nhập.";
+      if (code === "auth/weak-password")
+        return "Mật khẩu quá yếu (cần ít nhất 6 ký tự).";
+      if (code === "auth/invalid-email")
+        return "Email không đúng định dạng.";
+      return err?.message || "Đã xảy ra lỗi. Vui lòng thử lại.";
+    }
+
+    // Đăng nhập
+    document.getElementById("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.showAuthMsg("Đăng nhập thành công! Đang chuyển về trang chính...", "ok");
+        setTimeout(() => (location.href = "index.html"), 700);
+      } catch (err) {
+        window.showAuthMsg(viError(err), "err");
+      }
+    };
+
+    // Đăng ký
+    document.getElementById("registerForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pw = document.getElementById("regPassword").value;
+      const pw2 = document.getElementById("regPassword2").value;
+
+      if (pw !== pw2) {
+        window.showAuthMsg("Hai lần nhập mật khẩu chưa khớp nhau.", "err");
+        return;
+      }
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pw);
+        if (name) await updateProfile(cred.user, { displayName: name });
+        await setDoc(doc(db, "users", cred.user.uid), {
+          email,
+          displayName: name || email.split("@")[0],
+          role: "student",
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+        window.showAuthMsg("Tạo tài khoản thành công! Đang chuyển về trang chính...", "ok");
+        setTimeout(() => (location.href = "index.html"), 800);
+      } catch (err) {
+        window.showAuthMsg(viError(err), "err");
+      }
+    };
+
+    // Quên mật khẩu
+    document.getElementById("forgotBtn").onclick = async () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        window.showAuthMsg("Vui lòng nhập email ở ô phía trên trước khi bấm Quên mật khẩu.", "err");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        window.showAuthMsg("Đã gửi email đặt lại mật khẩu tới " + email + ".", "ok");
+      } catch (err) {
+        window.showAuthMsg(viError(err), "err");
+      }
+    };
+
+    // Kích hoạt quyền giáo viên
+    document.getElementById("activateBtn").onclick = async () => {
+      const code = document.getElementById("codeInput").value.trim().toUpperCase();
+      if (!code) {
+        window.showAuthMsg("Vui lòng nhập mã kích hoạt giáo viên.", "err");
+        return;
+      }
+      try {
+        const redeem = httpsCallable(functions, "redeemTeacherCode");
+        const res = await redeem({ code });
+        window.showAuthMsg(res.data?.message || "Đã kích hoạt quyền giáo viên!", "ok");
+      } catch (err) {
+        window.showAuthMsg(err?.message || "Không kích hoạt được mã.", "err");
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Success Online - Tiếng Anh Tiểu Học</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body id="main-body">
+
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="bg-blob b1"></div>
+        <div class="bg-blob b2"></div>
+        <div class="bg-blob b3"></div>
+        <span class="floating-glyph g1">ABC</span>
+        <span class="floating-glyph g2">⭐</span>
+        <span class="floating-glyph g3">🎧</span>
+        <span class="floating-glyph g4">🚀</span>
+        <span class="floating-glyph g5">📚</span>
+    </div>
+
+    <header>
+        <div class="logo-wrap">
+            <div class="hero-mascot" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+                    <circle cx="32" cy="34" r="22" fill="#FEF08A" stroke="#FFFFFF" stroke-width="3"/>
+                    <circle cx="24" cy="31" r="3.2" fill="#0F172A"/>
+                    <circle cx="40" cy="31" r="3.2" fill="#0F172A"/>
+                    <path d="M24 41C26.5 44.5 37.5 44.5 40 41" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M16 18L32 9L48 18L32 25L16 18Z" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M48 18V27" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="logo">
+                <h1>Global Success Online</h1>
+                <p>Học tập thông minh - Kết nối thành công</p>
+                <div class="header-tags">
+                    <span class="header-chip">🎯 Global Success 1–5</span>
+                    <span class="header-chip">🔊 Audio chuẩn</span>
+                    <span class="header-chip">🎮 Tương tác 4 kỹ năng</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="teacher-menu" id="teacher-menu">
+                <button type="button" class="teacher-menu-btn" id="teacherMenuBtn" aria-expanded="false" aria-haspopup="true" aria-controls="teacherMenuPopover">
+                    <span class="teacher-btn-icon" aria-hidden="true">👩‍🏫</span>
+                    <span>Dành cho giáo viên</span>
+                    <span class="teacher-caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="teacher-popover" id="teacherMenuPopover" role="menu" hidden>
+                    <a href="classroom.html" class="teacher-popover-item" role="menuitem">
+                        <span class="teacher-item-icon" aria-hidden="true">🐣</span>
+                        <span class="teacher-item-text">
+                            <strong>Quản lý lớp học</strong>
+                            <small>Điểm cộng, thú cưng &amp; danh sách lớp</small>
+                        </span>
+                    </a>
+                    <a href="studio.html" class="teacher-popover-item" role="menuitem">
+                        <span class="teacher-item-icon" aria-hidden="true">🎨</span>
+                        <span class="teacher-item-text">
+                            <strong>Game Studio</strong>
+                            <small>Soạn câu hỏi &amp; bộ từ vựng tương tác</small>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <div id="auth-nav" class="auth-nav-group">
+                <a href="login.html?tab=register" id="nav-register-btn" class="auth-btn auth-btn-register">Đăng ký</a>
+                <a href="login.html?tab=login" id="nav-login-btn" class="auth-btn auth-btn-login">Đăng nhập</a>
+                <a href="admin.html" id="nav-admin-btn" class="auth-btn auth-btn-admin" style="display:none;">Admin</a>
+            </div>
+
+            <div id="calendar-widget">
+                <div class="cal-header" id="cal-month">THÁNG 12</div>
+                <div class="cal-body">
+                    <span class="cal-date" id="cal-day">28</span>
+                    <span class="cal-year" id="cal-year">2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-links" id="nav-links-list"></ul>
+    </nav>
+
+    <section class="gs-games-bar" id="gs-games-bar" aria-label="Kho Mini-Game Global Success">
+        <div class="gs-games-head">
+            <div>
+                <strong>🎮 Kho Mini-Game (12 trò chơi)</strong>
+                <span>Bấm mở trực tiếp trong khung lớp học • Tự động truyền Unit &amp; Khối</span>
+            </div>
+            <div class="gs-games-actions">
+                <button type="button" class="gs-quick-btn" data-game-src="games/bingo.html" data-game-title="Ocean Bingo">🫧 Bingo</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/parachute_word_drop.html" data-game-title="Parachute Word Drop">🪂 Parachute</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/baamboozle-board.html" data-game-title="Baamboozle Board">🎲 Baamboozle</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/treasure-hunt.html" data-game-title="Treasure Hunt">🗺️ Treasure Hunt</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/memory-match.html" data-game-title="Memory Match">🃏 Memory Match</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/music-box.html" data-game-title="Music Box">🎵 Music Box</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/race-game.html" data-game-title="Race Game">🏎️ Race Game</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/supermarket-quiz.html" data-game-title="Supermarket Quiz">🛒 Supermarket Quiz</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/crossword.html" data-game-title="Crossword">🧩 Crossword</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/duck-race.html" data-game-title="Duck Race">🦆 Duck Race</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/hangman.html" data-game-title="Hangman">🪢 Hangman</button>
+                <button type="button" class="gs-quick-btn" data-game-src="games/tug-of-war.html" data-game-title="Tug of War">🪢 Tug of War</button>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .gs-games-bar {
+            max-width: 1320px;
+            margin: 10px auto 0;
+            padding: 10px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+        }
+        .gs-games-head {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .gs-games-head > div:first-child {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.92rem;
+            color: #0f172a;
+        }
+        .gs-games-head span { color: #475569; font-weight: 600; font-size: 0.82rem; }
+        .gs-games-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .gs-quick-btn {
+            border: 1.5px solid #bae6fd;
+            background: #f0f9ff;
+            color: #0369a1;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.15s ease;
+        }
+        .gs-quick-btn:hover { background: #0284c7; color: #fff; border-color: #0284c7; transform: translateY(-1px); }
+        @media print { .gs-games-bar { display: none !important; } }
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+    
+        .unit-grid .unit-card.review-unit-card {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+    </style>
+
+    <main id="app-content"></main>
+
+    <div id="game-picker-modal" class="custom-modal">
+        <div class="selector-box" style="border-color:#6366f1;">
+            <div class="selector-header">
+                <h2 id="game-picker-title">🎮 Chọn Mini-Game Luyện Tập</h2>
+            </div>
+            <button type="button" class="modal-close-btn" id="closeGamePickerBtn" title="Đóng">×</button>
+            <p id="game-picker-subtitle" style="color:#475569; margin-bottom:14px; font-weight:600;"></p>
+            <div class="game-hub-grid" id="game-picker-grid"></div>
+        </div>
+    </div>
+
+    <div id="exercise-overlay">
+        <div class="overlay-controls">
+            <button type="button" class="ctrl-btn back-btn" id="backExerciseBtn">← Quay lại / Thoát</button>
+            <button type="button" class="ctrl-btn" id="fs-btn">⛶ Toàn màn hình</button>
+            <button type="button" class="ctrl-btn close-btn" id="closeExerciseBtn" title="Đóng">×</button>
+        </div>
+        <div class="modal-container">
+            <iframe id="exercise-frame" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script src="js/data/game-registry.js"></script>
+    <script src="js/data/grade5/unit0_starter.js"></script>
+    <script src="js/data/grade5/unit1.js"></script>
+    <script src="js/data/grade5/unit2.js"></script>
+    <script src="js/data/grade5/unit3.js"></script>
+    <script src="js/data/grade5/unit4.js"></script>
+    <script src="js/data/grade5/unit5.js"></script>
+    <script src="js/data/grade5/unit6.js"></script>
+    <script src="js/data/grade5/unit7.js"></script>
+    <script src="js/data/grade5/unit8.js"></script>
+    <script src="js/data/grade5/unit9.js"></script>
+    <script src="js/data/grade5/unit10.js"></script>
+    <script src="js/data/grade5/unit11.js"></script>
+    <script src="js/data/grade5/unit12.js"></script>
+    <script src="js/data/grade5/unit13.js"></script>
+    <script src="js/data/grade5/unit14.js"></script>
+    <script src="js/data/grade5/unit15.js"></script>
+    <script src="js/data/grade5/unit16.js"></script>
+    <script src="js/data/grade5/unit17.js"></script>
+    <script src="js/data/grade5/unit18.js"></script>
+    <script src="js/data/grade5/unit19.js"></script>
+    <script src="js/data/grade5/unit20.js"></script>
+    <script src="js/core/game-bridge.js"></script>
+    <script src="js/app.js"></script>
+
+    <script type="module">
+        if (window.location.protocol !== "file:") {
+            try {
+                const { watchAuthUI, auth } = await import("./js/core/firebase-auth.js");
+                const { signOut } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+
+                const registerBtn = document.getElementById("nav-register-btn");
+                const loginBtn = document.getElementById("nav-login-btn");
+                const adminBtn = document.getElementById("nav-admin-btn");
+
+                watchAuthUI(({ user, role }) => {
+                    if (!user) {
+                        if (registerBtn) registerBtn.style.display = "inline-flex";
+                        if (loginBtn) {
+                            loginBtn.textContent = "Đăng nhập";
+                            loginBtn.href = "login.html?tab=login";
+                            loginBtn.onclick = null;
+                        }
+                        if (adminBtn) adminBtn.style.display = "none";
+                        return;
+                    }
+                    if (registerBtn) registerBtn.style.display = "none";
+                    if (loginBtn) {
+                        loginBtn.textContent = "Đăng xuất";
+                        loginBtn.href = "javascript:void(0)";
+                        loginBtn.onclick = () => signOut(auth).then(() => location.reload());
+                    }
+                    if (adminBtn) adminBtn.style.display = (role === "admin") ? "inline-flex" : "none";
+                });
+            } catch (_) {}
+        }
+    </script>
+
+    <script>
+        (function () {
+            const GAMES_CATALOG = [
+                { id: "bingo", title: "Ocean Bingo", icon: "🫧", src: "games/bingo.html", desc: "Săn từ vựng đại dương, gọi từ tự động & in phiếu A4" },
+                { id: "parachute", title: "Parachute Word Drop", icon: "🪂", src: "games/parachute_word_drop.html", desc: "Đoán từ trước khi dù hạ cánh" },
+                { id: "baamboozle", title: "Baamboozle Board", icon: "🎲", src: "games/baamboozle-board.html", desc: "Bảng câu hỏi chia đội cho lớp học" },
+                { id: "treasure-hunt", title: "Treasure Hunt", icon: "🗺️", src: "games/treasure-hunt.html", desc: "Truy tìm kho báu theo Unit" },
+                { id: "memory-match", title: "Memory Match", icon: "🃏", src: "games/memory-match.html", desc: "Lật thẻ ghép từ & nghĩa" },
+                { id: "music-box", title: "Music Box", icon: "🎵", src: "games/music-box.html", desc: "Nghe & phản xạ từ vựng" },
+                { id: "race-game", title: "Race Game", icon: "🏎️", src: "games/race-game.html", desc: "Đua xe trả lời trắc nghiệm" },
+                { id: "supermarket-quiz", title: "Supermarket Quiz", icon: "🛒", src: "games/supermarket-quiz.html", desc: "Siêu thị từ vựng & tình huống" },
+                { id: "crossword", title: "Crossword", icon: "🧩", src: "games/crossword.html", desc: "Ô chữ ôn tập ngữ âm & từ vựng" },
+                { id: "duck-race", title: "Duck Race", icon: "🦆", src: "games/duck-race.html", desc: "Đua vịt tương tác trên TV lớp" },
+                { id: "hangman", title: "Hangman", icon: "🪢", src: "games/hangman.html", desc: "Đoán chữ cái theo chủ đề" },
+                { id: "tug-of-war", title: "Tug of War", icon: "🪢", src: "games/tug-of-war.html", desc: "Kéo co kiến thức 2 đội" }
+            ];
+
+            window.GS_GAMES_CATALOG = GAMES_CATALOG;
+
+            function openGameInOverlay(src, title) {
+                const overlay = document.getElementById("exercise-overlay");
+                const frame = document.getElementById("exercise-frame");
+                if (!overlay || !frame) {
+                    window.location.href = src;
+                    return;
+                }
+                const params = new URLSearchParams(window.location.search);
+                const url = new URL(src, window.location.href);
+                if (params.get("grade")) url.searchParams.set("grade", params.get("grade"));
+                if (params.get("unit")) url.searchParams.set("unit", params.get("unit"));
+                frame.src = url.toString();
+                overlay.classList.add("open");
+                overlay.style.display = "flex";
+                document.title = title ? `${title} - Global Success Online` : "Global Success Online";
+            }
+
+                        function hydrateGamePicker() {
+                const grid = document.getElementById("game-picker-grid");
+                if (!grid) return;
+                grid.innerHTML = GAMES_CATALOG.map((g) => `
+                    <button type="button" class="game-hub-card" data-src="${g.src}" data-title="${g.title}" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid #cbd5e1;background:#f8fafc;cursor:pointer;">
+                        <span style="font-size:1.25rem;">${g.icon} <strong>${g.title}</strong></span>
+                        <small style="color:#475569;font-weight:600;">${g.desc}</small>
+                    </button>
+                `).join("");
+                grid.querySelectorAll(".game-hub-card").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const modal = document.getElementById("game-picker-modal");
+                        if (modal) modal.classList.remove("open");
+                        openGameInOverlay(btn.dataset.src, btn.dataset.title);
+                    });
+                });
+            }
+
+            document.querySelectorAll(".gs-quick-btn").forEach((btn) => {
+                btn.addEventListener("click", () => openGameInOverlay(btn.dataset.gameSrc, btn.dataset.gameTitle));
+            });
+
+            const closePickerBtn = document.getElementById("closeGamePickerBtn");
+            if (closePickerBtn) {
+                closePickerBtn.addEventListener("click", () => {
+                    const modal = document.getElementById("game-picker-modal");
+                    if (modal) modal.classList.remove("open");
+                });
+            }
+
+            const closeOverlay = () => {
+                const overlay = document.getElementById("exercise-overlay");
+                const frame = document.getElementById("exercise-frame");
+                if (frame) frame.src = "";
+                if (overlay) {
+                    overlay.classList.remove("open");
+                    overlay.style.display = "none";
+                }
+                document.title = "Global Success Online - Tiếng Anh Tiểu Học";
+            };
+            ["backExerciseBtn", "closeExerciseBtn"].forEach((id) => {
+                const b = document.getElementById(id);
+                if (b) b.addEventListener("click", closeOverlay);
+            });
+
+            const fsBtn = document.getElementById("fs-btn");
+            if (fsBtn) {
+                fsBtn.addEventListener("click", () => {
+                    const frame = document.getElementById("exercise-frame");
+                    const target = frame || document.documentElement;
+                    if (!document.fullscreenElement) target.requestFullscreen?.().catch(() => {});
+                    else document.exitFullscreen?.().catch(() => {});
+                });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                
+                hydrateGamePicker();
+            });
+            })();
+    </script>
+</body>
+</html>

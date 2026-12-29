@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicbox-Passing The Ball Game(Anh Nguyen)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            background-image: linear-gradient(135deg, #1a1a1a 0%, #2d1b69 50%, #0f0f23 100%);
+        }
+        #jukebox {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-image: url('https://www.rock-ola.com/cdn/shop/products/Vinyl45onbackground_2048x2048.jpg?v=1592470734');
+            background-size: 50% auto;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 0;
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px;
+            box-sizing: border-box;
+        }
+        #disc {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #000 0deg, #000 90deg, #333 90deg, #333 180deg, #000 180deg, #000 270deg, #333 270deg, #333 360deg);
+            border: 10px solid #666;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+        #disc.spinning {
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        #lever {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100px; /* Shorter and smoother */
+            background: linear-gradient(to bottom, #2c1810 0%, #1a0f07 100%);
+            border-radius: 4px 4px 0 0;
+            transition: transform 0.3s ease-in-out; /* Smoother */
+            z-index: 15;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5), inset 1px 0 2px rgba(255,255,255,0.1);
+        }
+        #lever.engaged {
+            transform: translateX(-50%) rotate(-15deg) translateY(-20px);
+            background: linear-gradient(to bottom, #3a2414 0%, #281a0e 100%);
+        }
+        .lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            background: radial-gradient(circle, rgba(255,0,0,0.3) 0%, transparent 70%);
+        }
+        .lights.on {
+            opacity: 1;
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: inset 0 0 20px rgba(255,0,0,0.5), 0 0 50px rgba(255,107,53,0.3); }
+            to { box-shadow: inset 0 0 40px rgba(0,255,0,0.5), 0 0 50px rgba(0,255,0,0.3); }
+        }
+        .song-buttons {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: auto;
+            padding: 40px 0;
+            position: relative; /* For ball passing */
+        }
+        .song-btn {
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(145deg, #ff6b35, #f7931e);
+            color: white;
+            border: none;
+            border-radius: 35px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 20px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.2),
+                0 5px 0 #e55a2b;
+            transition: all 0.2s ease;
+            transform: translateY(0);
+        }
+        .song-btn:hover {
+            background: linear-gradient(145deg, #e55a2b, #d94f1a);
+            box-shadow: 
+                0 14px 28px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.3),
+                0 7px 0 #d94f1a;
+            transform: translateY(-3px);
+        }
+        .song-btn:active {
+            transform: translateY(3px);
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                0 2px 0 #d94f1a;
+            background: linear-gradient(145deg, #d94f1a, #c43e15);
+        }
+        .song-btn.highlight {
+            animation: highlight-pulse 0.5s ease-in-out;
+            background: linear-gradient(145deg, #ffd700, #ffed4e);
+            color: #333;
+            box-shadow: 
+                0 10px 20px rgba(255,215,0,0.4),
+                inset 0 1px 0 rgba(0,0,0,0.1),
+                0 5px 0 #e6c200;
+        }
+        @keyframes highlight-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.7); }
+            70% { box-shadow: 0 0 0 30px rgba(255,215,0,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,215,0,0); }
+        }
+        /* Passing Ball Effect */
+        .ball {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%);
+            border-radius: 50%;
+            z-index: 25;
+            animation: passBall 1s ease-in-out forwards;
+            display: none;
+        }
+        @keyframes passBall {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+        /* Flying Notes Effect - Multi-Direction, More Variety */
+        .note {
+            position: absolute;
+            font-size: 28px; /* Larger for visibility */
+            pointer-events: none;
+            z-index: 20;
+            animation: flyMulti 2.5s linear forwards; /* Multi-direction animation */
+            left: 50%; /* Start from center (jukebox/disc area) */
+            top: 50%; /* Start from middle of jukebox */
+            text-shadow: 0 0 10px currentColor; /* Glow effect based on color */
+        }
+        @keyframes flyMulti {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 0) scale(0.5) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(1) rotate(0deg);
+            }
+            90% {
+                opacity: 1;
+                transform: translate(var(--x-offset, 0px), var(--y-offset, -200px)) scale(1) rotate(var(--rotation, 360deg));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--x-offset, 0px), var(--y-offset, -250px)) scale(0.5) rotate(var(--rotation, 360deg));
+            }
+        }
+        /* Volume Slider */
+        #volume-control {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 240px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: #fff;
+            font-weight: 700;
+            z-index: 25;
+        }
+        #volume-slider {
+            flex: 1;
+            height: 8px;
+            background: #555;
+            border-radius: 5px;
+            outline: none;
+        }
+        #mbBackBtn {
+            position: fixed; top: 12px; left: 12px; z-index: 60;
+            padding: 10px 16px; border-radius: 12px; border: none;
+            background: #dc2626; color: #fff; font-weight: 800; font-size: 16px;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        #mbQuestionModal {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+            z-index: 80; align-items: center; justify-content: center; padding: 20px;
+        }
+        #mbQuestionModal.open { display: flex; }
+        #mbQuestionCard {
+            background: #fff; color: #0f172a; border-radius: 26px; padding: 26px;
+            width: 100%; max-width: 720px; border: 4px solid #ff6b35;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.35); text-align: center;
+        }
+        #mbQuestionCard img { max-height: 180px; border-radius: 14px; margin: 10px auto; display: none; }
+        #mbQText { font-size: 1.65rem; font-weight: 800; margin: 10px 0 16px; }
+        #mbQOpts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .mb-opt-btn {
+            padding: 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+            background: #f8fafc; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+        }
+        .mb-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+        .mb-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+        #mbQAnswer { font-size: 1.25rem; font-weight: 800; color: #0284c7; margin: 8px 0 14px; min-height: 1.4em; }
+        .mb-q-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .mb-q-actions button {
+            padding: 10px 20px; border-radius: 12px; border: none; font-weight: 800;
+            font-size: 1rem; cursor: pointer; color: #fff; background: #0284c7;
+        }
+        #volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #ff6b35;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff6b35;
+            transition: box-shadow 0.2s;
+        }
+        #volume-slider:hover::-webkit-slider-thumb {
+            box-shadow: 0 0 20px #ff6b35;
+        }
+        /* Progress Bar */
+        #progress-bar {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            overflow: hidden;
+            z-index: 20;
+        }
+        #progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b35, #ffd700);
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 3px;
+        }
+        #status {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #ff6b35;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            max-width: 90vw;
+            z-index: 20;
+        }
+        h1 {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 40px;
+            margin: 0;
+            z-index: 20;
+        }
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .song-btn { width: 150px; height: 50px; font-size: 14px; }
+            #disc { width: 150px; height: 150px; }
+            #lever { height: 70px; }
+            .note { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <button type="button" id="mbBackBtn">← Quay lại / Thoát</button>
+    <h1 id="mbTitle">Musicbox-Passing The Ball Game(Anh Nguyen)</h1>
+    <div id="jukebox">
+        <div id="lever"></div>
+        <div id="disc"></div>
+        <div class="lights" id="lights"></div>
+        <div class="song-buttons">
+            <button class="song-btn" data-song="1">Song 1: Cheerful</button>
+            <button class="song-btn" data-song="2">Song 2: Melancholy</button>
+            <button class="song-btn" data-song="3">Song 3: Dance</button>
+            <button class="song-btn" data-song="4">Song 4: Romantic</button>
+        </div>
+        <div id="volume-control">
+            <label for="volume-slider">Volume</label>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" orient="vertical">
+        </div>
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+    </div>
+    <div id="status">Select a song to play! Pass the ball to start.</div>
+
+    <div id="mbQuestionModal">
+        <div id="mbQuestionCard">
+            <div style="font-size:1.1rem; font-weight:800; color:#ea580c;">🎯 Câu hỏi dành cho người giữ bóng!</div>
+            <img id="mbQImg" alt="Question illustration" />
+            <div id="mbQText"></div>
+            <div id="mbQOpts"></div>
+            <div id="mbQAnswer"></div>
+            <div class="mb-q-actions">
+                <button type="button" id="mbAudioBtn" style="display:none; background:#10b981;">🔊 Nghe âm thanh</button>
+                <button type="button" id="mbRevealBtn" style="background:#f59e0b; color:#0f172a;">👁️ Hiện đáp án</button>
+                <button type="button" id="mbCloseQBtn" style="background:#4f46e5;">Tiếp tục chuyền bóng ▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/core/game-bridge.js"></script>
+    <script>
+        // Audio elements with fallback
+        let audioContext;
+        const audioElements = {};
+        const notes = { 'C': 261.63, 'D': 293.66, 'E': 329.63, 'F': 349.23, 'G': 392.00, 'A': 440.00, 'B': 493.88, 'C5': 523.25 };
+        const melodies = { 1: ['C','E','G'], 2: ['A','F','D'], 3: ['G','B'], 4: ['E','G','B'] };
+        ['1', '2', '3', '4'].forEach(id => {
+            audioElements[id] = new Audio(`sound/sound${id}.mp3`);
+            audioElements[id].loop = false;
+            audioElements[id].volume = 0.5;
+        });
+
+        // Game elements
+        let isPlaying = false;
+        let stopTimeout;
+        let currentAudio;
+        let currentInterval;
+        let noteInterval; // For flying notes
+        const disc = document.getElementById('disc');
+        const lever = document.getElementById('lever');
+        const lights = document.getElementById('lights');
+        const status = document.getElementById('status');
+        const volumeSlider = document.getElementById('volume-slider');
+        const progressFill = document.getElementById('progress-fill');
+        const jukebox = document.getElementById('jukebox');
+
+        // Volume control
+        volumeSlider.addEventListener('input', (e) => {
+            const vol = e.target.value / 100;
+            ['1', '2', '3', '4'].forEach(id => audioElements[id].volume = vol);
+            if (currentAudio) currentAudio.volume = vol;
+        });
+
+        // Flying notes effect - Multi-Direction, More Variety
+        const noteSymbols = ['♪', '♫', '♬', '♩', '♪', '♬', '♫']; // More variety
+        const noteColors = ['#FFD700', '#FF69B4', '#00FF7F', '#9370DB', '#FF4500', '#00BFFF', '#FF1493']; // More rainbow colors
+
+        function createNote() {
+            const note = document.createElement('div');
+            note.className = 'note';
+            note.textContent = noteSymbols[Math.floor(Math.random() * noteSymbols.length)]; // Random symbol
+            note.style.color = noteColors[Math.floor(Math.random() * noteColors.length)]; // Random color
+            note.style.left = (Math.random() * 80 + 10) + '%'; // Random horizontal start (avoid edges)
+            // Multi-direction: Random x/y offset for various directions
+            const angle = Math.random() * 2 * Math.PI; // Random angle 0-360deg
+            const distance = Math.random() * 300 + 150; // Random distance 150-450px
+            const xOffset = Math.cos(angle) * distance;
+            const yOffset = Math.sin(angle) * distance;
+            note.style.setProperty('--x-offset', xOffset + 'px');
+            note.style.setProperty('--y-offset', yOffset + 'px');
+            note.style.setProperty('--rotation', (Math.random() * 720 + 360) + 'deg'); // 360-1080deg random spin
+            jukebox.appendChild(note);
+            setTimeout(() => note.remove(), 2500); // Clean up after animation
+        }
+
+        function startNotes() {
+            noteInterval = setInterval(createNote, 250); // Even more frequent (every 250ms for denser, multi-dir effect)
+        }
+
+        function stopNotes() {
+            if (noteInterval) clearInterval(noteInterval);
+        }
+
+        // Fallback melody player
+        function playFallbackMelody(melody) {
+            if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            let idx = 0;
+            currentInterval = setInterval(() => {
+                if (idx < melody.length) {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    osc.frequency.value = notes[melody[idx]];
+                    osc.type = 'sine';
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    osc.start(audioContext.currentTime);
+                    osc.stop(audioContext.currentTime + 0.5);
+                    idx++;
+                    if (idx >= melody.length) idx = 0; // Loop
+                }
+            }, 600);
+        }
+
+        function playSong(songId) {
+            if (isPlaying) return;
+            isPlaying = true;
+            currentAudio = audioElements[songId];
+            const fallbackMelody = melodies[songId];
+            currentAudio.play().catch(() => playFallbackMelody(fallbackMelody)); // Fallback if file missing
+            status.textContent = `Playing Song ${songId}... Passing the ball!`;
+            disc.classList.add('spinning');
+            lights.classList.add('on');
+            lever.classList.add('engaged');
+            startNotes(); // Start flying notes
+
+            // Ball passing effect
+            const ball = document.createElement('div');
+            ball.className = 'ball';
+            document.querySelector('.song-buttons').appendChild(ball);
+            ball.style.display = 'block';
+            ball.style.left = `${(parseInt(songId) - 1) * 25}%`; // Position based on button
+            setTimeout(() => ball.remove(), 1000);
+
+            // Progress bar update
+            const updateProgress = () => {
+                if (currentAudio.duration) {
+                    const progress = (currentAudio.currentTime / currentAudio.duration) * 100;
+                    progressFill.style.width = `${progress}%`;
+                }
+                if (isPlaying) requestAnimationFrame(updateProgress);
+            };
+            updateProgress();
+
+            // Random stop 5-15s
+            const randomStopTime = Math.random() * 10000 + 5000;
+            stopTimeout = setTimeout(stopSong, randomStopTime);
+        }
+
+        let mbQuestions = [];
+        let mbQIdx = 0;
+        let mbActiveAudio = null;
+        let mbUnitTitle = "";
+        (function hydrateFromBridge() {
+            try {
+                const payload = window.GameBridge ? window.GameBridge.getActivePayload() : null;
+                if (!payload) return;
+                if (payload.unitTitle) {
+                    mbUnitTitle = payload.unitTitle;
+                    const t = document.getElementById("mbTitle");
+                    if (t) t.textContent = `🎵 Music Box — ${payload.unitTitle}`;
+                }
+                if (Array.isArray(payload.questions) && payload.questions.length) {
+                    mbQuestions = payload.questions;
+                }
+            } catch (_) {}
+        })();
+
+        function showMusicQuestion() {
+            if (!mbQuestions.length) return;
+            const q = mbQuestions[mbQIdx % mbQuestions.length];
+            mbQIdx++;
+            const modal = document.getElementById("mbQuestionModal");
+            const imgEl = document.getElementById("mbQImg");
+            const textEl = document.getElementById("mbQText");
+            const optsEl = document.getElementById("mbQOpts");
+            const ansEl = document.getElementById("mbQAnswer");
+            const audBtn = document.getElementById("mbAudioBtn");
+            const revBtn = document.getElementById("mbRevealBtn");
+
+            if (mbActiveAudio) { try { mbActiveAudio.pause(); } catch (_) {} mbActiveAudio = null; }
+            imgEl.style.display = "none";
+            audBtn.style.display = "none";
+            ansEl.textContent = "";
+            textEl.textContent = q.text || "";
+
+            if (q.image && window.GameBridge) {
+                window.GameBridge.resolveMediaUrl(q.image, true).then((url) => {
+                    if (url) { imgEl.src = url; imgEl.style.display = "block"; }
+                });
+            }
+            if (q.audio && window.GameBridge) {
+                window.GameBridge.resolveMediaUrl(q.audio, true).then((url) => {
+                    if (!url) return;
+                    audBtn.style.display = "inline-block";
+                    audBtn.onclick = () => {
+                        if (mbActiveAudio) { try { mbActiveAudio.pause(); } catch (_) {} }
+                        mbActiveAudio = new Audio(url);
+                        mbActiveAudio.play().catch(() => {});
+                    };
+                });
+            }
+
+            optsEl.innerHTML = "";
+            if ((q.type === "multiple" || q.type === "tf") && Array.isArray(q.options) && q.options.length) {
+                optsEl.style.display = "grid";
+                q.options.forEach((opt, i) => {
+                    const letter = String.fromCharCode(65 + i);
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.className = "mb-opt-btn";
+                    b.textContent = `${letter}. ${opt}`;
+                    b.onclick = () => {
+                        const isOk = letter === String(q.correct || "A").toUpperCase();
+                        b.classList.add(isOk ? "correct" : "wrong");
+                        if (!isOk) {
+                            const cIdx = String(q.correct || "A").toUpperCase().charCodeAt(0) - 65;
+                            optsEl.children[cIdx]?.classList.add("correct");
+                        }
+                        ansEl.textContent = isOk ? "✅ Chính xác!" : `❌ Đáp án đúng: ${q.correct}`;
+                    };
+                    optsEl.appendChild(b);
+                });
+            } else {
+                optsEl.style.display = "none";
+            }
+
+            revBtn.onclick = () => {
+                ansEl.textContent = `💡 Đáp án: ${q.answer || q.correct || ""}`;
+            };
+            modal.classList.add("open");
+        }
+
+        function stopSong(showQ = true) {
+            if (!isPlaying) return;
+            isPlaying = false;
+            if (currentAudio) currentAudio.pause();
+            clearInterval(currentInterval);
+            stopNotes(); // Stop flying notes
+            clearTimeout(stopTimeout);
+            disc.classList.remove('spinning');
+            lights.classList.remove('on');
+            lever.classList.remove('engaged');
+            progressFill.style.width = '0%';
+            status.textContent = 'Music stopped! Pass the ball again.';
+            if (showQ && mbQuestions.length) showMusicQuestion();
+        }
+
+        function cleanupAll() {
+            stopSong(false);
+            if (mbActiveAudio) { try { mbActiveAudio.pause(); } catch (_) {} mbActiveAudio = null; }
+            if (audioContext && audioContext.close) { audioContext.close().catch(() => {}); audioContext = null; }
+            try { window.speechSynthesis?.cancel(); } catch (_) {}
+        }
+
+        document.getElementById("mbCloseQBtn")?.addEventListener("click", () => {
+            if (mbActiveAudio) { try { mbActiveAudio.pause(); } catch (_) {} mbActiveAudio = null; }
+            document.getElementById("mbQuestionModal").classList.remove("open");
+        });
+        document.getElementById("mbBackBtn")?.addEventListener("click", () => {
+            cleanupAll();
+            if (window.GameBridge) window.GameBridge.requestExitToHost("../index.html");
+            else location.href = "../index.html";
+        });
+        window.addEventListener("message", (e) => { if (e?.data?.type === "GS_GAME_EXIT") cleanupAll(); });
+        window.addEventListener("beforeunload", cleanupAll);
+        window.addEventListener("pagehide", cleanupAll);
+
+        // Event listeners
+        document.querySelectorAll('.song-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const songId = btn.dataset.song;
+                btn.classList.add('highlight');
+                setTimeout(() => btn.classList.remove('highlight'), 500);
+                playSong(songId);
+            });
+        });
+
+        // Handle audio end
+        ['1', '2', '3', '4'].forEach(id => {
+            audioElements[id].addEventListener('ended', () => {
+                if (isPlaying) stopSong();
+            });
+        });
+
+        // Pause on tab inactive
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && isPlaying) stopSong();
+        });
+    </script>
+</body>
+</html>

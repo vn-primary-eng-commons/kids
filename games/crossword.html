@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Crossword 3D - Global Success Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --surface: rgba(255, 255, 255, 0.97);
+    --sky: #0284c7;
+    --sky-deep: #0369a1;
+    --amber: #f59e0b;
+    --emerald: #059669;
+    --rose: #e11d48;
+    --tile-size: clamp(36px, 3.8vw, 68px);
+    --tile-font: clamp(1.15rem, 2vw, 2.35rem);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    font-family: 'Quicksand', sans-serif; color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(125, 211, 252, 0.65), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(253, 224, 71, 0.42), transparent 38%),
+      linear-gradient(180deg, #bae6fd 0%, #e0f2fe 48%, #eff6ff 100%);
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 1920px; min-height: 100vh; margin: 0 auto;
+    padding: clamp(8px, 1.2vw, 18px); display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 16px);
+  }
+
+  /* TOPBAR */
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--surface); border: 2.5px solid #7dd3fc; border-radius: 20px;
+    padding: 10px 16px; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.14);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-badge {
+    width: clamp(42px, 3.2vw, 56px); height: clamp(42px, 3.2vw, 56px); border-radius: 14px;
+    background: linear-gradient(180deg, #fde047, #f59e0b);
+    display: grid; place-items: center; font-size: clamp(1.4rem, 2vw, 2rem);
+    box-shadow: 0 4px 0 #b45309;
+  }
+  .brand h1 { margin: 0; font-size: clamp(1.25rem, 1.9vw, 2.05rem); font-weight: 800; line-height: 1.05; }
+  .brand-sub { font-size: clamp(0.85rem, 1.05vw, 1.12rem); font-weight: 700; color: var(--muted); }
+
+  .hud-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pill {
+    background: #f0f9ff; border: 2px solid #bae6fd; color: #0369a1;
+    border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: clamp(0.92rem, 1.2vw, 1.3rem);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .pill.gold { background: #fefce8; border-color: #fde047; color: #92400e; }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  button, select, input, textarea { font-family: inherit; }
+  .btn {
+    border: 0; border-radius: 13px; padding: 8px 14px; font-weight: 800;
+    font-size: clamp(0.92rem, 1.15vw, 1.22rem);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 42px;
+    transition: transform 0.1s ease, filter 0.12s ease; white-space: nowrap; touch-action: manipulation;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.03); }
+  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; box-shadow: 0 4px 0 #0369a1; }
+  .btn-amber { background: linear-gradient(180deg, #fde047, #f59e0b); color: #451a03; box-shadow: 0 4px 0 #b45309; }
+  .btn-indigo { background: linear-gradient(180deg, #e0e7ff, #c7d2fe); color: #312e81; box-shadow: 0 4px 0 #818cf8; }
+  .btn-emerald { background: linear-gradient(180deg, #34d399, #059669); color: #fff; box-shadow: 0 4px 0 #047857; }
+  .btn-ghost { background: linear-gradient(180deg, #f8fafc, #e2e8f0); color: #0f172a; box-shadow: 0 4px 0 #cbd5e1; }
+  .btn-exit { background: linear-gradient(180deg, #fee2e2, #fecaca); color: #991b1b; box-shadow: 0 4px 0 #f87171; }
+  .btn-mini { min-height: 36px; padding: 5px 10px; font-size: clamp(0.84rem, 1vw, 1.05rem); border-radius: 9px; }
+
+  /* MAIN LAYOUT */
+  .workspace {
+    display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(380px, 0.92fr);
+    gap: clamp(12px, 1.4vw, 20px); align-items: start;
+  }
+
+  /* 3D BOARD CARD */
+  .board-card {
+    background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+    border: 3px solid #e0f2fe; border-radius: 26px; padding: clamp(12px, 1.4vw, 20px);
+    box-shadow: 0 16px 34px rgba(2, 132, 199, 0.25), inset 0 3px 0 rgba(255,255,255,0.45);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .board-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    color: #fff; font-weight: 800; font-size: clamp(0.95rem, 1.25vw, 1.35rem);
+  }
+  .progress-wrap {
+    flex: 1; min-width: 160px; height: 14px; background: rgba(15, 23, 42, 0.32);
+    border-radius: 999px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.45);
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #fde047, #34d399);
+    transition: width 0.35s ease; border-radius: 999px;
+  }
+
+  .board-scroll {
+    overflow: auto; padding: 12px 8px 18px; display: flex; justify-content: center;
+    perspective: 1100px;
+  }
+  .cw-grid {
+    display: grid; gap: clamp(5px, 0.55vw, 9px); padding: 12px; border-radius: 22px;
+    background: rgba(8, 47, 73, 0.35); border: 2px solid rgba(255,255,255,0.28);
+    transform: rotateX(3deg); transform-style: preserve-3d;
+  }
+  .cw-cell {
+    position: relative; width: var(--tile-size); height: var(--tile-size);
+    border-radius: 13px; display: flex; align-items: center; justify-content: center;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .cw-cell.block { background: transparent; pointer-events: none; }
+  .cw-cell.tile {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 2.5px solid #cbd5e1;
+    box-shadow: 0 5px 0 #94a3b8, 0 8px 14px rgba(2, 6, 23, 0.25);
+    font-size: var(--tile-font); font-weight: 800; color: var(--ink);
+    cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
+  }
+  .cw-cell.tile:hover { transform: translateY(-2px); }
+  .cw-cell.tile.in-word {
+    background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+    border-color: #38bdf8; box-shadow: 0 5px 0 #0284c7;
+  }
+  .cw-cell.tile.active {
+    background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+    border-color: #d97706; box-shadow: 0 6px 0 #b45309, 0 0 0 3px rgba(254, 240, 138, 0.72);
+    transform: translateY(-4px) scale(1.04); z-index: 3;
+  }
+  .cw-cell.tile.revealed {
+    background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
+    border-color: #047857; color: #fff; box-shadow: 0 5px 0 #065f46;
+    animation: popTile 0.36s ease;
+  }
+  .cw-cell.tile.solved-word {
+    box-shadow: 0 5px 0 #065f46, 0 0 0 3px rgba(167, 243, 208, 0.75);
+  }
+  .cw-num {
+    position: absolute; top: 3px; left: 5px;
+    font-size: clamp(0.68rem, 0.85vw, 1.05rem); font-weight: 800; color: #0369a1; line-height: 1;
+  }
+  .cw-cell.tile.revealed .cw-num { color: rgba(255,255,255,0.95); }
+
+  @keyframes popTile {
+    0% { transform: scale(0.86); }
+    55% { transform: translateY(-7px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes shakeBar {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* CLUE & KEYPAD PANEL */
+  .side-panel { display: flex; flex-direction: column; gap: 12px; }
+  .clue-card {
+    background: var(--surface); border: 3px solid #7dd3fc; border-radius: 22px;
+    padding: 16px 18px; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .clue-badge-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .clue-tag {
+    background: linear-gradient(180deg, #0ea5e9, #0284c7); color: #fff;
+    padding: 5px 14px; border-radius: 999px; font-weight: 800; font-size: clamp(0.92rem, 1.2vw, 1.28rem);
+  }
+  .clue-text { font-size: clamp(1.2rem, 1.75vw, 2.05rem); font-weight: 800; color: var(--ink); line-height: 1.28; }
+  .clue-vi { font-size: clamp(1rem, 1.3vw, 1.42rem); font-weight: 700; color: #0369a1; }
+  .clue-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .feedback-bar {
+    border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: clamp(0.96rem, 1.25vw, 1.32rem);
+    background: #f1f5f9; color: #334155; border: 1.5px solid #cbd5e1;
+  }
+  .feedback-bar.ok { background: #d1fae5; color: #065f46; border-color: #34d399; }
+  .feedback-bar.bad { background: #fee2e2; color: #991b1b; border-color: #fca5a5; animation: shakeBar 0.3s ease; }
+
+  /* ALPHABET BANK (DIMMED AFTER PICKING) */
+  .keypad {
+    background: var(--surface); border: 2.5px solid #bae6fd; border-radius: 20px;
+    padding: 12px; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+  }
+  .keypad-title {
+    font-size: clamp(0.85rem, 1.05vw, 1.15rem); font-weight: 800; color: #0369a1;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .key-row { display: flex; justify-content: center; gap: 6px; }
+  .key-btn {
+    flex: 1; max-width: 68px; height: clamp(44px, 4.4vw, 62px); border-radius: 12px;
+    border: 2.5px solid #cbd5e1; background: linear-gradient(180deg, #ffffff, #f1f5f9);
+    box-shadow: 0 4px 0 #94a3b8; font-weight: 800; font-size: clamp(1.05rem, 1.55vw, 1.75rem); color: var(--ink);
+    cursor: pointer; touch-action: manipulation; transition: opacity 0.2s ease, transform 0.1s ease;
+  }
+  .key-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #94a3b8; }
+  .key-btn.picked-hit {
+    opacity: 0.28; background: #d1fae5; border-color: #34d399; color: #065f46;
+    box-shadow: none; pointer-events: none;
+  }
+  .key-btn.picked-miss {
+    opacity: 0.24; background: #fee2e2; border-color: #fca5a5; color: #991b1b;
+    box-shadow: none; pointer-events: none;
+  }
+
+  /* CLUES LIST */
+  .clues-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  }
+  .clue-col {
+    background: var(--surface); border: 2px solid #bae6fd; border-radius: 18px;
+    padding: 12px 14px; max-height: 340px; overflow-y: auto;
+  }
+  .clue-col h3 { margin: 0 0 8px; font-size: clamp(1rem, 1.25vw, 1.35rem); font-weight: 800; color: #0369a1; }
+  .clue-item {
+    width: 100%; text-align: left; border: 1.5px solid #e2e8f0; background: #f8fafc;
+    border-radius: 12px; padding: 9px 11px; margin-bottom: 6px; cursor: pointer;
+    font-weight: 700; font-size: clamp(0.92rem, 1.15vw, 1.24rem); display: flex; gap: 8px; align-items: flex-start;
+  }
+  .clue-item.active { border-color: #f59e0b; background: #fef9c3; }
+  .clue-item.solved { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .clue-num-badge {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    background: #0284c7; color: #fff; font-size: 0.92rem; font-weight: 800;
+    display: grid; place-items: center;
+  }
+  .clue-item.solved .clue-num-badge { background: #059669; }
+
+  /* MODAL BUILDER */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+    display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    max-width: 980px; width: 100%; max-height: 92vh; overflow-y: auto;
+    background: #fff; border-radius: 22px; padding: 22px;
+    border: 3px solid #38bdf8; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  }
+  .modal-card h2 { margin: 0 0 10px; font-size: 1.45rem; font-weight: 800; }
+  .meta-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 12px; margin-bottom: 12px;
+  }
+  .field-label { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; font-weight: 800; color: var(--ink); }
+  .field-input {
+    width: 100%; border-radius: 10px; border: 1.5px solid #cbd5e1;
+    padding: 8px 10px; font-size: 0.96rem; font-weight: 600; background: #fff;
+  }
+  .word-rows { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 12px; }
+  .word-row {
+    display: grid; grid-template-columns: 170px 1fr auto; gap: 8px; align-items: center;
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 8px 10px;
+  }
+  .row-actions { display: inline-flex; gap: 4px; }
+  .rec-box {
+    display: none; background: #fefce8; border: 2px solid #facc15; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .rec-box.open { display: block; }
+  .rec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .rec-meta { font-size: 0.9rem; font-weight: 700; color: #713f12; margin-top: 4px; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip-item {
+    display: inline-flex; align-items: center; gap: 5px; background: #fff;
+    border: 1.5px solid #eab308; border-radius: 999px; padding: 4px 10px;
+    font-size: 0.88rem; font-weight: 700;
+  }
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .status-note { font-weight: 800; color: #0369a1; min-height: 22px; font-size: 0.95rem; }
+
+
+  /* LOBBY / INTRO SCREEN */
+  .lobby {
+    display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 22px);
+    background: var(--surface); border: 3px solid #7dd3fc; border-radius: 28px;
+    padding: clamp(16px, 2vw, 28px);
+    box-shadow: 0 18px 40px rgba(2, 132, 199, 0.18);
+  }
+  .lobby-hero {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    background: linear-gradient(120deg, #0284c7 0%, #0369a1 55%, #0f172a 100%);
+    color: #fff; border-radius: 22px; padding: clamp(16px, 2vw, 24px);
+    box-shadow: 0 10px 24px rgba(3, 105, 161, 0.25);
+  }
+  .lobby-hero h2 { margin: 0; font-size: clamp(1.45rem, 2.5vw, 2.5rem); font-weight: 800; }
+  .lobby-hero p { margin: 6px 0 0; font-size: clamp(0.98rem, 1.3vw, 1.32rem); opacity: 0.94; font-weight: 600; max-width: 760px; }
+  .hero-badge {
+    background: rgba(254, 240, 138, 0.2); border: 2px solid #fde047; color: #fef08a;
+    border-radius: 16px; padding: 10px 16px; font-weight: 800; font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+    text-align: center;
+  }
+  .lobby-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 22px);
+  }
+  .lobby-panel {
+    background: #f8fafc; border: 2.5px solid #bae6fd; border-radius: 22px;
+    padding: clamp(14px, 1.6vw, 20px); display: flex; flex-direction: column; gap: 12px;
+  }
+  .lobby-panel h3 { margin: 0; font-size: clamp(1.1rem, 1.45vw, 1.5rem); font-weight: 800; color: #0369a1; }
+  .choice-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .choice-card {
+    border: 2.5px solid #cbd5e1; background: #fff; border-radius: 16px;
+    padding: 12px; text-align: left; cursor: pointer; transition: all 0.14s ease;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .choice-card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+  .choice-card.active {
+    border-color: #0284c7; background: #e0f2fe;
+    box-shadow: 0 5px 0 #0369a1;
+  }
+  .choice-card.active.warrior {
+    border-color: #d97706; background: #fef3c7;
+    box-shadow: 0 5px 0 #b45309;
+  }
+  .choice-title { font-weight: 800; font-size: clamp(1rem, 1.25vw, 1.32rem); color: var(--ink); }
+  .choice-desc { font-size: clamp(0.84rem, 1vw, 1.05rem); font-weight: 700; color: var(--muted); }
+
+  .teams-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;
+  }
+  .team-card {
+    background: #fff; border: 2.5px solid #e2e8f0; border-radius: 16px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .team-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .warrior-pill {
+    font-weight: 800; font-size: 0.9rem; padding: 4px 10px; border-radius: 999px;
+    background: #fef9c3; color: #854d0e; border: 1.5px solid #fde047;
+  }
+  .team-name-inp {
+    width: 100%; border: 2px solid #cbd5e1; border-radius: 10px;
+    padding: 8px 10px; font-weight: 800; font-size: 1rem; color: var(--ink);
+  }
+  .lobby-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 4px;
+  }
+
+  /* SCOREBOARD STRIP IN ARENA */
+  .scoreboard {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;
+  }
+  .team-hud {
+    background: var(--surface); border: 2.5px solid #cbd5e1; border-radius: 16px;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .team-hud.turn {
+    border-color: #f59e0b; background: #fefce8;
+    box-shadow: 0 5px 0 #d97706; transform: translateY(-2px);
+  }
+  .team-hud-name { font-weight: 800; font-size: clamp(0.95rem, 1.2vw, 1.28rem); }
+  .team-hud-sub { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+  .team-hud-pts { font-weight: 800; font-size: clamp(1.05rem, 1.35vw, 1.45rem); color: #0369a1; }
+
+  /* WARRIOR DIFFICULTY THEME */
+  body.mode-warrior {
+    background:
+      radial-gradient(circle at 15% 12%, rgba(245, 158, 11, 0.25), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(225, 29, 72, 0.22), transparent 42%),
+      linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+  }
+  body.mode-warrior .board-card {
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-color: #f59e0b;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) {
+    .lobby-grid, .choice-row { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 1600px) {
+    :root {
+      --tile-size: clamp(50px, 3.6vw, 76px);
+      --tile-font: clamp(1.65rem, 2.2vw, 2.55rem);
+    }
+  }
+  @media (max-width: 1080px) {
+    .workspace { grid-template-columns: 1fr; }
+    .clues-grid { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    :root {
+      --tile-size: clamp(30px, 8.4vw, 42px);
+      --tile-font: clamp(1rem, 4.4vw, 1.35rem);
+    }
+    .app { padding: 8px 8px 18px; gap: 10px; }
+    .topbar { padding: 8px 10px; border-radius: 16px; }
+    .controls .btn { flex: 1 1 auto; justify-content: center; min-height: 40px; padding: 6px 10px; }
+    .key-row { gap: 4px; }
+    .key-btn { height: 44px; border-radius: 9px; font-size: 1rem; }
+    .word-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🧩</div>
+        <div>
+          <h1 id="game-title">Crossword 3D</h1>
+          <div class="brand-sub" id="game-sub">Global Success Online • Ô chữ tương tác</div>
+        </div>
+      </div>
+
+      <div class="hud-pills">
+        <span class="pill gold" id="scorePill">⭐ 0 điểm</span>
+        <span class="pill" id="solvedPill">✅ 0 / 0 từ</span>
+        <span class="pill" id="streakPill">🔥 Chuỗi: 0</span>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-indigo" id="openBuilderBtn">✏️ Soạn ô chữ</button>
+        <button type="button" class="btn btn-amber" id="speakClueBtn">🔊 Đọc gợi ý</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">↺ Chơi lại</button>
+        <button type="button" class="btn btn-ghost" id="lobbyBtn">🏠 Sảnh đội</button>
+        <button type="button" class="btn btn-exit" id="exitBtn">✕ Thoát</button>
+      </div>
+    </header>
+
+    
+    <!-- TRANG GIỚI THIỆU & CHỌN ĐỘI (LOBBY) -->
+    <section class="lobby" id="lobbyScreen" aria-label="Giới thiệu và chọn đội">
+      <div class="lobby-hero">
+        <div>
+          <h2>⚔️ Crossword 3D Arena — Chiến Binh Từ Vựng</h2>
+          <p>Chọn chế độ đấu (Đơn, Đôi, 4 đội), chọn dạng ô chữ (Dễ, Vừa, Chiến binh), đặt tên đội và bước vào đấu trường Global Success.</p>
+        </div>
+        <div class="hero-badge" id="lobbyUnitBadge">Lớp 5 • Unit 1</div>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="lobby-panel">
+          <h3>1. Chế độ đấu</h3>
+          <div class="choice-row" id="modeChoices">
+            <button type="button" class="choice-card active" data-mode="1">
+              <span class="choice-title">🧍 Đấu đơn (1)</span>
+              <span class="choice-desc">Tự chinh phục toàn bộ ô chữ</span>
+            </button>
+            <button type="button" class="choice-card" data-mode="2">
+              <span class="choice-title">⚔️ Đấu đôi (2)</span>
+              <span class="choice-desc">2 đội luân phiên giải từ</span>
+            </button>
+            <button type="button" class="choice-card" data-mode="4">
+              <span class="choice-title">🛡️ Đấu 4 đội (4)</span>
+              <span class="choice-desc">4 chiến binh tranh tài trên TV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lobby-panel">
+          <h3>2. Dạng Crossword &amp; Độ khó</h3>
+          <div class="choice-row" id="diffChoices">
+            <button type="button" class="choice-card" data-diff="easy">
+              <span class="choice-title">🌱 Dễ (Easy)</span>
+              <span class="choice-desc">Mở sẵn chữ đầu mỗi từ, không trừ điểm gợi ý</span>
+            </button>
+            <button type="button" class="choice-card active" data-diff="medium">
+              <span class="choice-title">⚡ Vừa (Medium)</span>
+              <span class="choice-desc">Chuẩn lớp học, mở 1 chữ -10đ</span>
+            </button>
+            <button type="button" class="choice-card warrior" data-diff="warrior">
+              <span class="choice-title">🔥 Chiến binh (Difficult)</span>
+              <span class="choice-desc">Không gợi ý chữ, nhân đôi điểm chuỗi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-panel">
+        <h3>3. Chọn &amp; đặt tên đội chiến binh</h3>
+        <div class="teams-grid" id="teamsSetupGrid"></div>
+      </div>
+
+      <div class="lobby-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-indigo" id="lobbyBuilderBtn">✏️ Soạn / Đổi Unit</button>
+          <button type="button" class="btn btn-ghost" id="lobbyBackBtn">← Về trang chính</button>
+        </div>
+        <button type="button" class="btn btn-emerald" id="enterArenaBtn" style="padding:12px 24px;font-size:1.25rem;">🚀 Vào đấu trường ngay</button>
+      </div>
+    </section>
+
+    <!-- THANH ĐIỂM CÁC ĐỘI TRONG TRẬN -->
+    <section class="scoreboard hidden" id="scoreboardBar" aria-label="Bảng điểm các đội"></section>
+
+    <main class="workspace hidden" id="arenaWorkspace">
+      <section class="board-card" aria-label="Bảng ô chữ 3D">
+        <div class="board-head">
+          <span id="layoutNote">Tự động xếp giao cắt</span>
+          <div class="progress-wrap" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span id="pctLabel">0%</span>
+        </div>
+        <div class="board-scroll">
+          <div class="cw-grid" id="cwGrid" role="grid" aria-label="Lưới ô chữ"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="clue-card">
+          <div class="clue-badge-row">
+            <span class="clue-tag" id="activeClueTag">1. NGANG</span>
+            <button type="button" class="btn btn-ghost btn-mini" id="toggleDirBtn">⇄ Đổi chiều</button>
+          </div>
+          <div class="clue-text" id="activeClueText">Chọn một ô để bắt đầu.</div>
+          <div class="clue-vi" id="activeClueVi"></div>
+          <div class="clue-actions">
+            <button type="button" class="btn btn-amber btn-mini" id="revealLetterBtn">💡 Mở 1 chữ (-10đ)</button>
+            <button type="button" class="btn btn-primary btn-mini" id="nextWordBtn">⏭ Từ tiếp theo</button>
+          </div>
+          <div class="feedback-bar" id="feedbackBar">Chọn chữ cái trong bảng bên dưới để tự động mở đúng vị trí của từ đang giải.</div>
+        </div>
+
+        <div class="keypad" id="keypad" aria-label="Bảng chữ cái">
+          <div class="keypad-title">
+            <span>🔤 Bảng chữ cái (mờ riêng theo hàng/cột đang giải)</span>
+            <span id="pickedSummary">Đã chọn: 0/26</span>
+          </div>
+          <div id="keypadRows"></div>
+        </div>
+
+        <div class="clues-grid">
+          <div class="clue-col">
+            <h3>➡️ Hàng ngang (Across)</h3>
+            <div id="acrossList"></div>
+          </div>
+          <div class="clue-col">
+            <h3>⬇️ Hàng dọc (Down)</h3>
+            <div id="downList"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL SOẠN Ô CHỮ THEO LỚP / UNIT -->
+  <div class="modal-backdrop" id="builderModal" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+    <div class="modal-card">
+      <h2 id="builderTitle">✏️ Soạn bộ ô chữ cho Lớp / Unit</h2>
+      <div class="meta-grid">
+        <label class="field-label">Khối lớp
+          <select id="gradeSelect" class="field-input">
+            <option value="1">Lớp 1</option><option value="2">Lớp 2</option>
+            <option value="3">Lớp 3</option><option value="4">Lớp 4</option>
+            <option value="5" selected>Lớp 5</option>
+          </select>
+        </label>
+        <label class="field-label">Unit / Mục
+          <select id="unitSelect" class="field-input"></select>
+        </label>
+        <label class="field-label">Bộ đã lưu
+          <button type="button" class="btn btn-ghost" id="loadSetBtn" style="justify-content:center;">📂 Tải bộ Lớp/Unit</button>
+        </label>
+        <label class="field-label">Đối chiếu &amp; lưu chuẩn
+          <button type="button" class="btn btn-amber" id="recommendSaveBtn" style="justify-content:center;">🎯 Đề xuất &amp; Lưu Unit đúng</button>
+        </label>
+      </div>
+
+      <div class="rec-box" id="recBox">
+        <div class="rec-head">
+          <strong id="recTitle" style="color:#854d0e;">Đề xuất Unit phù hợp</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-emerald btn-mini" id="confirmRecSaveBtn">✓ Áp dụng &amp; Lưu Unit này</button>
+            <button type="button" class="btn btn-ghost btn-mini" id="closeRecBtn">Ẩn</button>
+          </div>
+        </div>
+        <div class="rec-meta" id="recMeta"></div>
+        <div class="chip-list" id="recChips"></div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <strong style="color:#0369a1;">Danh sách từ &amp; gợi ý (dùng nút ▲/▼ để giáo viên sắp xếp ưu tiên giao cắt):</strong>
+        <button type="button" class="btn btn-indigo btn-mini" id="addWordRowBtn">+ Thêm từ</button>
+      </div>
+      <div class="word-rows" id="wordRows"></div>
+      <div class="status-note" id="builderStatus"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-ghost" id="closeBuilderBtn">Đóng</button>
+        <button type="button" class="btn btn-primary" id="saveApplyBtn">💾 Lưu &amp; Tạo ô chữ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "gs_crossword_3d_sets_v1";
+      const BRIDGE_KEY = "gs_active_game_payload_v1";
+      const KEY_ROWS = [
+        ["Q","W","E","R","T","Y","U","I","O","P"],
+        ["A","S","D","F","G","H","J","K","L"],
+        ["Z","X","C","V","B","N","M"]
+      ];
+
+      // Ngân hàng Global Success sát chủ đề từng Unit (đặc biệt Lớp 5 Unit 1: All about me!)
+      const UNIT_BANK = {
+        "1_1": { topic: "In the school playground", entries: [
+          { word: "BELL", clue: "Rings to start or end class.", vi: "cái chuông" },
+          { word: "BALL", clue: "Round toy for kicking or throwing.", vi: "quả bóng" },
+          { word: "BOOK", clue: "Pages you read in class.", vi: "quyển sách" },
+          { word: "BIKE", clue: "Two-wheeled vehicle you ride.", vi: "xe đạp" }
+        ]},
+        "1_2": { topic: "In the dining room", entries: [
+          { word: "FISH", clue: "Swims in water and can be eaten.", vi: "cá" },
+          { word: "CHICKEN", clue: "Farm bird or meat.", vi: "thịt gà" },
+          { word: "CHIP", clue: "Thin fried potato slice.", vi: "khoai tây chiên" },
+          { word: "MILK", clue: "White drink from cows.", vi: "sữa" }
+        ]},
+        "1_3": { topic: "At the street market", entries: [
+          { word: "APPLE", clue: "Red or green round fruit.", vi: "táo" },
+          { word: "BAG", clue: "Used to carry books or groceries.", vi: "cái cặp" },
+          { word: "CAR", clue: "Vehicle with four wheels.", vi: "xe ô tô" },
+          { word: "HAT", clue: "Worn on your head.", vi: "cái mũ" }
+        ]},
+        "1_4": { topic: "In the bedroom", entries: [
+          { word: "BED", clue: "Furniture where you sleep.", vi: "cái giường" },
+          { word: "DESK", clue: "Table where you study.", vi: "bàn học" },
+          { word: "CHAIR", clue: "Seat with a back.", vi: "cái ghế" },
+          { word: "LAMP", clue: "Gives light on a table.", vi: "đèn bàn" }
+        ]},
+        "2_1": { topic: "At my birthday party", entries: [
+          { word: "CAKE", clue: "Sweet baked food for a birthday.", vi: "bánh kem" },
+          { word: "PASTA", clue: "Italian noodles with sauce.", vi: "mì Ý" },
+          { word: "PIZZA", clue: "Round baked dough with cheese.", vi: "bánh pizza" },
+          { word: "POPCORN", clue: "Crunchy snack made from corn.", vi: "bắp rang bơ" }
+        ]},
+        "2_2": { topic: "In the backyard", entries: [
+          { word: "KITE", clue: "Flies in the wind on a string.", vi: "con diều" },
+          { word: "LAKE", clue: "Large body of water surrounded by land.", vi: "hồ nước" },
+          { word: "TREE", clue: "Tall plant with trunk and leaves.", vi: "cây xanh" },
+          { word: "BIRD", clue: "Animal with wings and feathers.", vi: "chim" }
+        ]},
+        "2_3": { topic: "At the seaside", entries: [
+          { word: "SAND", clue: "Tiny grains on the beach.", vi: "cát" },
+          { word: "SEA", clue: "Large body of salt water.", vi: "biển" },
+          { word: "SHELL", clue: "Hard cover of a sea creature.", vi: "vỏ sò" },
+          { word: "CRAB", clue: "Sea animal with claws.", vi: "con cua" }
+        ]},
+        "2_4": { topic: "In the countryside", entries: [
+          { word: "COW", clue: "Farm animal that gives milk.", vi: "con bò" },
+          { word: "DUCK", clue: "Water bird that says quack.", vi: "con vịt" },
+          { word: "GOAT", clue: "Farm animal with horns.", vi: "con dê" },
+          { word: "ROAD", clue: "Path for cars and bikes.", vi: "con đường" }
+        ]},
+        "3_1": { topic: "Hello", entries: [
+          { word: "HELLO", clue: "Friendly greeting.", vi: "xin chào" },
+          { word: "NAME", clue: "What people call you.", vi: "tên" },
+          { word: "FINE", clue: "Feeling well.", vi: "khỏe" },
+          { word: "GOODBYE", clue: "Said when leaving.", vi: "tạm biệt" }
+        ]},
+        "3_2": { topic: "Our names", entries: [
+          { word: "FIRST", clue: "Number one in order.", vi: "tên gọi" },
+          { word: "SPELL", clue: "Say the letters of a word.", vi: "đánh vần" },
+          { word: "CLASS", clue: "Group of students learning together.", vi: "lớp học" },
+          { word: "FRIEND", clue: "Someone you like and trust.", vi: "bạn bè" }
+        ]},
+        "3_3": { topic: "Our friends", entries: [
+          { word: "THIS", clue: "Near you (singular).", vi: "đây là" },
+          { word: "THAT", clue: "Farther away (singular).", vi: "kia là" },
+          { word: "TEACHER", clue: "Helps students learn at school.", vi: "giáo viên" },
+          { word: "PUPIL", clue: "Primary school student.", vi: "học sinh" }
+        ]},
+        "3_4": { topic: "Our bodies", entries: [
+          { word: "HAND", clue: "At the end of your arm.", vi: "bàn tay" },
+          { word: "FOOT", clue: "You stand on it.", vi: "bàn chân" },
+          { word: "FACE", clue: "Front part of your head.", vi: "khuôn mặt" },
+          { word: "HAIR", clue: "Grows on top of your head.", vi: "tóc" }
+        ]},
+        "4_1": { topic: "My friends", entries: [
+          { word: "COUNTRY", clue: "Nation such as Viet Nam or Japan.", vi: "đất nước" },
+          { word: "AMERICA", clue: "Country in North America.", vi: "Mỹ" },
+          { word: "JAPAN", clue: "Island country in East Asia.", vi: "Nhật Bản" },
+          { word: "BRITAIN", clue: "United Kingdom.", vi: "Anh" }
+        ]},
+        "4_2": { topic: "Time and daily routines", entries: [
+          { word: "MORNING", clue: "Early part of the day.", vi: "buổi sáng" },
+          { word: "LUNCH", clue: "Meal eaten around midday.", vi: "bữa trưa" },
+          { word: "DINNER", clue: "Evening meal.", vi: "bữa tối" },
+          { word: "CLOCK", clue: "Shows hours and minutes.", vi: "đồng hồ" }
+        ]},
+        "4_3": { topic: "My week", entries: [
+          { word: "MONDAY", clue: "First day of the school week.", vi: "Thứ Hai" },
+          { word: "FRIDAY", clue: "Fifth weekday.", vi: "Thứ Sáu" },
+          { word: "SUNDAY", clue: "Weekend rest day.", vi: "Chủ Nhật" },
+          { word: "STUDY", clue: "Learn subjects at school.", vi: "học tập" }
+        ]},
+        "4_4": { topic: "My birthday party", entries: [
+          { word: "JANUARY", clue: "First month of the year.", vi: "tháng Một" },
+          { word: "GIFT", clue: "Present given on a birthday.", vi: "món quà" },
+          { word: "CANDLE", clue: "Wax stick lit on a cake.", vi: "nến" },
+          { word: "PARTY", clue: "Celebration with friends.", vi: "bữa tiệc" }
+        ]},
+        "5_1": { topic: "All about me!", entries: [
+          { word: "VIETNAMESE", clue: "Nationality of someone from Viet Nam.", vi: "người Việt Nam" },
+          { word: "ENGLISH", clue: "Nationality of someone from England.", vi: "người Anh" },
+          { word: "ADDRESS", clue: "House number, street, and city.", vi: "địa chỉ" },
+          { word: "CITY", clue: "A large town such as Ha Noi or Ho Chi Minh City.", vi: "thành phố" },
+          { word: "VILLAGE", clue: "A small settlement in the countryside.", vi: "ngôi làng" },
+          { word: "HOBBY", clue: "Something you enjoy doing in your free time.", vi: "sở thích" }
+        ]},
+        "5_2": { topic: "Our homes", entries: [
+          { word: "FLAT", clue: "An apartment in a building.", vi: "căn hộ" },
+          { word: "HOUSE", clue: "A building where a family lives.", vi: "ngôi nhà" },
+          { word: "TOWER", clue: "A very tall building.", vi: "tòa tháp" },
+          { word: "BALCONY", clue: "Outdoor platform attached to an upper floor.", vi: "ban công" },
+          { word: "GARDEN", clue: "Yard with plants and flowers.", vi: "khu vườn" }
+        ]},
+        "5_3": { topic: "My foreign friends", entries: [
+          { word: "FRIENDLY", clue: "Kind and pleasant to others.", vi: "thân thiện" },
+          { word: "CLEVER", clue: "Quick to understand and learn.", vi: "thông minh" },
+          { word: "ACTIVE", clue: "Energetic and always moving.", vi: "năng động" },
+          { word: "HELPFUL", clue: "Willing to help other people.", vi: "hay giúp đỡ" },
+          { word: "POLITE", clue: "Showing good manners.", vi: "lễ phép" }
+        ]},
+        "5_4": { topic: "Our free-time activities", entries: [
+          { word: "CYCLING", clue: "Riding a bicycle for fun or exercise.", vi: "đạp xe" },
+          { word: "SWIMMING", clue: "Moving through water using arms and legs.", vi: "bơi lội" },
+          { word: "PAINTING", clue: "Making pictures with brushes and colors.", vi: "vẽ tranh" },
+          { word: "CAMPING", clue: "Staying in a tent outdoors.", vi: "cắm trại" },
+          { word: "GUITAR", clue: "Stringed musical instrument.", vi: "đàn ghi-ta" }
+        ]},
+        "5_5": { topic: "My future job", entries: [
+          { word: "DOCTOR", clue: "Treats sick people in a hospital.", vi: "bác sĩ" },
+          { word: "REPORTER", clue: "Writes and reports news.", vi: "phóng viên" },
+          { word: "WRITER", clue: "Creates books or stories.", vi: "nhà văn" },
+          { word: "GARDENER", clue: "Cares for plants and gardens.", vi: "người làm vườn" }
+        ]},
+        "5_6": { topic: "Our school rooms", entries: [
+          { word: "LIBRARY", clue: "Room with many books to read.", vi: "thư viện" },
+          { word: "ARTROOM", clue: "Room for drawing and painting.", vi: "phòng mỹ thuật" },
+          { word: "GROUND", clue: "Floor level of a building.", vi: "tầng trệt" },
+          { word: "FLOOR", clue: "Level of a building.", vi: "tầng lầu" }
+        ]},
+        "5_7": { topic: "Our favourite school activities", entries: [
+          { word: "PROJECT", clue: "Planned school task or research.", vi: "dự án" },
+          { word: "PUZZLE", clue: "Game that tests thinking.", vi: "trò chơi ô chữ" },
+          { word: "STORY", clue: "Narrative with characters.", vi: "câu chuyện" },
+          { word: "SOLVE", clue: "Find the answer to a problem.", vi: "giải đố" }
+        ]},
+        "5_8": { topic: "In our classroom", entries: [
+          { word: "BESIDE", clue: "Next to something.", vi: "bên cạnh" },
+          { word: "ABOVE", clue: "At a higher position.", vi: "ở phía trên" },
+          { word: "GLUE", clue: "Sticky liquid for paper.", vi: "keo dán" },
+          { word: "CRAYON", clue: "Wax stick for coloring.", vi: "bút sáp màu" }
+        ]},
+        "5_9": { topic: "Our outdoor activities", entries: [
+          { word: "CAMP", clue: "Set up tents outdoors.", vi: "cắm trại" },
+          { word: "PICNIC", clue: "Meal eaten outdoors.", vi: "dã ngoại" },
+          { word: "SPORTS", clue: "Physical games and matches.", vi: "thể thao" },
+          { word: "THEATRE", clue: "Place to watch plays.", vi: "nhà hát" }
+        ]},
+        "5_10": { topic: "Our school trip", entries: [
+          { word: "MUSEUM", clue: "Exhibits of history and art.", vi: "bảo tàng" },
+          { word: "FARM", clue: "Land for crops and animals.", vi: "nông trại" },
+          { word: "AQUARIUM", clue: "Place to see fish and sea life.", vi: "thủy cung" },
+          { word: "BUS", clue: "Large vehicle for school trips.", vi: "xe buýt" }
+        ]},
+        "5_11": { topic: "Family time", entries: [
+          { word: "WALK", clue: "Move on foot for pleasure.", vi: "đi dạo" },
+          { word: "COOK", clue: "Prepare food with heat.", vi: "nấu ăn" },
+          { word: "CLEAN", clue: "Remove dirt and tidy up.", vi: "dọn dẹp" },
+          { word: "MUSIC", clue: "Songs and instruments.", vi: "âm nhạc" }
+        ]},
+        "5_12": { topic: "Our Tet holiday", entries: [
+          { word: "FLOWER", clue: "Blossom such as peach or apricot.", vi: "hoa" },
+          { word: "BANHCHUNG", clue: "Traditional square Tet cake.", vi: "bánh chưng" },
+          { word: "WISH", clue: "Hope for good luck.", vi: "lời chúc" },
+          { word: "FIREWORK", clue: "Bright lights in the sky.", vi: "pháo hoa" }
+        ]},
+        "5_13": { topic: "Our special days", entries: [
+          { word: "TEACHERSDAY", clue: "Day to honor teachers.", vi: "Ngày Nhà giáo" },
+          { word: "CHILDRENS", clue: "Celebration for kids.", vi: "Quốc tế Thiếu nhi" },
+          { word: "SING", clue: "Make musical sounds with voice.", vi: "ca hát" },
+          { word: "DANCE", clue: "Move to rhythm.", vi: "nhảy múa" }
+        ]},
+        "5_14": { topic: "Staying healthy", entries: [
+          { word: "HEALTHY", clue: "Strong and well.", vi: "khỏe mạnh" },
+          { word: "EXERCISE", clue: "Body movement for fitness.", vi: "tập thể dục" },
+          { word: "FRESH", clue: "Clean and newly picked.", vi: "tươi ngon" },
+          { word: "WATER", clue: "Essential drink for life.", vi: "nước" }
+        ]},
+        "5_15": { topic: "Our health", entries: [
+          { word: "HEADACHE", clue: "Pain in your head.", vi: "đau đầu" },
+          { word: "TOOTHACHE", clue: "Pain in a tooth.", vi: "đau răng" },
+          { word: "COUGH", clue: "Force air out of lungs.", vi: "ho" },
+          { word: "REST", clue: "Relax to recover.", vi: "nghỉ ngơi" }
+        ]},
+        "5_16": { topic: "Seasons and the weather", entries: [
+          { word: "SPRING", clue: "Season of new flowers.", vi: "mùa xuân" },
+          { word: "SUMMER", clue: "Hottest season of the year.", vi: "mùa hè" },
+          { word: "AUTUMN", clue: "Season of falling leaves.", vi: "mùa thu" },
+          { word: "WINTER", clue: "Coldest season of the year.", vi: "mùa đông" }
+        ]},
+        "5_17": { topic: "Stories for children", entries: [
+          { word: "TORTOISE", clue: "Slow animal with a shell.", vi: "rùa" },
+          { word: "FOX", clue: "Clever wild animal.", vi: "cáo" },
+          { word: "PRINCE", clue: "Son of a king.", vi: "hoàng tử" },
+          { word: "FOREST", clue: "Large area of trees.", vi: "khu rừng" }
+        ]},
+        "5_18": { topic: "Means of transport", entries: [
+          { word: "TRAIN", clue: "Runs on railway tracks.", vi: "tàu hỏa" },
+          { word: "PLANE", clue: "Flies across the sky.", vi: "máy bay" },
+          { word: "TAXI", clue: "Car you hire for a ride.", vi: "xe taxi" },
+          { word: "BOAT", clue: "Travels on rivers or sea.", vi: "thuyền" }
+        ]},
+        "5_19": { topic: "Places of interest", entries: [
+          { word: "PAGODA", clue: "Buddhist temple tower.", vi: "chùa" },
+          { word: "BRIDGE", clue: "Crosses over a river.", vi: "cây cầu" },
+          { word: "CASTLE", clue: "Historic stone fortress.", vi: "lâu đài" },
+          { word: "PARK", clue: "Green public area.", vi: "công viên" }
+        ]},
+        "5_20": { topic: "Our summer holidays", entries: [
+          { word: "BEACH", clue: "Sandy shore by the sea.", vi: "bãi biển" },
+          { word: "ISLAND", clue: "Land surrounded by water.", vi: "hòn đảo" },
+          { word: "TRAVEL", clue: "Go to distant places.", vi: "du lịch" },
+          { word: "PHOTO", clue: "Picture taken with a camera.", vi: "bức ảnh" }
+        ]}
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        grade: Number(params.get("grade")) || 5,
+        unit: params.get("unit") || "1",
+        entries: [],
+        gridRows: 0,
+        gridCols: 0,
+        cells: new Map(),
+        placedWords: [],
+        activeCellKey: null,
+        activeDir: "across",
+        wordLetterStates: new Map(), // wordId -> Map(letter -> 'hit'|'miss')
+        score: 0,
+        streak: 0,
+        audioCtx: null,
+        pendingRecommendation: null
+      };
+
+      const el = {
+        title: document.getElementById("game-title"),
+        sub: document.getElementById("game-sub"),
+        scorePill: document.getElementById("scorePill"),
+        solvedPill: document.getElementById("solvedPill"),
+        streakPill: document.getElementById("streakPill"),
+        layoutNote: document.getElementById("layoutNote"),
+        progressFill: document.getElementById("progressFill"),
+        pctLabel: document.getElementById("pctLabel"),
+        cwGrid: document.getElementById("cwGrid"),
+        activeClueTag: document.getElementById("activeClueTag"),
+        activeClueText: document.getElementById("activeClueText"),
+        activeClueVi: document.getElementById("activeClueVi"),
+        feedbackBar: document.getElementById("feedbackBar"),
+        keypadRows: document.getElementById("keypadRows"),
+        pickedSummary: document.getElementById("pickedSummary"),
+        acrossList: document.getElementById("acrossList"),
+        downList: document.getElementById("downList"),
+        openBuilderBtn: document.getElementById("openBuilderBtn"),
+        speakClueBtn: document.getElementById("speakClueBtn"),
+        nextWordBtn: document.getElementById("nextWordBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        exitBtn: document.getElementById("exitBtn"),
+        toggleDirBtn: document.getElementById("toggleDirBtn"),
+        revealLetterBtn: document.getElementById("revealLetterBtn"),
+        builderModal: document.getElementById("builderModal"),
+        gradeSelect: document.getElementById("gradeSelect"),
+        unitSelect: document.getElementById("unitSelect"),
+        loadSetBtn: document.getElementById("loadSetBtn"),
+        recommendSaveBtn: document.getElementById("recommendSaveBtn"),
+        recBox: document.getElementById("recBox"),
+        recTitle: document.getElementById("recTitle"),
+        recMeta: document.getElementById("recMeta"),
+        recChips: document.getElementById("recChips"),
+        confirmRecSaveBtn: document.getElementById("confirmRecSaveBtn"),
+        closeRecBtn: document.getElementById("closeRecBtn"),
+        addWordRowBtn: document.getElementById("addWordRowBtn"),
+        wordRows: document.getElementById("wordRows"),
+        builderStatus: document.getElementById("builderStatus"),
+        closeBuilderBtn: document.getElementById("closeBuilderBtn"),
+        saveApplyBtn: document.getElementById("saveApplyBtn")
+      };
+
+      const cleanWord = (w) => String(w || "").toUpperCase().replace(/[^A-Z]/g, "");
+      const keyOf = (r, c) => `${r},${c}`;
+      const setKey = (g, u) => `g${g}_u${u}`;
+
+      function readSets() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) { return {}; }
+      }
+      function writeSets(obj) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+
+      /* Web Audio SFX */
+      function getAudio() {
+        if (!state.audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) state.audioCtx = new Ctx();
+        }
+        if (state.audioCtx && state.audioCtx.state === "suspended") state.audioCtx.resume().catch(() => {});
+        return state.audioCtx;
+      }
+      function playTone(freq, dur, type = "triangle", gainVal = 0.14) {
+        const ctx = getAudio(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator(); const g = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(gainVal, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      }
+      function playHit() { playTone(680, 0.12, "triangle", 0.12); }
+      function playWordSolved() {
+        playTone(523.25, 0.13);
+        setTimeout(() => playTone(659.25, 0.13), 85);
+        setTimeout(() => playTone(783.99, 0.24), 170);
+      }
+      function playMiss() { playTone(210, 0.22, "sawtooth", 0.09); }
+      function speak(text) {
+        if (!text || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US"; u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      /* Crossword layout preserves teacher order while scoring intersection density */
+      function generateLayout(rawEntries) {
+        const items = rawEntries
+          .map((e) => ({ word: cleanWord(e.word), clue: (e.clue || "").trim() || "Vocabulary word", vi: (e.vi || "").trim() }))
+          .filter((e) => e.word.length >= 2 && e.word.length <= 14);
+
+        const board = new Map();
+        const placed = [];
+
+        function canPlace(word, r, c, dir) {
+          const dr = dir === "down" ? 1 : 0;
+          const dc = dir === "across" ? 1 : 0;
+          if (board.has(keyOf(r - dr, c - dc)) || board.has(keyOf(r + dr * word.length, c + dc * word.length))) {
+            return { ok: false, hits: 0 };
+          }
+          let hits = 0;
+          for (let i = 0; i < word.length; i++) {
+            const nr = r + dr * i, nc = c + dc * i;
+            const k = keyOf(nr, nc);
+            const existing = board.get(k);
+            if (existing) {
+              if (existing !== word[i]) return { ok: false, hits: 0 };
+              hits++;
+            } else {
+              const sideA = dir === "across" ? keyOf(nr - 1, nc) : keyOf(nr, nc - 1);
+              const sideB = dir === "across" ? keyOf(nr + 1, nc) : keyOf(nr, nc + 1);
+              if (board.has(sideA) || board.has(sideB)) return { ok: false, hits: 0 };
+            }
+          }
+          return { ok: true, hits };
+        }
+
+        if (items.length) {
+          const first = items[0];
+          const cells = [];
+          for (let i = 0; i < first.word.length; i++) {
+            const k = keyOf(0, i);
+            board.set(k, first.word[i]);
+            cells.push(k);
+          }
+          placed.push({ id: "w0", word: first.word, clue: first.clue, vi: first.vi, dir: "across", cells, solved: false });
+        }
+
+        const leftovers = [];
+        for (let idx = 1; idx < items.length; idx++) {
+          const item = items[idx];
+          let best = null;
+          for (const p of placed) {
+            const newDir = p.dir === "across" ? "down" : "across";
+            const nDr = newDir === "down" ? 1 : 0;
+            const nDc = newDir === "across" ? 1 : 0;
+            for (let pi = 0; pi < p.word.length; pi++) {
+              const ch = p.word[pi];
+              const [pr, pc] = p.cells[pi].split(",").map(Number);
+              for (let wi = 0; wi < item.word.length; wi++) {
+                if (item.word[wi] !== ch) continue;
+                const sr = pr - nDr * wi, sc = pc - nDc * wi;
+                const check = canPlace(item.word, sr, sc, newDir);
+                if (check.ok) {
+                  const score = check.hits * 10 - (Math.abs(sr) + Math.abs(sc)) * 0.05;
+                  if (!best || score > best.score) best = { sr, sc, newDir, score };
+                }
+              }
+            }
+          }
+          if (best) {
+            const cells = [];
+            for (let i = 0; i < item.word.length; i++) {
+              const k = keyOf(best.sr + (best.newDir === "down" ? i : 0), best.sc + (best.newDir === "across" ? i : 0));
+              board.set(k, item.word[i]);
+              cells.push(k);
+            }
+            placed.push({ id: "w" + idx, word: item.word, clue: item.clue, vi: item.vi, dir: best.newDir, cells, solved: false });
+          } else {
+            leftovers.push(item);
+          }
+        }
+
+        let minR = Infinity, minC = Infinity, maxR = -Infinity, maxC = -Infinity;
+        for (const k of board.keys()) {
+          const [r, c] = k.split(",").map(Number);
+          if (r < minR) minR = r; if (c < minC) minC = c;
+          if (r > maxR) maxR = r; if (c > maxC) maxC = c;
+        }
+        if (!board.size) { minR = 0; minC = 0; maxR = 0; maxC = 0; }
+
+        state.cells = new Map();
+        placed.forEach((p, i) => {
+          p.num = i + 1;
+          p.cells = p.cells.map((k) => {
+            const [r, c] = k.split(",").map(Number);
+            const nr = r - minR, nc = c - minC;
+            const nk = keyOf(nr, nc);
+            if (!state.cells.has(nk)) {
+              state.cells.set(nk, { r: nr, c: nc, answer: board.get(k), revealed: false, nums: [], words: [] });
+            }
+            const cell = state.cells.get(nk);
+            cell.words.push({ id: p.id, dir: p.dir, index: p.cells.indexOf(k) });
+            return nk;
+          });
+          const firstCell = state.cells.get(p.cells[0]);
+          if (firstCell && !firstCell.nums.includes(p.num)) firstCell.nums.push(p.num);
+        });
+
+        state.placedWords = placed;
+        state.gridRows = maxR - minR + 1;
+        state.gridCols = maxC - minC + 1;
+        el.layoutNote.textContent = leftovers.length
+          ? `Đã xếp ${placed.length} từ (${leftovers.length} từ chưa có giao cắt)`
+          : `Đã xếp đủ ${placed.length} từ giao cắt`;
+      }
+
+      function getWordAtCell(cellKey, preferredDir) {
+        const cell = state.cells.get(cellKey);
+        if (!cell || !cell.words.length) return null;
+        const match = cell.words.find((w) => w.dir === preferredDir) || cell.words[0];
+        return state.placedWords.find((p) => p.id === match.id) || null;
+      }
+
+      function syncSolvedWords() {
+        let newlySolved = 0;
+        for (const p of state.placedWords) {
+          if (p.solved) continue;
+          const complete = p.cells.every((k) => state.cells.get(k)?.revealed);
+          if (complete) {
+            p.solved = true; newlySolved++; state.streak++;
+            state.score += p.word.length * 10 + state.streak * 5;
+          }
+        }
+        return newlySolved;
+      }
+
+      function getWordLetterState(wordId) {
+        if (!state.wordLetterStates.has(wordId)) {
+          state.wordLetterStates.set(wordId, new Map());
+        }
+        return state.wordLetterStates.get(wordId);
+      }
+
+      function syncCrossingsForCell(cellKey, letter) {
+        const cell = state.cells.get(cellKey);
+        if (!cell) return;
+        for (const ref of cell.words) {
+          const wState = getWordLetterState(ref.id);
+          if (!wState.has(letter)) {
+            const wordObj = state.placedWords.find((p) => p.id === ref.id);
+            const hasLetter = wordObj ? wordObj.word.includes(letter) : false;
+            wState.set(letter, hasLetter ? "hit" : "miss");
+          }
+        }
+      }
+
+      function pickLetter(rawLetter) {
+        const letter = cleanWord(rawLetter).slice(0, 1);
+        if (!letter) return;
+
+        const activeWord = state.activeCellKey ? getWordAtCell(state.activeCellKey, state.activeDir) : null;
+        if (!activeWord) return;
+
+        const wState = getWordLetterState(activeWord.id);
+        if (wState.has(letter)) return;
+
+        let hitCount = 0;
+        activeWord.cells.forEach((k) => {
+          const cell = state.cells.get(k);
+          if (cell && cell.answer === letter && !cell.revealed) {
+            cell.revealed = true;
+            hitCount++;
+            syncCrossingsForCell(k, letter);
+          }
+        });
+
+        const isHit = hitCount > 0;
+        wState.set(letter, isHit ? "hit" : "miss");
+        const newlySolved = syncSolvedWords();
+        const dirLabel = activeWord.dir === "across" ? "Hàng ngang" : "Hàng dọc";
+
+        const cfg = DIFF_CONFIG[state.difficulty] || DIFF_CONFIG.medium;
+        const activeTeam = state.teams[state.turnIdx];
+        if (isHit) {
+          const pts = hitCount * cfg.hitPts * (newlySolved > 0 ? cfg.streakMult : 1);
+          state.score += pts;
+          if (activeTeam) {
+            activeTeam.score += pts;
+            if (newlySolved > 0) activeTeam.streak += newlySolved;
+          }
+          if (newlySolved > 0) {
+            playWordSolved();
+            const allDone = state.placedWords.every((p) => p.solved);
+            el.feedbackBar.className = "feedback-bar ok";
+            el.feedbackBar.textContent = allDone
+              ? `🏆 Xuất sắc! Đã giải xong toàn bộ ô chữ (${state.score} điểm)!`
+              : `🎉 ${activeTeam ? activeTeam.name + ": " : ""}Chữ "${letter}" đúng ở ${dirLabel} #${activeWord.num}! (+${pts}đ)`;
+          } else {
+            playHit();
+            el.feedbackBar.className = "feedback-bar ok";
+            el.feedbackBar.textContent = `✓ ${activeTeam ? activeTeam.name + ": " : ""}Chữ "${letter}" đúng ở ${dirLabel} #${activeWord.num} (+${pts}đ).`;
+          }
+        } else {
+          state.streak = 0;
+          if (activeTeam) activeTeam.streak = 0;
+          if (state.teamCount > 1) state.turnIdx = (state.turnIdx + 1) % state.teamCount;
+          playMiss();
+          el.feedbackBar.className = "feedback-bar bad";
+          el.feedbackBar.textContent = `✕ Chữ "${letter}" không có ở ${dirLabel} #${activeWord.num}${state.teamCount > 1 ? " — chuyển lượt sang " + state.teams[state.turnIdx].name : ""}.`;
+        }
+        renderAll();
+        renderScoreboard();
+      }
+
+      function revealOneLetterInActiveWord() {
+        const activeWord = state.activeCellKey ? getWordAtCell(state.activeCellKey, state.activeDir) : null;
+        if (!activeWord) return;
+        const targetKey = activeWord.cells.find((k) => !state.cells.get(k)?.revealed);
+        if (!targetKey) return;
+        const cell = state.cells.get(targetKey);
+        cell.revealed = true;
+        state.score = Math.max(0, state.score - 10);
+        syncSolvedWords();
+        playHit();
+        el.feedbackBar.className = "feedback-bar ok";
+        el.feedbackBar.textContent = `💡 Đã mở chữ "${cell.answer}" (-10đ).`;
+        renderAll();
+      }
+
+      function jumpToNextUnsolvedWord() {
+        const idx = state.placedWords.findIndex((p) => !p.solved);
+        if (idx === -1) return;
+        const w = state.placedWords[idx];
+        state.activeDir = w.dir;
+        state.activeCellKey = w.cells.find((k) => !state.cells.get(k)?.revealed) || w.cells[0];
+        renderAll();
+      }
+
+      function renderBoard() {
+        el.cwGrid.style.gridTemplateColumns = `repeat(${state.gridCols}, var(--tile-size))`;
+        el.cwGrid.innerHTML = "";
+        const activeWord = state.activeCellKey ? getWordAtCell(state.activeCellKey, state.activeDir) : null;
+        const activeSet = new Set(activeWord ? activeWord.cells : []);
+        const solvedCellSet = new Set();
+        state.placedWords.forEach((p) => { if (p.solved) p.cells.forEach((k) => solvedCellSet.add(k)); });
+
+        for (let r = 0; r < state.gridRows; r++) {
+          for (let c = 0; c < state.gridCols; c++) {
+            const k = keyOf(r, c);
+            const cell = state.cells.get(k);
+            const div = document.createElement("div");
+            if (!cell) { div.className = "cw-cell block"; el.cwGrid.appendChild(div); continue; }
+            div.className = "cw-cell tile";
+            if (activeSet.has(k)) div.classList.add("in-word");
+            if (state.activeCellKey === k) div.classList.add("active");
+            if (cell.revealed) div.classList.add("revealed");
+            if (solvedCellSet.has(k)) div.classList.add("solved-word");
+            if (cell.nums.length) {
+              const numEl = document.createElement("span");
+              numEl.className = "cw-num"; numEl.textContent = cell.nums.join("/");
+              div.appendChild(numEl);
+            }
+            const chEl = document.createElement("span");
+            chEl.textContent = cell.revealed ? cell.answer : "";
+            div.appendChild(chEl);
+            div.addEventListener("click", () => {
+              if (state.activeCellKey === k) {
+                const hasAcross = cell.words.some((w) => w.dir === "across");
+                const hasDown = cell.words.some((w) => w.dir === "down");
+                if (hasAcross && hasDown) state.activeDir = state.activeDir === "across" ? "down" : "across";
+              } else {
+                state.activeCellKey = k;
+                const w = getWordAtCell(k, state.activeDir);
+                if (w) state.activeDir = w.dir;
+              }
+              renderAll();
+            });
+            el.cwGrid.appendChild(div);
+          }
+        }
+      }
+
+      function renderKeypad() {
+        el.keypadRows.innerHTML = "";
+        const activeWord = state.activeCellKey ? getWordAtCell(state.activeCellKey, state.activeDir) : null;
+        const wState = activeWord ? getWordLetterState(activeWord.id) : new Map();
+
+        KEY_ROWS.forEach((row) => {
+          const rowDiv = document.createElement("div");
+          rowDiv.className = "key-row";
+          row.forEach((letter) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            const status = wState.get(letter);
+            btn.className = `key-btn${status === "hit" ? " picked-hit" : status === "miss" ? " picked-miss" : ""}`;
+            btn.textContent = letter;
+            btn.disabled = Boolean(status) || !activeWord || activeWord.solved;
+            btn.addEventListener("click", () => pickLetter(letter));
+            rowDiv.appendChild(btn);
+          });
+          el.keypadRows.appendChild(rowDiv);
+        });
+        const label = activeWord ? `#${activeWord.num} ${activeWord.dir === "across" ? "Ngang" : "Dọc"}` : "Chưa chọn";
+        el.pickedSummary.textContent = `${label}: ${wState.size}/26`;
+      }
+
+      function renderClues() {
+        const activeWord = state.activeCellKey ? getWordAtCell(state.activeCellKey, state.activeDir) : null;
+        if (activeWord) {
+          el.activeClueTag.textContent = `${activeWord.num}. ${activeWord.dir === "across" ? "NGANG" : "DỌC"} (${activeWord.word.length} chữ)`;
+          el.activeClueText.textContent = activeWord.clue;
+          el.activeClueVi.textContent = activeWord.vi ? `Gợi ý tiếng Việt: ${activeWord.vi}` : "";
+        } else {
+          el.activeClueTag.textContent = "Ô CHỮ";
+          el.activeClueText.textContent = "Chọn một từ ở danh sách bên dưới.";
+          el.activeClueVi.textContent = "";
+        }
+        const buildList = (container, dir) => {
+          container.innerHTML = "";
+          state.placedWords.filter((p) => p.dir === dir).forEach((p) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `clue-item${activeWord && activeWord.id === p.id ? " active" : ""}${p.solved ? " solved" : ""}`;
+            btn.innerHTML = `<span class="clue-num-badge">${p.num}</span><span>${esc(p.clue)}</span>`;
+            btn.addEventListener("click", () => { state.activeDir = dir; state.activeCellKey = p.cells[0]; renderAll(); });
+            container.appendChild(btn);
+          });
+        };
+        buildList(el.acrossList, "across");
+        buildList(el.downList, "down");
+      }
+
+      function renderHud() {
+        const total = state.placedWords.length;
+        const solvedCount = state.placedWords.filter((p) => p.solved).length;
+        const pct = total ? Math.round((solvedCount / total) * 100) : 0;
+        el.scorePill.textContent = `⭐ ${state.score} điểm`;
+        el.solvedPill.textContent = `✅ ${solvedCount} / ${total} từ`;
+        el.streakPill.textContent = `🔥 Chuỗi: ${state.streak}`;
+        el.progressFill.style.width = `${pct}%`;
+        el.pctLabel.textContent = `${pct}%`;
+      }
+
+      function renderAll() { renderBoard(); renderKeypad(); renderClues(); renderHud(); }
+
+      /* Builder & Smart Unit Matcher */
+      function populateUnits(grade) {
+        const maxU = Number(grade) === 5 ? 20 : 10;
+        const opts = ['<option value="0">Unit 0</option>'];
+        for (let i = 1; i <= maxU; i++) {
+          const topic = UNIT_BANK[`${grade}_${i}`]?.topic;
+          opts.push(`<option value="${i}">Unit ${i}${topic ? ` – ${topic}` : ""}</option>`);
+        }
+        opts.push('<option value="hk1">Ôn tập HK1</option><option value="hk2">Ôn tập HK2</option>');
+        el.unitSelect.innerHTML = opts.join("");
+        if (el.unitSelect.querySelector(`option[value="${state.unit}"]`)) el.unitSelect.value = String(state.unit);
+      }
+
+      let draftEntries = [];
+      function renderWordRows() {
+        el.wordRows.innerHTML = "";
+        draftEntries.forEach((entry, idx) => {
+          const row = document.createElement("div");
+          row.className = "word-row";
+          row.innerHTML = `
+            <input class="field-input w-inp" placeholder="Từ (A-Z)" value="${esc(entry.word)}" />
+            <input class="field-input c-inp" placeholder="Gợi ý tiếng Anh" value="${esc(entry.clue)}" />
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost btn-mini up-w" title="Lên">▲</button>
+              <button type="button" class="btn btn-ghost btn-mini dn-w" title="Xuống">▼</button>
+              <button type="button" class="btn btn-exit btn-mini del-w">Xóa</button>
+            </div>
+          `;
+          row.querySelector(".w-inp").addEventListener("input", (e) => { entry.word = cleanWord(e.target.value); });
+          row.querySelector(".c-inp").addEventListener("input", (e) => { entry.clue = e.target.value; });
+          row.querySelector(".up-w").addEventListener("click", () => {
+            if (idx > 0) { [draftEntries[idx - 1], draftEntries[idx]] = [draftEntries[idx], draftEntries[idx - 1]]; renderWordRows(); }
+          });
+          row.querySelector(".dn-w").addEventListener("click", () => {
+            if (idx < draftEntries.length - 1) { [draftEntries[idx + 1], draftEntries[idx]] = [draftEntries[idx], draftEntries[idx + 1]]; renderWordRows(); }
+          });
+          row.querySelector(".del-w").addEventListener("click", () => {
+            if (draftEntries.length > 2) { draftEntries.splice(idx, 1); renderWordRows(); }
+          });
+          el.wordRows.appendChild(row);
+        });
+      }
+
+      function recommendBestUnitForEntries(entries, fallbackGrade, fallbackUnit) {
+        const words = new Set(entries.map((e) => cleanWord(e.word)).filter(Boolean));
+        let best = null;
+        for (const [key, pack] of Object.entries(UNIT_BANK)) {
+          const [gStr, uStr] = key.split("_");
+          const bankWords = pack.entries.map((x) => x.word);
+          const overlap = bankWords.filter((w) => words.has(w));
+          const score = overlap.length * 10 + (key === `${fallbackGrade}_${fallbackUnit}` ? 2 : 0);
+          if (!best || score > best.score) {
+            best = { grade: Number(gStr), unit: uStr, topic: pack.topic, overlap, entries: pack.entries, score };
+          }
+        }
+        if (!best || best.overlap.length === 0) {
+          const pack = UNIT_BANK[`${fallbackGrade}_${fallbackUnit}`] || UNIT_BANK["5_1"];
+          return { grade: Number(fallbackGrade), unit: String(fallbackUnit), topic: pack.topic || "Chuẩn Unit", overlap: [], entries: pack.entries };
+        }
+        return best;
+      }
+
+      function loadInitialEntries() {
+        const saved = readSets()[setKey(state.grade, state.unit)];
+        if (saved && Array.isArray(saved.entries) && saved.entries.length >= 2) { state.entries = saved.entries; return; }
+        try {
+          const raw = sessionStorage.getItem(BRIDGE_KEY);
+          if (raw) {
+            const payload = JSON.parse(raw);
+            if (Array.isArray(payload.vocabulary) && payload.vocabulary.length >= 2) {
+              state.entries = payload.vocabulary.slice(0, 8).map((v) => ({
+                word: cleanWord(v.en || v.word || ""),
+                clue: v.definition || v.sentence || `Meaning: ${v.vi || ""}`,
+                vi: v.vi || ""
+              })).filter((x) => x.word.length >= 2);
+              if (state.entries.length >= 2) return;
+            }
+          }
+        } catch (_) {}
+        const pack = UNIT_BANK[`${state.grade}_${state.unit}`] || UNIT_BANK["5_1"];
+        state.entries = pack.entries.slice();
+      }
+
+      function startGame() {
+        state.score = 0; state.streak = 0; state.wordLetterStates.clear();
+        generateLayout(state.entries);
+        const firstWord = state.placedWords[0];
+        state.activeCellKey = firstWord ? firstWord.cells[0] : null;
+        state.activeDir = firstWord ? firstWord.dir : "across";
+        el.feedbackBar.className = "feedback-bar";
+        el.feedbackBar.textContent = "Chọn chữ cái trong bảng bên dưới để tự động mở đúng vị trí của từ đang giải.";
+        const topic = UNIT_BANK[`${state.grade}_${state.unit}`]?.topic;
+        syncUnitLabels();
+        renderAll();
+      }
+
+      function esc(v) {
+        return String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      }
+
+
+      const WARRIOR_ROSTER = [
+        { emblem: "🦅", defaultName: "Đội Ưng Vàng" },
+        { emblem: "🐺", defaultName: "Đội Sói Bạc" },
+        { emblem: "🐉", defaultName: "Đội Long Lửa" },
+        { emblem: "🛡️", defaultName: "Đội Khiên Thép" }
+      ];
+      const DIFF_CONFIG = {
+        easy: { label: "Dễ (Easy)", revealFirst: true, hintCost: 0, streakMult: 1, hitPts: 8 },
+        medium: { label: "Vừa (Medium)", revealFirst: false, hintCost: 10, streakMult: 1, hitPts: 5 },
+        warrior: { label: "Chiến binh (Difficult)", revealFirst: false, hintCost: 999, streakMult: 2, hitPts: 10 }
+      };
+
+      state.inLobby = true;
+      state.teamCount = 1;
+      state.difficulty = "medium";
+      state.teams = WARRIOR_ROSTER.map((r, i) => ({ id: i, emblem: r.emblem, name: r.defaultName, score: 0, streak: 0 }));
+      state.turnIdx = 0;
+
+      const lobbyEl = {
+        screen: document.getElementById("lobbyScreen"),
+        badge: document.getElementById("lobbyUnitBadge"),
+        modeChoices: document.getElementById("modeChoices"),
+        diffChoices: document.getElementById("diffChoices"),
+        teamsGrid: document.getElementById("teamsSetupGrid"),
+        builderBtn: document.getElementById("lobbyBuilderBtn"),
+        backBtn: document.getElementById("lobbyBackBtn"),
+        enterBtn: document.getElementById("enterArenaBtn"),
+        scoreboard: document.getElementById("scoreboardBar"),
+        workspace: document.getElementById("arenaWorkspace"),
+        lobbyBtn: document.getElementById("lobbyBtn")
+      };
+
+      function renderLobbyTeams() {
+        lobbyEl.teamsGrid.innerHTML = "";
+        for (let i = 0; i < state.teamCount; i++) {
+          const t = state.teams[i];
+          const card = document.createElement("div");
+          card.className = "team-card";
+          card.innerHTML = `
+            <div class="team-card-top">
+              <strong>${t.emblem} Chiến binh ${i + 1}</strong>
+              <span class="warrior-pill">Đội ${i + 1}</span>
+            </div>
+            <input class="team-name-inp" maxlength="24" value="${esc(t.name)}" aria-label="Tên đội ${i + 1}" />
+          `;
+          card.querySelector("input").addEventListener("input", (e) => { t.name = e.target.value.trim() || WARRIOR_ROSTER[i].defaultName; });
+          lobbyEl.teamsGrid.appendChild(card);
+        }
+      }
+
+      function renderScoreboard() {
+        if (state.teamCount <= 1) {
+          lobbyEl.scoreboard.classList.add("hidden");
+          return;
+        }
+        lobbyEl.scoreboard.classList.remove("hidden");
+        lobbyEl.scoreboard.innerHTML = "";
+        for (let i = 0; i < state.teamCount; i++) {
+          const t = state.teams[i];
+          const div = document.createElement("div");
+          div.className = `team-hud${i === state.turnIdx ? " turn" : ""}`;
+          div.innerHTML = `
+            <div>
+              <div class="team-hud-name">${t.emblem} ${esc(t.name)}</div>
+              <div class="team-hud-sub">${i === state.turnIdx ? "⚔️ Đang lượt" : "Chờ lượt"} • 🔥 ${t.streak}</div>
+            </div>
+            <div class="team-hud-pts">${t.score}đ</div>
+          `;
+          div.addEventListener("click", () => { state.turnIdx = i; renderScoreboard(); });
+          lobbyEl.scoreboard.appendChild(div);
+        }
+      }
+
+      function applyDifficultyStyle() {
+        document.body.classList.toggle("mode-warrior", state.difficulty === "warrior");
+        const cfg = DIFF_CONFIG[state.difficulty] || DIFF_CONFIG.medium;
+        el.revealLetterBtn.disabled = cfg.hintCost >= 999;
+        el.revealLetterBtn.textContent = cfg.hintCost >= 999 ? "🛡️ Chiến binh (tắt gợi ý)" : `💡 Mở 1 chữ (-${cfg.hintCost}đ)`;
+      }
+
+      function syncUnitLabels() {
+        const topic = UNIT_BANK[`${state.grade}_${state.unit}`]?.topic;
+        const label = `Lớp ${state.grade} • Unit ${state.unit}${topic ? ` – ${topic}` : ""}`;
+        lobbyEl.badge.textContent = label;
+        el.sub.textContent = `${label} • Ô chữ tương tác`;
+      }
+
+      function showLobby() {
+        state.inLobby = true;
+        lobbyEl.screen.classList.remove("hidden");
+        lobbyEl.workspace.classList.add("hidden");
+        lobbyEl.scoreboard.classList.add("hidden");
+        syncUnitLabels();
+        renderLobbyTeams();
+      }
+
+      function enterArena() {
+        state.inLobby = false;
+        for (let i = 0; i < 4; i++) { state.teams[i].score = 0; state.teams[i].streak = 0; }
+        state.turnIdx = 0;
+        lobbyEl.screen.classList.add("hidden");
+        lobbyEl.workspace.classList.remove("hidden");
+        applyDifficultyStyle();
+        startGame();
+        const cfg = DIFF_CONFIG[state.difficulty] || DIFF_CONFIG.medium;
+        if (cfg.revealFirst) {
+          state.placedWords.forEach((p) => {
+            const firstKey = p.cells[0];
+            if (firstKey && state.cells.get(firstKey)) state.cells.get(firstKey).revealed = true;
+          });
+          syncSolvedWords();
+          renderAll();
+        }
+        renderScoreboard();
+      }
+
+      /* Events */
+      window.addEventListener("keydown", (e) => {
+        if (el.builderModal.classList.contains("open")) return;
+        if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); pickLetter(e.key); }
+      });
+
+      el.toggleDirBtn.addEventListener("click", () => { state.activeDir = state.activeDir === "across" ? "down" : "across"; renderAll(); });
+      el.speakClueBtn.addEventListener("click", () => {
+        const w = state.activeCellKey ? getWordAtCell(state.activeCellKey, state.activeDir) : null;
+        if (w) speak(w.clue);
+      });
+      el.revealLetterBtn.addEventListener("click", revealOneLetterInActiveWord);
+      el.nextWordBtn.addEventListener("click", jumpToNextUnsolvedWord);
+      el.resetBtn.addEventListener("click", startGame);
+      el.exitBtn.addEventListener("click", () => {
+        try { if (window.parent && window.parent !== window) { window.parent.postMessage({ type: "GS_CLOSE_OVERLAY" }, "*"); return; } } catch (_) {}
+        if (window.history.length > 1) window.history.back();
+        else window.location.href = "../index.html";
+      });
+
+      el.openBuilderBtn.addEventListener("click", () => {
+        el.gradeSelect.value = String(state.grade);
+        populateUnits(state.grade);
+        draftEntries = state.entries.map((x) => ({ word: x.word, clue: x.clue, vi: x.vi || "" }));
+        renderWordRows();
+        el.recBox.classList.remove("open");
+        el.builderStatus.textContent = "";
+        el.builderModal.classList.add("open");
+      });
+      el.closeBuilderBtn.addEventListener("click", () => el.builderModal.classList.remove("open"));
+      el.gradeSelect.addEventListener("change", () => populateUnits(el.gradeSelect.value));
+      el.addWordRowBtn.addEventListener("click", () => { draftEntries.push({ word: "", clue: "", vi: "" }); renderWordRows(); });
+
+      el.loadSetBtn.addEventListener("click", () => {
+        const g = Number(el.gradeSelect.value), u = el.unitSelect.value;
+        const found = readSets()[setKey(g, u)];
+        if (found && Array.isArray(found.entries)) {
+          draftEntries = found.entries.map((x) => ({ word: x.word, clue: x.clue, vi: x.vi || "" }));
+          renderWordRows();
+          el.builderStatus.textContent = `Đã tải bộ đã lưu cho Lớp ${g} - Unit ${u}.`;
+          return;
+        }
+        const pack = UNIT_BANK[`${g}_${u}`];
+        if (pack) {
+          draftEntries = pack.entries.map((x) => ({ word: x.word, clue: x.clue, vi: x.vi || "" }));
+          renderWordRows();
+          el.builderStatus.textContent = `Đã nạp mẫu chuẩn Lớp ${g} - Unit ${u} (${pack.topic}).`;
+        } else {
+          el.builderStatus.textContent = `Chưa có bộ lưu cho Lớp ${g} - Unit ${u}.`;
+        }
+      });
+
+      el.recommendSaveBtn.addEventListener("click", () => {
+        const rec = recommendBestUnitForEntries(draftEntries, el.gradeSelect.value, el.unitSelect.value);
+        state.pendingRecommendation = rec;
+        el.recTitle.textContent = `🎯 Hệ thống đề xuất: Lớp ${rec.grade} – Unit ${rec.unit} (${rec.topic})`;
+        el.recMeta.textContent = rec.overlap.length
+          ? `Khớp ${rec.overlap.length} từ với danh sách hiện tại (${rec.overlap.join(", ")}). Bạn có thể áp dụng & lưu ngay, rồi sắp xếp ▲/▼.`
+          : `Chưa trùng từ khóa nổi bật — đề xuất lưu theo bộ chuẩn Lớp ${rec.grade} – Unit ${rec.unit}.`;
+        el.recChips.innerHTML = rec.entries.map((v) => `<span class="chip-item"><strong>${esc(v.word)}</strong> (${esc(v.vi)})</span>`).join("");
+        el.recBox.classList.add("open");
+      });
+      el.closeRecBtn.addEventListener("click", () => el.recBox.classList.remove("open"));
+
+      el.confirmRecSaveBtn.addEventListener("click", () => {
+        const rec = state.pendingRecommendation;
+        if (!rec) return;
+        el.gradeSelect.value = String(rec.grade);
+        populateUnits(rec.grade);
+        el.unitSelect.value = String(rec.unit);
+        draftEntries = rec.entries.map((x) => ({ word: x.word, clue: x.clue, vi: x.vi || "" }));
+        renderWordRows();
+
+        const sets = readSets();
+        sets[setKey(rec.grade, rec.unit)] = { grade: rec.grade, unit: rec.unit, entries: draftEntries, updatedAt: Date.now() };
+        writeSets(sets);
+
+        state.grade = rec.grade; state.unit = String(rec.unit); state.entries = draftEntries.slice();
+        el.recBox.classList.remove("open");
+        el.builderModal.classList.remove("open");
+        startGame();
+        if (state.inLobby) showLobby();
+      });
+
+      el.saveApplyBtn.addEventListener("click", () => {
+        const g = Number(el.gradeSelect.value), u = el.unitSelect.value;
+        const cleaned = draftEntries.map((d) => ({ word: cleanWord(d.word), clue: (d.clue || "").trim() || "Vocabulary word", vi: d.vi || "" })).filter((d) => d.word.length >= 2);
+        if (cleaned.length < 2) { el.builderStatus.textContent = "Cần ít nhất 2 từ hợp lệ (A–Z)."; return; }
+        const sets = readSets();
+        sets[setKey(g, u)] = { grade: g, unit: u, entries: cleaned, updatedAt: Date.now() };
+        writeSets(sets);
+        state.grade = g; state.unit = String(u); state.entries = cleaned;
+        el.builderModal.classList.remove("open");
+        startGame();
+        if (state.inLobby) showLobby();
+      });
+
+      lobbyEl.modeChoices.querySelectorAll(".choice-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lobbyEl.modeChoices.querySelectorAll(".choice-card").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.teamCount = Number(btn.dataset.mode) || 1;
+          renderLobbyTeams();
+        });
+      });
+      lobbyEl.diffChoices.querySelectorAll(".choice-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          lobbyEl.diffChoices.querySelectorAll(".choice-card").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.difficulty = btn.dataset.diff || "medium";
+          applyDifficultyStyle();
+        });
+      });
+      lobbyEl.builderBtn.addEventListener("click", () => el.openBuilderBtn.click());
+      lobbyEl.backBtn.addEventListener("click", () => el.exitBtn.click());
+      lobbyEl.enterBtn.addEventListener("click", enterArena);
+      lobbyEl.lobbyBtn.addEventListener("click", showLobby);
+
+      if (params.get("title")) el.title.textContent = params.get("title");
+      loadInitialEntries();
+      renderLobbyTeams();
+      showLobby();
+    })();
+  </script>
+</body>
+</html>

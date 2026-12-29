@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Luyện Tập Global Success</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --accent: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f0f9ff;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+        .top-banner {
+            background: linear-gradient(125deg, var(--primary), var(--accent));
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 22px 24px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .score-box {
+            background: rgba(15, 23, 42, 0.25);
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .panel {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+            margin-bottom: 18px;
+        }
+        .panel h2 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .vocab-card {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+        }
+        .vocab-word {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .vocab-ipa {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin: 2px 0 6px;
+        }
+        .vocab-meaning {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .question-card {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .question-prompt {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .options-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        .option-btn {
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+        .option-btn.correct {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: #065f46;
+        }
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            min-height: 20px;
+        }
+        .draft-notice {
+            background: #fffbeb;
+            border: 1.5px dashed var(--warning);
+            color: #92400e;
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 0.94rem;
+            font-weight: 700;
+        }
+        .btn-speak {
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-speak:hover {
+            background: #e0f2fe;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-banner">
+            <div>
+                <h1 id="page-title">Bài Luyện Tập Global Success</h1>
+                <div class="badge-row">
+                    <span class="badge" id="badge-grade">Khối: Lớp 5</span>
+                    <span class="badge" id="badge-unit">Unit: 1</span>
+                    <span class="badge" id="badge-topic">Chủ đề: Tổng hợp</span>
+                </div>
+            </div>
+            <div class="score-box">
+                Điểm: <span id="score-val">0</span> / <span id="total-q-val">0</span>
+            </div>
+        </header>
+
+        <section class="panel" id="vocab-section" style="display:none;">
+            <h2>Từ Vựng Trọng Tâm</h2>
+            <div class="vocab-grid" id="vocab-grid"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Bài Tập Tương Tác</h2>
+            <div id="questions-container"></div>
+            <div class="draft-notice" id="draft-notice">
+                Đây là trang mẫu dùng chung cho thư mục <code>exercises/</code> khi test offline. Bạn có thể nhân bản hoặc thêm câu hỏi riêng cho từng Unit/dạng bài.
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/core/game-bridge.js"></script>
+    <script src="/js/data/grade5/unit1.js"></script>
+    <script>
+        function parseRouteInfo() {
+            const path = decodeURIComponent(window.location.pathname || "");
+            const params = new URLSearchParams(window.location.search);
+
+            let grade = params.get("grade") || "";
+            let unit = params.get("unit") || "";
+            let topic = params.get("topic") || "";
+
+            const gradeMatch = path.match(/lop(\d+)/i);
+            if (!grade && gradeMatch) grade = gradeMatch[1];
+
+            const unitTopicMatch = path.match(/u(\d+)-([a-z0-9_-]+)\.html$/i);
+            if (unitTopicMatch) {
+                if (!unit) unit = unitTopicMatch[1];
+                if (!topic) topic = unitTopicMatch[2];
+            }
+
+            const topicLabels = {
+                vocab: "Từ vựng",
+                grammar: "Ngữ pháp",
+                lesson: "Bài học",
+                review: "Ôn tập",
+                hard: "Thử thách"
+            };
+
+            return {
+                grade: grade || "5",
+                unit: unit || "1",
+                topicKey: topic || "lesson",
+                topicLabel: topicLabels[topic] || (topic ? topic : "Bài học")
+            };
+        }
+
+        function speakText(text) {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = "en-US";
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function getPayloadForRoute(info) {
+            if (window.GameBridge && typeof window.GameBridge.getActivePayload === "function") {
+                const active = window.GameBridge.getActivePayload();
+                if (active && ((active.vocabulary && active.vocabulary.length) || (active.questions && active.questions.length))) {
+                    return active;
+                }
+            }
+            if (window.GameBridge && typeof window.GameBridge.getUnitData === "function") {
+                const unitData = window.GameBridge.getUnitData(Number(info.grade), Number(info.unit));
+                if (unitData) return unitData;
+            }
+            if (window.UNIT_CONTENT_BANK && window.UNIT_CONTENT_BANK[`${info.grade}_${info.unit}`]) {
+                return window.UNIT_CONTENT_BANK[`${info.grade}_${info.unit}`];
+            }
+            return null;
+        }
+
+        function renderTemplate() {
+            const info = parseRouteInfo();
+            document.getElementById("page-title").textContent =
+                `Lớp ${info.grade} • Unit ${info.unit} — ${info.topicLabel}`;
+            document.getElementById("badge-grade").textContent = `Khối: Lớp ${info.grade}`;
+            document.getElementById("badge-unit").textContent = `Unit ${info.unit}`;
+            document.getElementById("badge-topic").textContent = `Dạng bài: ${info.topicLabel}`;
+
+            const payload = getPayloadForRoute(info);
+            const vocabList = (payload && Array.isArray(payload.vocabulary)) ? payload.vocabulary : [];
+            const rawQuestions = (payload && Array.isArray(payload.questions)) ? payload.questions : [];
+
+            if (vocabList.length > 0 && info.topicKey !== "grammar") {
+                const vocabSec = document.getElementById("vocab-section");
+                const vocabGrid = document.getElementById("vocab-grid");
+                vocabSec.style.display = "block";
+                vocabGrid.innerHTML = vocabList.map(item => {
+                    const word = item.word || item.term || item.en || "";
+                    const ipa = item.ipa || item.pronunciation || "";
+                    const meaning = item.meaning || item.vi || "";
+                    const safeWord = String(word).replace(/'/g, "\'");
+                    return `
+                        <div class="vocab-card">
+                            <div class="vocab-word">${word}</div>
+                            ${ipa ? `<div class="vocab-ipa">${ipa}</div>` : ""}
+                            <div class="vocab-meaning">${meaning}</div>
+                            ${word ? `<button type="button" class="btn-speak" onclick="speakText('${safeWord}')">Nghe phát âm</button>` : ""}
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            const questions = rawQuestions.length > 0 ? rawQuestions : [
+                {
+                    q: `Chọn đáp án đúng cho mẫu câu ôn tập Lớp ${info.grade} - Unit ${info.unit}: "What's your _______?"`,
+                    options: ["favourite subject", "subject favourite", "favourites subject", "subject favourites"],
+                    answer: 0,
+                    explain: "Cấu trúc chuẩn: What's your favourite subject?"
+                },
+                {
+                    q: `Điền từ thích hợp vào câu: "I _______ English on Mondays and Wednesdays."`,
+                    options: ["have", "has", "am", "do"],
+                    answer: 0,
+                    explain: "Chủ ngữ 'I' đi với động từ 'have'."
+                }
+            ];
+
+            document.getElementById("total-q-val").textContent = String(questions.length);
+            let score = 0;
+            const answered = new Set();
+
+            const qContainer = document.getElementById("questions-container");
+            qContainer.innerHTML = questions.map((item, idx) => {
+                const qText = item.q || item.question || item.prompt || `Câu ${idx + 1}`;
+                const opts = Array.isArray(item.options) ? item.options : [];
+                const ansIndex = typeof item.answer === "number" ? item.answer : 0;
+                const explain = item.explain || item.explanation || "";
+
+                const optHtml = opts.map((opt, oIdx) => `
+                    <button type="button" class="option-btn" data-q="${idx}" data-o="${oIdx}" data-correct="${ansIndex}" data-explain="${encodeURIComponent(explain)}">
+                        ${String.fromCharCode(65 + oIdx)}. ${opt}
+                    </button>
+                `).join("");
+
+                return `
+                    <div class="question-card">
+                        <div class="question-prompt">Câu ${idx + 1}: ${qText}</div>
+                        <div class="options-list">${optHtml}</div>
+                        <div class="feedback" id="fb-${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            qContainer.addEventListener("click", (e) => {
+                const btn = e.target.closest(".option-btn");
+                if (!btn) return;
+                const qIdx = Number(btn.dataset.q);
+                const oIdx = Number(btn.dataset.o);
+                const cIdx = Number(btn.dataset.correct);
+                const expText = decodeURIComponent(btn.dataset.explain || "");
+
+                const card = btn.closest(".question-card");
+                const allBtns = card.querySelectorAll(".option-btn");
+                allBtns.forEach((b, i) => {
+                    b.disabled = true;
+                    if (i === cIdx) b.classList.add("correct");
+                });
+
+                const fb = document.getElementById(`fb-${qIdx}`);
+                if (oIdx === cIdx) {
+                    if (!answered.has(qIdx)) {
+                        answered.add(qIdx);
+                        score += 1;
+                        document.getElementById("score-val").textContent = String(score);
+                    }
+                    fb.style.color = "#065f46";
+                    fb.textContent = `Chính xác! ${expText}`;
+                } else {
+                    btn.classList.add("wrong");
+                    fb.style.color = "#991b1b";
+                    fb.textContent = `Chưa đúng. ${expText}`;
+                }
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", renderTemplate);
+    </script>
+</body>
+</html>

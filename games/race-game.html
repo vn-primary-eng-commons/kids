@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasure Hunt - Board Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+  }
+
+  :root {
+      --droplet-color: #eef9ff;
+      --droplet-shadow-light: 8px 8px 16px #c5d3dc, -8px -8px 16px #ffffff;
+      --droplet-shadow-inset: inset 3px 3px 6px rgba(0,0,0,0.1), inset -3px -3px 6px rgba(255,255,255,0.7);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Baloo 2", sans-serif; }
+
+  body {
+    background: var(--droplet-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    justify-content: flex-start;
+    padding-top: 10px;
+  }
+
+  header {
+    font-size: clamp(24px, 4vw, 46px);
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    text-align: center;
+    color: #e67e22;
+    text-shadow:
+      2px 2px 0 #fff,
+      4px 4px 0 #c0392b,
+      6px 6px 15px rgba(0,0,0,0.7);
+  }
+
+  #turnIndicator { display: none; }
+
+  #gameLayout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    flex-grow: 1;
+    padding: 0 10px 10px 10px;
+  }
+
+  #boardContainer {
+    position: relative;
+    flex: 1 1 auto;
+    width: min(62vw, 960px);
+    max-width: 1184px;
+    max-height: 76vh;
+    background: url("../images/games/treasure_hunt/pirate-game-bg.png") center/contain no-repeat, var(--droplet-color);
+    border-radius: 20px;
+    box-shadow: var(--droplet-shadow-light);
+    margin: 0 12px;
+    aspect-ratio: 1184 / 864;
+  }
+
+  #stepsContainer {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5;
+  }
+  .step-dot {
+      position: absolute; width: clamp(20px, 1.8vw, 35px); height: clamp(20px, 1.8vw, 35px);
+      background-color: #dbeaf5; border: none; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 2px 2px 4px rgba(0,0,0,0.1), inset -2px -2px 4px rgba(255,255,255,0.8);
+      transition: all 0.3s ease-in-out;
+      display: flex; justify-content: center; align-items: center;
+      font-weight: 800; font-size: clamp(12px, 1.2vw, 20px); color: #333;
+  }
+  .step-dot.start-end {
+      background-color: #f39c12; width: clamp(30px, 2.5vw, 45px); height: clamp(30px, 2.5vw, 45px);
+      font-size: clamp(10px, 1vw, 16px); color: #fff; text-shadow: 0 0 3px rgba(0,0,0,0.5);
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+  }
+  .step-dot.cat-on { background-color: #1e90ff; box-shadow: 0 0 10px #1e90ff, 0 0 20px rgba(30, 144, 255, 0.5); }
+  .step-dot.mouse-on { background-color: #00b894; box-shadow: 0 0 10px #00b894, 0 0 20px rgba(0, 184, 148, 0.5); }
+
+  .token {
+   position: absolute; width: clamp(80px, 8vw, 140px); height: auto;
+   transition: all 0.5s ease-in-out; z-index: 10;
+   transform: translate(-50%, -50%);
+   filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+  }
+
+  .side-box {
+    position: relative; flex: 0 0 clamp(150px, 15vw, 230px); max-width: 230px;
+    padding: 16px 12px; background: var(--droplet-color); border-radius: 22px;
+    box-shadow: var(--droplet-shadow-light);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 12px; z-index: 20; margin: 0 8px;
+  }
+
+  #raceBackBtn {
+    position: fixed; top: 10px; left: 12px; z-index: 300;
+    padding: 8px 14px; border-radius: 12px; border: none;
+    background: #0f172a; color: #fff; font-weight: 800; font-size: 16px;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  #qMediaWrap { margin-bottom: 12px; display: none; flex-direction: column; align-items: center; gap: 8px; }
+  #qImage { max-height: 180px; max-width: 100%; border-radius: 14px; object-fit: contain; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  #qAudioBtn {
+    padding: 8px 18px; border-radius: 999px; border: none; background: #10b981;
+    color: #fff; font-weight: 800; font-size: 18px; cursor: pointer; display: none;
+  }
+
+  #turnBox {
+    box-shadow: var(--droplet-shadow-light), 0 0 0 8px rgba(30, 144, 255, 0.1);
+    gap: 20px;
+  }
+  #diceBox { box-shadow: var(--droplet-shadow-light), 0 0 0 8px rgba(0, 184, 148, 0.1); }
+
+  .box-title { font-weight: 900; font-size: clamp(24px, 3vw, 34px); color: #333; margin-bottom: 5px; }
+
+  #diceDisplay {
+      width: 80%; max-width: 150px; padding: 15px; border-radius: 15px;
+      background: #f0f8ff; box-shadow: var(--droplet-shadow-inset);
+  }
+  #diceImg { width: 100%; height: auto; display: block; object-fit: contain; }
+
+  #turnIconContainer {
+      width: 110px;
+      height: 110px;
+      padding: 5px;
+      border-radius: 50%;
+      background: #f0f8ff;
+      box-shadow: var(--droplet-shadow-inset);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+  }
+  #turnIcon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+  }
+
+  .box-btn {
+    padding: 10px 30px; font-size: clamp(18px, 1.8vw, 24px); font-weight: 800; color: white;
+    background: #0077b6; border: none; border-radius: 25px; cursor: pointer;
+    box-shadow: 0 6px 0 #004d7a; transition: all 0.05s; width: 90%;
+  }
+  .box-btn:active { box-shadow: 0 2px 0 #004d7a; transform: translateY(4px); }
+  .box-btn:disabled { background: #ccc; box-shadow: 0 2px 0 #999; cursor: not-allowed; transform: translateY(0); }
+
+  #questionBox {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 90%; max-width: 950px;
+    background: var(--droplet-color); border-radius: 30px;
+    box-shadow: var(--droplet-shadow-light), 0 15px 30px rgba(0,0,0,0.4);
+    padding: 40px; display: none;
+    flex-direction: column; align-items: center; text-align: center;
+    z-index: 100; border: none;
+  }
+
+  #questionText {
+    font-size: clamp(36px, 5vw, 50px);
+    font-weight: 800; color: #0b73af; margin-bottom: 25px;
+    text-shadow: 1px 1px 0 #eee;
+  }
+
+  #multipleBox { display: flex; flex-direction: column; gap: 15px; width: 100%; margin-top: 15px; }
+
+  .ans-btn {
+      padding: 20px; font-size: 28px;
+      background: #0077b6; color: white; border: none;
+      border-radius: 12px; cursor: pointer; transition: all 0.2s; text-align: left;
+      font-weight: 700; box-shadow: 0 4px 0 #004d7a;
+  }
+  .ans-btn:active { box-shadow: 0 1px 0 #004d7a; transform: translateY(3px); }
+  .ans-btn.correct { background: #4caf50; box-shadow: 0 4px 0 #2e7031; }
+  .ans-btn.wrong { background: #f44336; opacity: 0.6; transform: translateY(0); cursor: default; }
+
+  #fillBox { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; margin-top: 20px; }
+
+  #answerInput {
+      padding: 18px;
+      font-size: 28px;
+      width: 80%; max-width: 500px; border-radius: 15px; border: none;
+      text-align: center; outline: none; background: #f0f8ff;
+      box-shadow: var(--droplet-shadow-inset);
+  }
+
+  #submitAnswerBtn {
+      padding: 15px 40px; font-size: 22px; background: #e67e22; color: white; border: none;
+      border-radius: 15px; cursor: pointer; transition: all 0.1s; font-weight: 800;
+      box-shadow: 0 5px 0 #b35900;
+  }
+  #submitAnswerBtn:active { box-shadow: 0 1px 0 #b35900; transform: translateY(4px); }
+
+  #dragArea {
+      width: 100%; display: flex; flex-direction: column; gap: 20px; padding: 10px; border-radius: 10px;
+  }
+
+  #wordBank, #answerArea {
+      min-height: 90px; border: none; border-radius: 15px; padding: 15px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      background: #f0f8ff; box-shadow: var(--droplet-shadow-inset); transition: all 0.3s;
+  }
+
+  #answerArea { background: #e3f2fd; }
+
+  .word-block {
+      padding: 15px 22px;
+      background: #1e90ff; color: white; font-weight: 700;
+      border-radius: 8px; cursor: pointer; box-shadow: 0 3px 0 #005691;
+      transition: all 0.1s; font-size: 28px;
+      white-space: nowrap;
+  }
+  .word-block:active { box-shadow: 0 1px 0 #005691; transform: translateY(2px); }
+
+  #submitRearrangeBtn {
+    padding: 15px 40px; font-size: 22px; background: #e67e22; color: white; border: none;
+    border-radius: 15px; cursor: pointer; transition: all 0.1s; font-weight: 800;
+    box-shadow: 0 5px 0 #b35900; width: 250px; margin-top: 20px;
+  }
+  #submitRearrangeBtn:active { box-shadow: 0 1px 0 #b35900; transform: translateY(4px); }
+
+  #fireworks {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.9); display: none;
+    justify-content: center; align-items: center;
+    font-size: 50px; font-weight: 900; color: #f39c12; z-index: 200;
+    text-shadow: 0 0 10px rgba(255,255,0,0.8); backdrop-filter: blur(5px);
+  }
+
+  .game-info { font-size: 18px; color: #555; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+  <button type="button" id="raceBackBtn">← Quay lại / Thoát</button>
+  <header id="gameHeader">Treasure Hunt - Board Game</header>
+
+  <div id="turnIndicator">Turn: Cat</div>
+
+  <div id="gameLayout">
+    <div id="turnBox" class="side-box">
+      <div class="box-title">Turn Box</div>
+      <div id="turnIconContainer">
+        <img id="turnIcon" src="../images/games/treasure_hunt/pirate-mouse.gif" alt="Token Icon">
+      </div>
+    </div>
+
+    <div id="boardContainer">
+      <div id="stepsContainer"></div>
+
+      <img src="../images/games/treasure_hunt/pirate-cat.gif" id="cat" class="token cat" alt="Cat Token">
+      <img src="../images/games/treasure_hunt/pirate-mouse.gif" id="mouse" class="token mouse" alt="Mouse Token">
+
+      <div id="questionBox">
+          <div id="qMediaWrap">
+            <img id="qImage" alt="Question illustration" />
+            <button type="button" id="qAudioBtn">🔊 Nghe âm thanh</button>
+          </div>
+          <div id="questionText"></div>
+
+          <div id="multipleBox">
+              <button type="button" class="ans-btn" data-answer="A"></button>
+              <button type="button" class="ans-btn" data-answer="B"></button>
+              <button type="button" class="ans-btn" data-answer="C"></button>
+              <button type="button" class="ans-btn" data-answer="D"></button>
+          </div>
+
+          <div id="fillBox" style="display: none;">
+              <input type="text" id="answerInput" placeholder="Type your answer here..." autocomplete="off" />
+              <button type="button" id="submitAnswerBtn">SUBMIT</button>
+          </div>
+
+          <div id="dragArea" style="display: none;">
+              <div id="wordBank"></div>
+              <div id="answerArea"></div>
+              <button type="button" id="submitRearrangeBtn">SUBMIT ANSWER</button>
+          </div>
+      </div>
+    </div>
+
+    <div id="diceBox" class="side-box">
+      <div class="box-title">Dice Box</div>
+      <div id="diceDisplay">
+        <img id="diceImg" src="../images/games/treasure_hunt/dice1.png" alt="Dice">
+      </div>
+      <button type="button" id="rollBtnMain" class="box-btn">ROLL!</button>
+
+      <div id="correctAnswerIndicator" class="indicator-label" style="display:none;">
+          ⭐ Correct Answer
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="rollBtnOld" style="display: none;">ROLL THE DICE!</button>
+
+  <div class="game-info">Answer correctly to move, answer incorrectly to lose a turn!</div>
+
+  <div id="fireworks"></div>
+
+<audio id="sndRoll" src="../images/games/treasure_hunt/sound/roll.mp3" preload="auto"></audio>
+<audio id="sndCorrect" src="../images/games/treasure_hunt/sound/correct.mp3" preload="auto"></audio>
+<audio id="sndWrong" src="../images/games/treasure_hunt/sound/wrong.mp3" preload="auto"></audio>
+<audio id="sndWin" src="../images/games/treasure_hunt/sound/win.mp3" preload="auto"></audio>
+
+<script src="../js/core/game-bridge.js"></script>
+<script>
+const ASSET_BASE = "../images/games/treasure_hunt";
+const ASSETS = {
+  bg: `${ASSET_BASE}/pirate-game-bg.png`,
+  cat: `${ASSET_BASE}/pirate-cat.gif`,
+  mouse: `${ASSET_BASE}/pirate-mouse.gif`,
+  dice: (v) => `${ASSET_BASE}/dice${v}.png`,
+  audio: {
+    roll: `${ASSET_BASE}/sound/roll.mp3`,
+    correct: `${ASSET_BASE}/sound/correct.mp3`,
+    wrong: `${ASSET_BASE}/sound/wrong.mp3`,
+    win: `${ASSET_BASE}/sound/win.mp3`
+  }
+};
+
+const boardContainer = document.getElementById("boardContainer");
+const stepsContainer = document.getElementById("stepsContainer");
+const cat = document.getElementById("cat");
+const mouse = document.getElementById("mouse");
+const rollBtnMain = document.getElementById("rollBtnMain");
+
+const diceBox = document.getElementById("diceBox");
+const diceImg = document.getElementById("diceImg");
+const turnIcon = document.getElementById("turnIcon");
+const questionBox = document.getElementById("questionBox");
+const questionText = document.getElementById("questionText");
+const fireworks = document.getElementById("fireworks");
+
+const multipleBox = document.getElementById("multipleBox");
+const fillBox = document.getElementById("fillBox");
+const answerInput = document.getElementById("answerInput");
+const submitAnswerBtn = document.getElementById("submitAnswerBtn");
+
+const dragArea = document.getElementById("dragArea");
+const wordBank = document.getElementById("wordBank");
+const answerArea = document.getElementById("answerArea");
+const submitRearrangeBtn = document.getElementById("submitRearrangeBtn");
+
+const sndRoll = document.getElementById("sndRoll");
+const sndCorrect = document.getElementById("sndCorrect");
+const sndWrong = document.getElementById("sndWrong");
+const sndWin = document.getElementById("sndWin");
+
+function attachMediaGuards() {
+  [cat, mouse, turnIcon, diceImg].forEach((img) => {
+    img.addEventListener("error", () => {
+      img.style.opacity = "0.25";
+    }, { once: true });
+  });
+}
+
+function initAssets() {
+  boardContainer.style.backgroundImage = `url("${ASSETS.bg}")`;
+  cat.src = ASSETS.cat;
+  mouse.src = ASSETS.mouse;
+  turnIcon.src = ASSETS.mouse;
+  diceImg.src = ASSETS.dice(1);
+  sndRoll.src = ASSETS.audio.roll;
+  sndCorrect.src = ASSETS.audio.correct;
+  sndWrong.src = ASSETS.audio.wrong;
+  sndWin.src = ASSETS.audio.win;
+  attachMediaGuards();
+}
+
+let current = "cat";
+let catPos = 0;
+let mousePos = 0;
+let lastRoll = 0;
+let waiting = false;
+let gameOver = false;
+let currentQuestion = null;
+let usedQuestions = [];
+let activeMoveInterval = null;
+let activeDiceInterval = null;
+let activeHideTimeout = null;
+let activeWinTimeout = null;
+let activeRollDelayTimeout = null;
+let activeQuestionAudio = null;
+let isUnloading = false;
+
+const questions = [
+  { id: 1, text: "What ___ you doing now?", type: "fill", answer: "are" },
+  { id: 2, text: "She usually ___ to school by bike.", type: "fill", answer: "goes" },
+  { id: 3, text: "Choose the word that has a different sound:", type: "multiple", options: ["A. house", "B. mouse", "C. soup", "D. loud"], correct: "C" },
+  { id: 4, text: "“There ___ some milk in the fridge.”", type: "fill", answer: "is" },
+  { id: 5, text: "Rearrange: watch, TV, you, do, when, ?", type: "rearrange", answer: "When do you watch TV ?" },
+  { id: 6, text: "If it ___ tomorrow, we will stay at home.", type: "fill", answer: "rains" },
+  { id: 7, text: "Find the mistake: He don’t like apples. (Fix the mistake)", type: "mistake", answer: "doesn't" },
+  { id: 8, text: "“I have known her ___ five years.”", type: "fill", answer: "for" },
+  { id: 9, text: "Choose the correct sentence:", type: "multiple", options: ["A. He can to play football.", "B. He can plays football.", "C. He can play football.", "D. He cans play football."], correct: "C" },
+  { id: 10, text: "What time does she usually get up? – She ___ up at six.", type: "fill", answer: "gets" }
+];
+
+(function hydrateFromBridge() {
+  try {
+    const payload = window.GameBridge ? window.GameBridge.getActivePayload() : (() => {
+      const raw = sessionStorage.getItem("gs_active_game_payload_v1");
+      return raw ? JSON.parse(raw) : null;
+    })();
+    if (!payload) return;
+    if (payload.unitTitle) {
+      const hdr = document.getElementById("gameHeader");
+      if (hdr) hdr.textContent = `Treasure Hunt — ${payload.unitTitle}`;
+    }
+    if (Array.isArray(payload.questions) && payload.questions.length > 0) {
+      const normalized = payload.questions
+        .map((q, idx) => window.GameBridge
+          ? window.GameBridge.normalizeQuestion(q, idx, payload.unitTitle || "")
+          : {
+              id: q.id || (idx + 1),
+              text: q.text || q.question || "",
+              type: ["rearrange", "multiple", "tf", "mistake"].includes(q.type) ? q.type : "fill",
+              options: q.options || [],
+              correct: q.correct || "",
+              answer: q.answer || "",
+              audio: q.audio || "",
+              image: q.image || ""
+            })
+        .filter((q) => q && q.text);
+      if (normalized.length > 0) {
+        questions.length = 0;
+        questions.push(...normalized);
+      }
+    }
+  } catch (_) {}
+})();
+
+const LAST = 34;
+const ORIG_WIDTH = 1184;
+const ORIG_HEIGHT = 864;
+
+const origBoardPath = [
+  {x: 240 * 1184/1820, y: 395 * 864/1025},
+  {x: 280 * 1184/1820, y: 350 * 864/1025},
+  {x: 450 * 1184/1820, y: 330 * 864/1025},
+  {x: 560 * 1184/1820, y: 314 * 864/1025},
+  {x: 670 * 1184/1820, y: 298 * 864/1025},
+  {x: 780 * 1184/1820, y: 282 * 864/1025},
+  {x: 890 * 1184/1820, y: 266 * 864/1025},
+  {x: 1000 * 1184/1820, y: 250 * 864/1025},
+  {x: 1100 * 1184/1820, y: 300 * 864/1025},
+  {x: 1200 * 1184/1820, y: 300 * 864/1025},
+  {x: 1300 * 1184/1820, y: 250 * 864/1025},
+  {x: 1400 * 1184/1820, y: 300 * 864/1025},
+  {x: 1520 * 1184/1820, y: 350 * 864/1025},
+  {x: 1680 * 1184/1820, y: 400 * 980/1025},
+  {x: 1570 * 1184/1820, y: 480 * 864/900},
+  {x: 1400 * 1184/1820, y: 620 * 864/1025},
+  {x: 1280 * 1184/1820, y: 635 * 864/1025},
+  {x: 1160 * 1184/1820, y: 650 * 864/1025},
+  {x: 1040 * 1184/1820, y: 665 * 864/1025},
+  {x: 920 * 1184/1820, y: 680 * 864/1025},
+  {x: 880 * 1184/1820, y: 680 * 864/1025},
+  {x: 780 * 1184/1820, y: 660 * 864/1025},
+  {x: 680 * 1184/1820, y: 680 * 864/1025},
+  {x: 600 * 1184/1820, y: 730 * 864/1025},
+  {x: 500 * 1184/1820, y: 780 * 864/1025},
+  {x: 380 * 1184/1820, y: 720 * 864/1025},
+  {x: 380 * 1184/1820, y: 650 * 864/1025},
+  {x: 400 * 1184/1820, y: 600 * 864/1025},
+  {x: 450 * 1184/1820, y: 500 * 864/1025},
+  {x: 550 * 1184/1820, y: 500 * 864/1025},
+  {x: 650 * 1184/1820, y: 550 * 864/1025},
+  {x: 750 * 1184/1820, y: 600 * 864/1025},
+  {x: 900 * 1184/1820, y: 750 * 864/1025},
+  {x: 1050 * 1184/1820, y: 880 * 864/1025},
+  {x: 843, y: 788}
+];
+
+let boardPath = [];
+
+function calculateBoardPath() {
+    const containerRect = boardContainer.getBoundingClientRect();
+    const scaleX = containerRect.width / ORIG_WIDTH;
+    const scaleY = containerRect.height / ORIG_HEIGHT;
+
+    boardPath = origBoardPath.map((p, index) => {
+        if (index === LAST) {
+            return {
+                x: p.x * (containerRect.width / 1184),
+                y: p.y * (containerRect.height / 864)
+            };
+        }
+        return { x: p.x * scaleX, y: p.y * scaleY };
+    });
+}
+
+function renderBoardSteps() {
+    stepsContainer.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    for (let i = 0; i <= LAST; i++) {
+        const coords = boardPath[i];
+        const dot = document.createElement("div");
+        dot.className = "step-dot";
+        dot.dataset.index = String(i);
+        dot.style.left = `${coords.x}px`;
+        dot.style.top = `${coords.y}px`;
+
+        if (i === 0) {
+            dot.classList.add("start-end");
+            dot.textContent = "START";
+        } else if (i === LAST) {
+            dot.classList.add("start-end");
+            dot.textContent = "FINISH";
+        } else {
+            dot.textContent = String(i);
+        }
+        fragment.appendChild(dot);
+    }
+    stepsContainer.appendChild(fragment);
+}
+
+function updateStepHighlights() {
+    stepsContainer.querySelectorAll(".step-dot").forEach((dot) => {
+        dot.classList.remove("cat-on", "mouse-on");
+    });
+
+    const catDot = stepsContainer.querySelector(`.step-dot[data-index="${catPos}"]`);
+    if (catDot) catDot.classList.add("cat-on");
+
+    const mouseDot = stepsContainer.querySelector(`.step-dot[data-index="${mousePos}"]`);
+    if (mouseDot) {
+        if (catPos !== mousePos) {
+            mouseDot.classList.add("mouse-on");
+        } else {
+            mouseDot.classList.add(current === "cat" ? "cat-on" : "mouse-on");
+        }
+    }
+}
+
+function placeStart() {
+  calculateBoardPath();
+  renderBoardSteps();
+
+  const s = boardPath[0];
+  cat.style.left = `${s.x}px`;
+  mouse.style.left = `${s.x}px`;
+  cat.style.top = `${s.y - 15}px`;
+  mouse.style.top = `${s.y + 15}px`;
+
+  catPos = 0;
+  mousePos = 0;
+
+  setTokenDirection(cat, 0);
+  setTokenDirection(mouse, 0);
+  updateStepHighlights();
+}
+
+function setTokenDirection(token, newPos) {
+    if (token.id !== "cat") return;
+    if (newPos >= 0 && newPos < boardPath.length) {
+        let nextX = boardPath[newPos].x;
+        const currentPos = token.id === "cat" ? catPos : mousePos;
+
+        if (newPos > currentPos && newPos + 1 < boardPath.length) {
+            nextX = boardPath[newPos + 1].x;
+        } else if (newPos === 0) {
+            token.style.transform = "translate(-50%, -50%) scaleX(1)";
+            return;
+        }
+
+        const currentX = parseFloat(token.style.left) || 0;
+        token.style.transform = nextX < currentX
+            ? "translate(-50%, -50%) scaleX(-1)"
+            : "translate(-50%, -50%) scaleX(1)";
+    }
+}
+
+function moveToken(steps) {
+  return new Promise((resolve) => {
+    if (activeMoveInterval) clearInterval(activeMoveInterval);
+    const pos = current === "cat" ? catPos : mousePos;
+    const el = current === "cat" ? cat : mouse;
+    const finalPos = Math.min(pos + steps, LAST);
+
+    const moveSequence = [];
+    for (let i = pos + 1; i <= finalPos; i++) moveSequence.push(i);
+
+    let stepIndex = 0;
+    activeMoveInterval = setInterval(() => {
+      if (stepIndex >= moveSequence.length) {
+        clearInterval(activeMoveInterval);
+        activeMoveInterval = null;
+
+        if (current === "cat") catPos = finalPos;
+        else mousePos = finalPos;
+
+        if (finalPos === LAST) {
+          gameOver = true;
+          const winner = current === "cat" ? "Cat" : "Mouse";
+          sndWin.play().catch(() => {});
+          fireworks.textContent = `🎉 CONGRATULATIONS ${winner.toUpperCase()} REACHED THE GOAL! 🎉`;
+          fireworks.style.display = "flex";
+          rollBtnMain.disabled = true;
+          activeWinTimeout = setTimeout(() => {
+            fireworks.style.display = "none";
+          }, 5000);
+        } else {
+          switchTurn();
+        }
+
+        updateStepHighlights();
+        resolve();
+        return;
+      }
+
+      const newPos = moveSequence[stepIndex];
+      const newCoords = boardPath[newPos];
+      el.style.left = `${newCoords.x}px`;
+      el.style.top = `${current === "cat" ? newCoords.y - 5 : newCoords.y + 5}px`;
+      setTokenDirection(el, newPos);
+      stepIndex++;
+    }, 500);
+  });
+}
+
+function switchTurn() {
+  current = current === "cat" ? "mouse" : "cat";
+  updateTurn();
+}
+
+function updateTurn() {
+  turnIcon.src = current === "cat" ? ASSETS.cat : ASSETS.mouse;
+}
+
+function animateDice() {
+    return new Promise((resolve) => {
+        if (activeDiceInterval) clearInterval(activeDiceInterval);
+        sndRoll.play().catch(() => {});
+        diceBox.style.display = "flex";
+        diceBox.style.animation = "shake 0.1s infinite";
+
+        let rollCount = 0;
+        const totalRolls = 20;
+        let lastValue = 1;
+
+        activeDiceInterval = setInterval(() => {
+            const v = Math.floor(Math.random() * 6) + 1;
+            diceImg.src = ASSETS.dice(v);
+            lastValue = v;
+            rollCount++;
+
+            if (rollCount >= totalRolls) {
+                clearInterval(activeDiceInterval);
+                activeDiceInterval = null;
+                diceBox.style.animation = "none";
+                resolve(lastValue);
+            }
+        }, 100);
+    });
+}
+
+rollBtnMain.onclick = async () => {
+  if (waiting || gameOver || isUnloading) return;
+  rollBtnMain.disabled = true;
+  waiting = true;
+
+  lastRoll = await animateDice();
+  if (isUnloading) return;
+  await new Promise((resolve) => {
+    if (activeRollDelayTimeout) clearTimeout(activeRollDelayTimeout);
+    activeRollDelayTimeout = setTimeout(() => {
+      activeRollDelayTimeout = null;
+      resolve();
+    }, 1500);
+  });
+  if (isUnloading) return;
+
+  diceBox.style.display = "flex";
+  showQuestion();
+  waiting = false;
+  rollBtnMain.disabled = false;
+};
+
+function normalizeAnswer(str) {
+  if (typeof str !== "string") return "";
+  return str.trim().toLowerCase().replace(/[.,!?'"\/]/g, "").replace(/\s+/g, " ");
+}
+
+function createWordBlock(word) {
+    const block = document.createElement("div");
+    block.className = "word-block";
+    block.textContent = word;
+    block.onclick = () => {
+        if (submitRearrangeBtn.disabled) return;
+        if (block.parentNode === wordBank) answerArea.appendChild(block);
+        else if (block.parentNode === answerArea) wordBank.appendChild(block);
+    };
+    return block;
+}
+
+function getRearrangedAnswer() {
+    return Array.from(answerArea.children).map((block) => block.textContent).join(" ");
+}
+
+function showQuestion() {
+  if (!questions.length) return;
+  let availableQuestions = questions.filter((q) => !usedQuestions.includes(q.id));
+  if (availableQuestions.length === 0) {
+    usedQuestions = [];
+    availableQuestions = questions;
+  }
+
+  const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+  currentQuestion = availableQuestions[randomIndex];
+  usedQuestions.push(currentQuestion.id);
+
+  multipleBox.style.display = "none";
+  fillBox.style.display = "none";
+  dragArea.style.display = "none";
+
+  document.querySelectorAll(".ans-btn").forEach((btn) => {
+    btn.classList.remove("correct", "wrong");
+    btn.disabled = false;
+  });
+  answerInput.value = "";
+  submitAnswerBtn.disabled = false;
+  answerInput.disabled = false;
+  answerInput.style.backgroundColor = "#fff";
+  answerInput.onkeydown = null;
+  submitRearrangeBtn.disabled = false;
+  submitRearrangeBtn.onclick = null;
+
+  questionText.textContent = currentQuestion.text;
+  const q = currentQuestion;
+
+  // Render optional media (image / audio)
+  const qMediaWrap = document.getElementById("qMediaWrap");
+  const qImgEl = document.getElementById("qImage");
+  const qAudioBtn = document.getElementById("qAudioBtn");
+  if (activeQuestionAudio) { try { activeQuestionAudio.pause(); } catch (_) {} activeQuestionAudio = null; }
+  if (qMediaWrap && qImgEl && qAudioBtn) {
+    qImgEl.style.display = "none";
+    qAudioBtn.style.display = "none";
+    qMediaWrap.style.display = (q.image || q.audio) ? "flex" : "none";
+    if (q.image) {
+      const applyImg = (url) => { if (url) { qImgEl.src = url; qImgEl.style.display = "block"; } };
+      if (window.GameBridge) window.GameBridge.resolveMediaUrl(q.image, true).then(applyImg);
+      else applyImg(q.image);
+    }
+    if (q.audio) {
+      const applyAud = (url) => {
+        if (!url) return;
+        qAudioBtn.style.display = "inline-flex";
+        qAudioBtn.onclick = () => {
+          if (activeQuestionAudio) { try { activeQuestionAudio.pause(); } catch (_) {} }
+          activeQuestionAudio = new Audio(url);
+          activeQuestionAudio.play().catch(() => {});
+        };
+      };
+      if (window.GameBridge) window.GameBridge.resolveMediaUrl(q.audio, true).then(applyAud);
+      else applyAud(q.audio);
+    }
+  }
+
+  if (q.type === "multiple" || q.type === "tf") {
+    multipleBox.style.display = "flex";
+    const opts = q.type === "tf" ? ["True", "False"] : (q.options || []);
+    const buttons = multipleBox.querySelectorAll(".ans-btn");
+    buttons.forEach((btn, index) => {
+      if (opts[index] !== undefined && opts[index] !== "") {
+        btn.style.display = "block";
+        const letter = String.fromCharCode(65 + index);
+        btn.textContent = `${letter}. ${opts[index].replace(/^[A-D]\.\s*/i, "")}`;
+        btn.onclick = () => checkAnswer(btn.dataset.answer, btn);
+      } else {
+        btn.style.display = "none";
+      }
+    });
+  } else if (q.type === "fill" || q.type === "mistake") {
+    fillBox.style.display = "flex";
+    answerInput.placeholder = q.type === "mistake"
+      ? "Enter the correct word/phrase to fix the mistake..."
+      : "Type your answer here...";
+    submitAnswerBtn.onclick = () => checkAnswer(answerInput.value);
+    answerInput.onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitAnswerBtn.click();
+      }
+    };
+  } else if (q.type === "rearrange") {
+    dragArea.style.display = "flex";
+    const words = (q.answer || "").match(/\S+/g) || [];
+    for (let i = words.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [words[i], words[j]] = [words[j], words[i]];
+    }
+    wordBank.innerHTML = "";
+    answerArea.innerHTML = "";
+    words.forEach((word) => wordBank.appendChild(createWordBlock(word)));
+    submitRearrangeBtn.onclick = () => checkAnswer(getRearrangedAnswer());
+  }
+
+  questionBox.style.display = "flex";
+}
+
+function checkAnswer(userAnswer, buttonElement = null) {
+  if (waiting || !currentQuestion) return;
+  waiting = true;
+
+  let isCorrect = false;
+  const q = currentQuestion;
+
+  if (q.type === "multiple" || q.type === "tf") {
+    isCorrect = String(userAnswer || "").toUpperCase() === String(q.correct || "").toUpperCase();
+    if (isCorrect) {
+      buttonElement?.classList.add("correct");
+      sndCorrect.play().catch(() => {});
+    } else {
+      buttonElement?.classList.add("wrong");
+      const correctBtn = multipleBox.querySelector(`[data-answer="${String(q.correct || "").toUpperCase()}"]`);
+      correctBtn?.classList.add("correct");
+      sndWrong.play().catch(() => {});
+    }
+    multipleBox.querySelectorAll(".ans-btn").forEach((btn) => { btn.disabled = true; });
+  } else if (q.type === "fill" || q.type === "mistake") {
+    isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(q.answer);
+    if (isCorrect) {
+      answerInput.style.backgroundColor = "#d4edda";
+      sndCorrect.play().catch(() => {});
+    } else {
+      answerInput.style.backgroundColor = "#f8d7da";
+      answerInput.value = `WRONG. Correct answer: ${q.answer}`;
+      sndWrong.play().catch(() => {});
+    }
+    submitAnswerBtn.disabled = true;
+    answerInput.disabled = true;
+  } else if (q.type === "rearrange") {
+    isCorrect = normalizeAnswer(userAnswer) === normalizeAnswer(q.answer);
+    if (isCorrect) {
+      answerArea.style.borderColor = "#4caf50";
+      answerArea.style.backgroundColor = "#d4edda";
+      sndCorrect.play().catch(() => {});
+    } else {
+      answerArea.style.borderColor = "#f44336";
+      answerArea.style.backgroundColor = "#f8d7da";
+      const messageBlock = document.createElement("div");
+      messageBlock.className = "rearrange-feedback";
+      messageBlock.textContent = `WRONG. Correct answer: ${q.answer}`;
+      messageBlock.style.cssText = "color: #f44336; font-weight: 700; margin-top: 10px; font-size: 18px;";
+      dragArea.appendChild(messageBlock);
+      sndWrong.play().catch(() => {});
+    }
+    submitRearrangeBtn.disabled = true;
+    Array.from(wordBank.children).forEach((block) => { block.onclick = null; });
+    Array.from(answerArea.children).forEach((block) => { block.onclick = null; });
+  }
+
+  if (activeHideTimeout) clearTimeout(activeHideTimeout);
+  activeHideTimeout = setTimeout(() => {
+    questionBox.style.display = "none";
+
+    if (q.type === "rearrange") {
+      dragArea.querySelector(".rearrange-feedback")?.remove();
+      wordBank.innerHTML = "";
+      answerArea.innerHTML = "";
+    }
+
+    if (isCorrect) {
+      moveToken(lastRoll).then(() => { waiting = false; });
+    } else {
+      switchTurn();
+      waiting = false;
+    }
+  }, 2000);
+}
+
+function debounce(func, delay) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delay);
+  };
+}
+
+const handleResize = debounce(() => {
+  calculateBoardPath();
+  renderBoardSteps();
+
+  const catC = boardPath[catPos];
+  cat.style.left = `${catC.x}px`;
+  cat.style.top = `${catPos === 0 ? catC.y - 15 : catC.y - 5}px`;
+  setTokenDirection(cat, catPos);
+
+  const mouseC = boardPath[mousePos];
+  mouse.style.left = `${mouseC.x}px`;
+  mouse.style.top = `${mousePos === 0 ? mouseC.y + 15 : mouseC.y + 5}px`;
+
+  updateStepHighlights();
+}, 250);
+
+function cleanupTimers() {
+  isUnloading = true;
+  if (activeMoveInterval) { clearInterval(activeMoveInterval); activeMoveInterval = null; }
+  if (activeDiceInterval) { clearInterval(activeDiceInterval); activeDiceInterval = null; }
+  if (activeHideTimeout) { clearTimeout(activeHideTimeout); activeHideTimeout = null; }
+  if (activeWinTimeout) { clearTimeout(activeWinTimeout); activeWinTimeout = null; }
+  if (activeRollDelayTimeout) { clearTimeout(activeRollDelayTimeout); activeRollDelayTimeout = null; }
+  if (activeQuestionAudio) { try { activeQuestionAudio.pause(); } catch (_) {} activeQuestionAudio = null; }
+  [sndRoll, sndCorrect, sndWrong, sndWin].forEach((a) => {
+    try { a.pause(); } catch (_) {}
+  });
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+}
+
+document.getElementById("raceBackBtn")?.addEventListener("click", () => {
+  cleanupTimers();
+  if (window.GameBridge) window.GameBridge.requestExitToHost("../index.html");
+  else location.href = "../index.html";
+});
+
+window.addEventListener("message", (e) => {
+  if (e?.data?.type === "GS_GAME_EXIT") cleanupTimers();
+});
+window.addEventListener("resize", handleResize);
+window.addEventListener("beforeunload", cleanupTimers);
+window.addEventListener("pagehide", cleanupTimers);
+
+initAssets();
+placeStart();
+updateTurn();
+</script>
+</body>
+</html>

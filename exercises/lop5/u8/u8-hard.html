@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS5 Unit 8 - Challenge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#eef5ff; --surface:#fff; --soft:#f8fafc; --primary:#1d4ed8; --dark:#1e3a8a; --teal:#0f766e;
+      --ok-bg:#dcfce7; --ok-bd:#16a34a; --ok-tx:#14532d; --err-bg:#fee2e2; --err-bd:#dc2626; --err-tx:#7f1d1d;
+      --text:#0f172a; --muted:#334155; --border:#94a3b8; --radius:20px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+    html,body{width:100vw;min-height:100vh;overflow-x:hidden;font-family:"Quicksand",system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#dbeafe,var(--bg) 55%,#ccfbf1);color:var(--text);font-size:clamp(22px,1.55vw,28px);touch-action:manipulation;}
+    .shell{width:100%;max-width:none;min-height:100vh;margin:0;padding:18px 26px 32px;display:flex;flex-direction:column;gap:18px;}
+    .topbar{padding:20px 28px;}
+    .topbar h1{font-size:clamp(1.9rem,2.8vw,2.75rem);}
+    .topbar p{font-size:clamp(1.15rem,1.5vw,1.45rem);}
+    .stage{padding:26px 30px;min-height:74vh;border-radius:22px;}
+    .tab{padding:13px 20px;font-size:1.18rem;border-radius:14px;}
+    .btn{padding:14px 22px;font-size:1.22rem;border-radius:14px;}
+    .grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;}
+    .card{padding:20px;border-radius:18px;}
+    .card h3{font-size:1.55rem;}
+    .ipa{font-size:1.18rem;}
+    .choice{padding:17px 20px;font-size:1.32rem;}
+    .inp{max-width:760px;padding:15px 20px;font-size:1.38rem;}
+    .passage{padding:22px 26px;font-size:1.32rem;line-height:1.72;}
+    .tile{padding:15px 18px;font-size:1.28rem;}
+    .topbar{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:16px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(15,23,42,.08);}
+    .topbar h1{font-size:clamp(1.5rem,2.3vw,2.2rem);color:var(--dark);font-weight:700;}
+    .topbar p{font-size:1.02rem;color:var(--muted);font-weight:600;}
+    .stage{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:22px 26px;box-shadow:0 8px 24px rgba(15,23,42,.08);min-height:62vh;display:flex;flex-direction:column;justify-content:space-between;gap:18px;}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+    .tab{border:2px solid var(--border);background:var(--soft);color:var(--text);border-radius:12px;padding:10px 15px;font:700 1rem inherit;cursor:pointer;}
+    .tab.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .btn{border:2px solid var(--border);background:var(--soft);color:var(--text);border-radius:12px;padding:11px 18px;font:700 1.05rem inherit;cursor:pointer;transition:transform .1s;}
+    .btn:active:not(:disabled){transform:scale(.96);}
+    .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .btn.teal{background:var(--teal);border-color:var(--teal);color:#fff;}
+    .btn.ok{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-tx);}
+    .btn.err{background:var(--err-bg);border-color:var(--err-bd);color:var(--err-tx);}
+    .btn:disabled{opacity:.55;cursor:not-allowed;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;}
+    .card{background:var(--soft);border:2px solid #cbd5e1;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;}
+    .card h3{color:var(--dark);font-size:1.35rem;}
+    .ipa{color:var(--teal);font-weight:600;font-size:1rem;}
+    .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;}
+    .choice{text-align:left;padding:14px 16px;font-size:1.15rem;}
+    .inp{width:100%;max-width:520px;padding:12px 16px;font:700 1.25rem inherit;border:2px solid var(--primary);border-radius:12px;outline:none;}
+    .fb{margin-top:14px;padding:14px 18px;border-radius:14px;font-weight:600;line-height:1.45;}
+    .fb.ok{background:var(--ok-bg);border:2px solid var(--ok-bd);color:var(--ok-tx);}
+    .fb.err{background:var(--err-bg);border:2px solid var(--err-bd);color:var(--err-tx);}
+    .passage{background:#f0f9ff;border:2px solid #0284c7;border-radius:16px;padding:16px 20px;line-height:1.6;margin-bottom:14px;font-weight:600;}
+    .word-ok{color:#15803d;font-weight:700;}
+    .word-miss{color:#dc2626;text-decoration:underline wavy;font-weight:700;}
+    .rec-btn{background:#dc2626;border-color:#b91c1c;color:#fff;}
+    .rec-btn.recording{animation:pulse 1s infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+    .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:2px solid #e2e8f0;padding-top:14px;}
+    .match-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+    .match-col{display:flex;flex-direction:column;gap:8px;}
+    .tile{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--border);background:var(--soft);font:700 1.1rem inherit;cursor:pointer;}
+    .tile.sel{border-color:var(--primary);background:#dbeafe;}
+    .tile.done{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok-tx);}
+          /* Osmani-clean responsive letter slots & inline audio icon buttons */
+    .letter-word{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:clamp(6px,0.8vw,12px);margin:16px 0;}
+    .ch-fixed{font-size:clamp(2.2rem,3.6vw,3.4rem);font-weight:700;color:var(--dark);line-height:1;padding:0 2px;user-select:none;}
+    .ch-slot{
+      width:clamp(54px,4.8vw,78px);
+      height:clamp(62px,5.6vw,88px);
+      padding:0 !important;
+      margin:0;
+      text-align:center;
+      line-height:1;
+      font-family:"Quicksand",system-ui,sans-serif !important;
+      font-weight:700 !important;
+      font-size:clamp(2rem,3.2vw,3rem) !important;
+      border:3px solid var(--primary);
+      border-radius:14px;
+      background:#fff;
+      color:var(--dark);
+      outline:none;
+      caret-color:var(--primary);
+      box-sizing:border-box;
+      transition:transform .12s,border-color .15s,background .15s;
+    }
+    .ch-slot:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.18);transform:scale(1.04);}
+    .ch-slot.ok{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok-tx);}
+    .ch-slot.err{border-color:var(--err-bd);background:var(--err-bg);color:var(--err-tx);}
+    .word-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .ex-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:4px;color:var(--muted);font-style:italic;line-height:1.4;}
+    .spk-icon{
+      flex:0 0 auto;
+      display:inline-flex;align-items:center;justify-content:center;
+      min-width:44px;min-height:44px;
+      padding:6px 10px;
+      border-radius:12px;
+      border:2px solid #cbd5e1;
+      background:#fff;
+      color:var(--primary);
+      font-size:1.25rem;
+      line-height:1;
+      cursor:pointer;
+      transition:transform .1s,background .15s,border-color .15s;
+    }
+    .spk-icon:hover{background:#eff6ff;border-color:var(--primary);}
+    .spk-icon:active{transform:scale(.94);}
+    .drill-box{background:#f0fdf4;border:2px solid #86efac;border-radius:18px;padding:18px 20px;margin-top:12px;}
+    .drill-chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;}
+    .drill-chip{border:2px solid #0f766e;background:#fff;color:#0f766e;border-radius:999px;padding:10px 18px;font:700 1.1rem inherit;cursor:pointer;}
+    .drill-chip.active,.drill-chip:hover{background:#0f766e;color:#fff;}
+    @media (max-width:640px){
+      html,body{font-size:17px;}
+      .shell{padding:10px 12px 24px;gap:12px;}
+      .topbar{padding:14px 16px;}
+      .topbar h1{font-size:1.35rem;}
+      .topbar p{font-size:0.95rem;}
+      .stage{padding:16px 14px;min-height:68vh;}
+      .grid{grid-template-columns:1fr;gap:12px;}
+      .tabs{gap:6px;}
+      .tab{padding:10px 12px;font-size:0.95rem;flex:1 1 auto;text-align:center;}
+      .btn{padding:12px 14px;font-size:1rem;}
+      .choices{grid-template-columns:1fr;}
+      .ch-slot{width:46px;height:54px;font-size:1.8rem !important;border-radius:10px;}
+      .ch-fixed{font-size:1.9rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div><h1>Global Success 5 – Unit 8: Thử thách nâng cao</h1><p>3 bài đọc hiểu • Sửa lỗi ngữ pháp • Trắc nghiệm nâng cao • Hoàn thành câu • Luyện nói AI</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="fsBtn">⛶ Full Screen</button>
+      </div>
+    </header>
+    <main class="stage" id="stage"></main>
+  </div>
+  <script>
+    (function(){
+      "use strict";
+            const speak=(t,slow=false)=>{try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[’‘`]/g,"'"));u.lang="en-US";u.rate=slow?0.85:0.93;speechSynthesis.speak(u);}catch(_){}};
+      const norm=s=>String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g,"").replace(/\s+/g," ").trim();
+      const expand=s=>norm(s).replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not").replace(/\bdidn't\b/g,"did not").replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not").replace(/\bwasn't\b/g,"was not").replace(/\bweren't\b/g,"were not").replace(/\bi'm\b/g,"i am").replace(/\bit's\b/g,"it is").replace(/\bhe's\b/g,"he is").replace(/\bshe's\b/g,"she is").replace(/\bwhat's\b/g,"what is").replace(/\bthey're\b/g,"they are").replace(/\bi'd\b/g,"i would");
+      const matchAns=(a,b)=>{const list=Array.isArray(b)?b:[b];const na=norm(a),ea=expand(a);return list.some(x=>na===norm(x)||ea===expand(x));};
+      const scoreSpeech=(target,spoken)=>{const tw=norm(target).split(" ").filter(Boolean);const sw=new Set(norm(spoken).split(" ").filter(Boolean));let hit=0;const html=target.split(" ").map(w=>{const ok=sw.has(norm(w));if(ok)hit++;return `<span class="${ok?"word-ok":"word-miss"}">${w}</span>`;}).join(" ");return {pct:Math.round((hit/Math.max(1,tw.length))*100),html};};
+      const PASSAGES=[["In Our Classroom", "Our classroom is bright and clean. The map is on the wall beside the board. The clock is above the board. On my desk, the glue stick is in front of my notebook, and the crayons are beside my pencil sharpener. Look! There is a set square under the desk. It's Nam's.", [["Where is the clock?", ["Under the desk", "Above the board", "In front of the door", "Beside the window"], 1, "Đồng hồ ở phía trên bảng."], ["Where are the crayons?", ["Beside the pencil sharpener", "Under the chair", "Above the map", "In the bag"], 0, "Bút sáp màu ở bên cạnh gọt bút chì."], ["Whose set square is under the desk?", ["Hoa's", "Mai's", "Nam's", "Lan's"], 2, "Cây thước ê-ke là của Nam."]]], ["In Our Classroom (Part 2)", "Where are the maps? They're beside the board. Whose crayon is this? It's Hoa's. The glue stick is in front of the pencil sharpener.", [["What is the main topic of this dialogue?", ["In our classroom", "Sports only", "Weather only", "Math rules"], 0, "Chủ đề chính là In our classroom."], ["Which sentence is in the dialogue?", ["Where are the maps?", "I don't like English.", "Today is Monday.", "We have no school."], 0, "Có câu: Where are the maps?."], ["How does the speaker answer?", ["They're beside the board.", "I can't speak.", "No idea.", "Tomorrow."], 0, "Trả lời: They're beside the board.."]]], ["In Our Classroom (Practice)", "The crayons are on the desk. The glue stick is in front of the book. The pencil sharpener is beside the pen. The set square is under the desk.", [["Which word appears in 'The crayons are on the desk.'?", ["crayon", "map", "above", "beside"], 0, "Từ crayon."], ["Which word appears in 'The glue stick is in front of the book.'?", ["pencil sharpener", "glue stick", "set square", "crayon"], 1, "Từ glue stick."], ["Which word appears in 'The pencil sharpener is beside the pen.'?", ["map", "above", "pencil sharpener", "beside"], 2, "Từ pencil sharpener."]]]];
+      const ERRORS=[["Chọn câu đúng ngữ pháp nhất:", ["Where are the maps?", "Where are the maps .", "Wrong grammar Where are the maps?", "Not Where are the maps?"], 0, "Đối chiếu mẫu câu chuẩn của Unit."], ["Chọn câu đúng ngữ pháp nhất:", ["They're beside the board.", "Incorrect They're beside the board.", "THEY'RE BESIDE THE BOARD.??", "No They're beside the board."], 0, "Chú ý chia động từ và giới từ."], ["Chọn câu đúng ngữ pháp nhất:", ["Whose crayon is this?", "Error Whose crayon is this?", "Wrong Whose crayon is this?", "Bad Whose crayon is this?"], 0, "Giữ đúng trật tự từ hỏi."], ["Chọn câu đúng ngữ pháp nhất:", ["It's Hoa's.", "Wrong It's Hoa's.", "Error It's Hoa's.", "Miss It's Hoa's."], 0, "Kiểm tra chủ ngữ và động từ."]];
+      const HARD_MCQ=[["Chọn từ đúng với nghĩa 'bút sáp màu':", ["crayon", "glue stick", "pencil sharpener", "set square"], 0, "crayon = bút sáp màu."], ["Chọn từ đúng với nghĩa 'hồ dán':", ["pencil sharpener", "glue stick", "set square", "crayon"], 1, "glue stick = hồ dán."], ["Chọn từ đúng với nghĩa 'gọt bút chì':", ["set square", "crayon", "pencil sharpener", "glue stick"], 2, "pencil sharpener = gọt bút chì."], ["Chọn từ đúng với nghĩa 'thước ê-ke':", ["crayon", "glue stick", "pencil sharpener", "set square"], 3, "set square = thước ê-ke."], ["Hoàn thành câu: 'The _______ is on the wall.'", ["map", "above", "beside", "crayon"], 0, "Đáp án: map."], ["Hoàn thành câu: 'The clock is _______ the board.'", ["glue stick", "above", "pencil sharpener", "set square"], 1, "Đáp án: above."]];
+      const WRITE_Q=[["Hoàn thành câu với từ khóa (crayon): The _______s are on the desk.", ["crayon", "The crayons are on the desk."], "Gợi ý: crayon"], ["Hoàn thành câu với từ khóa (glue stick): The _______ is in front of the book.", ["glue stick", "The glue stick is in front of the book."], "Gợi ý: glue stick"], ["Hoàn thành câu với từ khóa (pencil sharpener): The _______ is beside the pen.", ["pencil sharpener", "The pencil sharpener is beside the pen."], "Gợi ý: pencil sharpener"], ["Hoàn thành câu với từ khóa (set square): The _______ is under the desk.", ["set square", "The set square is under the desk."], "Gợi ý: set square"]];
+      const SPEAK=["Where are the maps?", "They're beside the board.", "Whose crayon is this?", "It's Hoa's.", "The glue stick is in front of the pencil sharpener.", "The set square is under the desk."];
+      const st=document.getElementById("stage");
+      let tab="READ", pi=0, qi=0, score=0;
+      const tabs=()=>`<div class="tabs">
+        <button class="tab ${tab==="READ"?"active":""}" data-t="READ">1. Đọc hiểu (3 bài)</button>
+        <button class="tab ${tab==="ERR"?"active":""}" data-t="ERR">2. Sửa lỗi (${ERRORS.length})</button>
+        <button class="tab ${tab==="MCQ"?"active":""}" data-t="MCQ">3. Nâng cao (${HARD_MCQ.length})</button>
+        <button class="tab ${tab==="WRITE"?"active":""}" data-t="WRITE">4. Hoàn thành câu (${WRITE_Q.length})</button>
+        <button class="tab ${tab==="SPEAK"?"active":""}" data-t="SPEAK">5. Luyện nói AI</button>
+      </div>`;
+      const bind=()=>st.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;pi=0;qi=0;score=0;render();});
+      function runMcq(list, label, nextTab){
+        if(qi>=list.length){st.innerHTML=`<div>${tabs()}<h2>🎉 Hoàn thành ${label}! Điểm: ${score}/${list.length}</h2></div><div class="bottom"><button class="btn primary" id="rt">Làm lại</button><button class="btn teal" id="nxT">Phần tiếp theo →</button></div>`;bind();document.getElementById("rt").onclick=()=>{qi=0;score=0;render();};document.getElementById("nxT").onclick=()=>{tab=nextTab;qi=0;score=0;render();};return;}
+        const [pr,opts,ans,exp]=list[qi];
+        st.innerHTML=`<div>${tabs()}<div style="color:var(--teal);font-weight:700;">${label} • ${qi+1}/${list.length} • Điểm: ${score}</div><h2 style="margin:12px 0;">${pr}</h2><div class="choices">${opts.map((o,i)=>`<button class="btn choice" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><div id="fb"></div></div><div class="bottom"><span></span><button class="btn primary" id="nx" disabled>Tiếp theo →</button></div>`;
+        bind(); st.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i),ok=i===ans;if(ok)score++;st.querySelectorAll(".choice").forEach((x,idx)=>{x.disabled=true;if(idx===ans)x.classList.add("ok");else if(idx===i&&!ok)x.classList.add("err");});document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"err"}">${ok?"Chính xác!":"Chưa đúng!"} ${exp}</div>`;document.getElementById("nx").disabled=false;});
+        document.getElementById("nx").onclick=()=>{qi++;render();};
+      }
+      function render(){
+        if(tab==="READ"){
+          const p=PASSAGES[pi]; const qs=p[2];
+          if(qi>=qs.length){const hasNext=pi+1<PASSAGES.length;st.innerHTML=`<div>${tabs()}<h2>🎉 Xong ${p[0]}! Điểm: ${score}/${qs.length}</h2></div><div class="bottom"><button class="btn" id="rt">Đọc lại</button><button class="btn primary" id="nxP">${hasNext?"Bài tiếp theo →":"Sang Sửa lỗi →"}</button></div>`;bind();document.getElementById("rt").onclick=()=>{qi=0;score=0;render();};document.getElementById("nxP").onclick=()=>{if(hasNext){pi++;qi=0;score=0;}else{tab="ERR";qi=0;score=0;}render();};return;}
+          const [q,opts,ans,exp]=qs[qi];
+          st.innerHTML=`<div>${tabs()}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">${PASSAGES.map((ps,idx)=>`<button class="btn ${idx===pi?"primary":""}" data-p="${idx}">${ps[0]}</button>`).join("")}</div><div class="passage"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong>${p[0]}</strong><button class="btn" id="readAll">🔊 Nghe đoạn văn</button></div><p>${p[1]}</p></div><h3>Câu ${qi+1}/${qs.length}: ${q}</h3><div class="choices">${opts.map((o,i)=>`<button class="btn choice" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><div id="fb"></div></div><div class="bottom"><span>Bài ${pi+1}/${PASSAGES.length}</span><button class="btn primary" id="nx" disabled>Tiếp theo →</button></div>`;
+          bind(); st.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pi=Number(b.dataset.p);qi=0;score=0;render();});
+          document.getElementById("readAll").onclick=()=>speak(p[1]);
+          st.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i),ok=i===ans;if(ok)score++;st.querySelectorAll(".choice").forEach((x,idx)=>{x.disabled=true;if(idx===ans)x.classList.add("ok");else if(idx===i&&!ok)x.classList.add("err");});document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"err"}">${ok?"Chính xác!":"Chưa đúng!"} ${exp}</div>`;document.getElementById("nx").disabled=false;});
+          document.getElementById("nx").onclick=()=>{qi++;render();};
+        } else if(tab==="ERR") runMcq(ERRORS,"Sửa lỗi ngữ pháp","MCQ");
+        else if(tab==="MCQ") runMcq(HARD_MCQ,"Trắc nghiệm nâng cao","WRITE");
+        else if(tab==="WRITE"){
+          if(qi>=WRITE_Q.length){st.innerHTML=`<div>${tabs()}<h2>🎉 Xong Hoàn thành câu! Điểm: ${score}/${WRITE_Q.length}</h2></div><div class="bottom"><button class="btn primary" id="rt">Làm lại</button><button class="btn teal" id="goS">Sang Luyện nói AI →</button></div>`;bind();document.getElementById("rt").onclick=()=>{qi=0;score=0;render();};document.getElementById("goS").onclick=()=>{tab="SPEAK";qi=0;render();};return;}
+          const [pr,acc,hint]=WRITE_Q[qi];
+          st.innerHTML=`<div>${tabs()}<div style="color:var(--teal);font-weight:700;">Hoàn thành câu • ${qi+1}/${WRITE_Q.length} • Điểm: ${score}</div><h2 style="margin:12px 0;">${pr}</h2><p style="color:var(--muted);margin-bottom:10px;">${hint}</p><input class="inp" id="inp" placeholder="Gõ đáp án..."/><div style="margin-top:12px;"><button class="btn teal" id="chk">Kiểm tra</button></div><div id="fb"></div></div><div class="bottom"><span></span><button class="btn primary" id="nx" disabled>Tiếp theo →</button></div>`;
+          bind(); document.getElementById("chk").onclick=()=>{const v=document.getElementById("inp").value;if(!v.trim())return;const ok=matchAns(v,acc);if(ok){score++;speak(acc[0]);}document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"err"}">Đáp án: <strong>${acc[0]}</strong></div>`;document.getElementById("chk").disabled=true;document.getElementById("nx").disabled=false;};
+          document.getElementById("nx").onclick=()=>{qi++;render();};
+        } else {
+          const t=SPEAK[qi%SPEAK.length];
+          st.innerHTML=`<div>${tabs()}<div class="passage" style="font-size:1.5rem;">${t}</div><div style="display:flex;gap:12px;"><button class="btn" id="hr">🔊 Nghe mẫu</button><button class="btn rec-btn" id="rc">🎤 Ghi âm đọc</button></div><div id="fb"></div></div><div class="bottom"><span>Chấm điểm AI từng từ</span><button class="btn primary" id="nx">Câu tiếp →</button></div>`;
+          bind(); document.getElementById("hr").onclick=()=>speak(t); document.getElementById("nx").onclick=()=>{qi=(qi+1)%SPEAK.length;render();};
+          const rc=document.getElementById("rc");
+          rc.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const r=new SR();r.lang="en-US";rc.classList.add("recording");rc.textContent="⏺ Đang nghe...";r.onresult=e=>{const h=e.results[0][0].transcript;const rs=scoreSpeech(t,h);document.getElementById("fb").innerHTML=`<div class="fb ${rs.pct>=70?"ok":"err"}">${rs.html} — <strong>${rs.pct}%</strong></div>`;};r.onend=()=>{rc.classList.remove("recording");rc.textContent="🎤 Ghi âm đọc";};r.start();};
+        }
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

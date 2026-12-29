@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treasure Hunt – Global Success</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body{font-family:'Quicksand',sans-serif;background:#fefce8;color:#0f172a;padding:24px;font-size:20px}
+    .map{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+    .stop{padding:14px 20px;border-radius:999px;border:3px solid #ca8a04;background:#fff;font-weight:800}
+    .stop.done{background:#dcfce7;border-color:#16a34a}
+    .stop.cur{background:#fef08a}
+    .box{background:#fff;border:2px solid #eab308;border-radius:22px;padding:24px;max-width:960px}
+    .opt{display:block;width:100%;text-align:left;padding:14px 18px;margin-top:10px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc;font-family:inherit;font-size:1.15rem;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1 id="title">Treasure Hunt</h1>
+  <div id="score" style="font-weight:800">Kho báu thu được: 0</div>
+  <div class="map" id="map"></div>
+  <div class="box" id="stage"></div>
+  <script>
+    const dataUrl = new URLSearchParams(location.search).get("data") || "../exercises/sets/lop5-u1.json";
+    let qs = [], idx = 0, chests = 0;
+
+    fetch(dataUrl).then(r=>r.json()).then(data=>{
+      document.getElementById("title").textContent = "Treasure Hunt – " + (data.title || "");
+      qs = (data.questions || []).slice(0, 8);
+      render();
+    });
+
+    function render(){
+      const map = document.getElementById("map");
+      map.innerHTML = qs.map((_,i)=>`<div class="stop ${i<idx?"done":i===idx?"cur":""}">${i<idx?"🏴‍☠️ Rương "+(i+1):"🗺️ Chặng "+(i+1)}</div>`).join("");
+      const stage = document.getElementById("stage");
+      if(idx >= qs.length){ stage.innerHTML = `<h2>🎉 Chúc mừng! Bạn đã mở ${chests}/${qs.length} rương kho báu!</h2>`; return; }
+      const q = qs[idx];
+      stage.innerHTML = `<div style="font-size:1.4rem;font-weight:800">Chặng ${idx+1}: ${q.q}</div>` +
+        (q.options||[]).map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+      stage.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+        stage.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        if(+b.dataset.i === q.answer){ chests++; document.getElementById("score").textContent = `Kho báu thu được: ${chests}`; b.style.background="#dcfce7"; }
+        else { b.style.background="#fee2e2"; }
+        setTimeout(()=>{ idx++; render(); }, 900);
+      });
+    }
+  </script>
+</body>
+</html>

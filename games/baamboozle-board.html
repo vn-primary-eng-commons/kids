@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baamboozle Board – Global Success</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0f172a;--panel:#1e293b;--accent:#38bdf8;--ok:#22c55e;--err:#ef4444;--gold:#facc15}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Quicksand',sans-serif;background:var(--bg);color:#f8fafc;min-height:100vh;padding:20px;font-size:clamp(18px,1.3vw,24px)}
+    .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+    .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+    .team{background:var(--panel);border:3px solid transparent;border-radius:18px;padding:14px 18px;cursor:pointer}
+    .team.active{border-color:var(--gold)}
+    .team .pts{font-size:2rem;font-weight:800;color:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .tile{aspect-ratio:4/3;border:none;border-radius:18px;background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;font-family:inherit;font-size:2rem;font-weight:800;cursor:pointer}
+    .tile.used{background:#334155;color:#94a3b8;cursor:default}
+    dialog{margin:auto;width:min(860px,94vw);background:#fff;color:#0f172a;border:none;border-radius:24px;padding:26px}
+    .opt{display:block;width:100%;text-align:left;padding:14px 18px;margin-top:10px;border-radius:14px;border:2px solid #94a3b8;background:#f8fafc;font-family:inherit;font-size:1.2rem;font-weight:700;cursor:pointer}
+    .btn{padding:11px 18px;border-radius:12px;border:none;background:#0284c7;color:#fff;font-family:inherit;font-weight:800;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div><h1 id="title">Bảng Ô Số</h1><div id="sub" style="color:#94a3b8"></div></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn" id="fsBtn">⛶ Toàn màn hình</button>
+      <button class="btn" onclick="location.reload()">↻ Chơi lại</button>
+    </div>
+  </div>
+  <div class="teams" id="teams"></div>
+  <div class="grid" id="grid"></div>
+
+  <dialog id="dlg">
+    <div id="qText" style="font-size:1.5rem;font-weight:800;margin-bottom:12px"></div>
+    <div id="qMedia"></div>
+    <div id="qOpts"></div>
+    <div id="qFb" style="margin-top:14px;font-weight:800"></div>
+    <div style="margin-top:18px;text-align:right"><button class="btn" id="closeBtn">Đóng</button></div>
+  </dialog>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const dataUrl = params.get("data") || "../exercises/sets/lop5-u1.json";
+    let activeTeam = 0;
+    const scores = [0, 0];
+    const perks = ["+20", "SWAP", "DOUBLE"];
+
+    function renderTeams() {
+      const el = document.getElementById("teams");
+      el.innerHTML = scores.map((s, i) => `
+        <div class="team ${i === activeTeam ? "active" : ""}" onclick="activeTeam=${i};renderTeams()">
+          <div>Đội ${i + 1} ${i === activeTeam ? "★" : ""}</div>
+          <div class="pts">${s}</div>
+        </div>
+      `).join("");
+    }
+
+    async function init() {
+      renderTeams();
+      const res = await fetch(dataUrl);
+      const data = await res.json();
+      document.getElementById("title").textContent = data.title || "Bảng Ô Số";
+      document.getElementById("sub").textContent = data.unit || "";
+
+      const questions = (data.questions || []).slice(0, 16);
+      const grid = document.getElementById("grid");
+      questions.forEach((q, idx) => {
+        const b = document.createElement("button");
+        b.className = "tile";
+        b.textContent = idx + 1;
+        b.onclick = () => openQuestion(q, b);
+        grid.appendChild(b);
+      });
+    }
+
+    function openQuestion(q, tile) {
+      if (tile.classList.contains("used")) return;
+      const dlg = document.getElementById("dlg");
+      const fb = document.getElementById("qFb");
+      const optsEl = document.getElementById("qOpts");
+      const mediaEl = document.getElementById("qMedia");
+      fb.textContent = "";
+      document.getElementById("qText").textContent = q.q;
+      mediaEl.innerHTML = (q.img ? `<img src="${q.img}" style="max-height:200px;border-radius:12px;margin-bottom:10px">` : "") +
+        (q.audio ? `<audio controls src="${q.audio}" style="width:100%;margin-bottom:10px"></audio>` : "");
+
+      optsEl.innerHTML = (q.options || []).map((o, i) => `<button class="opt">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+      optsEl.querySelectorAll(".opt").forEach((btn, i) => {
+        btn.onclick = () => {
+          optsEl.querySelectorAll(".opt").forEach(x => x.disabled = true);
+          tile.classList.add("used");
+          const perk = perks[Math.floor(Math.random() * 6)];
+          if (i === q.answer) {
+            let gain = q.points || 10;
+            if (perk === "+20") { gain += 20; fb.textContent = "Đúng + thưởng ô bí mật +20!"; }
+            else if (perk === "DOUBLE") { gain *= 2; fb.textContent = "Đúng + NHÂN ĐÔI điểm!"; }
+            else if (perk === "SWAP") { const t = scores[0]; scores[0] = scores[1]; scores[1] = t; fb.textContent = "Đúng + ĐỔI ĐIỂM 2 đội!"; }
+            else fb.textContent = `Chính xác! +${gain} điểm.`;
+            if (perk !== "SWAP") scores[activeTeam] += gain;
+          } else {
+            fb.textContent = `Chưa đúng. Đáp án: ${String.fromCharCode(65 + q.answer)}.`;
+          }
+          activeTeam = (activeTeam + 1) % scores.length;
+          renderTeams();
+        };
+      });
+      dlg.showModal();
+    }
+
+    document.getElementById("closeBtn").onclick = () => document.getElementById("dlg").close();
+    document.getElementById("fsBtn").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    init();
+  </script>
+</body>
+</html>

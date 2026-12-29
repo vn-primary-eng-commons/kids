@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Supermarket Quiz - Full HD (Updated UI)</title>
+<style>
+  /* ---------- Canvas 1920x1080 scaled to viewport ---------- */
+  html,body{height:100%;margin:0;background:linear-gradient(135deg,#e3f2fd,#fff3e0);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+  #wrap{width:1920px;height:1080px;transform-origin:top left;margin:0 auto;position:relative;box-sizing:border-box}
+  /* Header */
+  .header{display:flex;justify-content:space-between;align-items:center;padding:18px 40px}
+  .title{font-size:64px;color:#1e88e5;margin:0;text-shadow:3px 3px 8px rgba(0,0,0,0.12)}
+  .author{font-size:42px;color:#388e3c;margin-left:12px}
+  /* Score row - 3D styled */
+  #score-row{display:flex;justify-content:space-around;padding:8px 60px;gap:18px}
+.score{
+  width:420px;height:110px;border-radius:18px;
+  display:flex;
+  flex-direction:row;               /* nằm cùng hàng */
+  align-items:center;
+  justify-content:center;
+  gap:28px;                         /* khoảng cách giữa chữ và điểm */
+  background: linear-gradient(145deg,#ffffff,#f0f7ff);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18), inset 0 2px 0 rgba(255,255,255,0.6);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform .18s, box-shadow .18s, background .5s;
+  perspective: 800px;
+}
+.score:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+.score .label{
+  font-size:50px;                  /* size chữ Team */
+  color:#E53935;                   /* màu đỏ nổi bật */
+  font-weight:800;
+  letter-spacing:0.5px;
+}
+.score .value{
+  font-size:50px;
+  font-weight:900;
+  color:#0d47a1;
+  text-shadow: 1px 2px 0 rgba(0,0,0,0.06);
+}
+  /* Question area */
+  #question{width:1720px;margin:16px auto;height:280px;background:rgba(255,255,255,0.98);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,0.14);font-size:80px;font-weight:800;padding:18px;line-height:1.05;border:6px solid #4CAF50}
+  /* Answers grid */
+  #answers{width:1720px;margin:18px auto;display:grid;grid-template-columns:1fr 1fr;gap:28px;height:300px}
+  .answer{
+    border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:800;color:#fff;cursor:pointer;border:none;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.16);transition: transform .12s, box-shadow .12s;
+    padding: 12px; text-align:center; line-height:1.05; word-wrap:break-word;
+  }
+  .answer:hover{transform:translateY(-8px); box-shadow:0 22px 44px rgba(0,0,0,0.20)}
+  .answer:disabled{cursor:not-allowed; opacity:0.7; transform:none !important;}
+  .a{background:linear-gradient(135deg,#ff6b6b,#ff8e8e)}
+  .b{background:linear-gradient(135deg,#4ecdc4,#44a08d)}
+  .c{background:linear-gradient(135deg,#45b7d1,#96c93d)}
+  .d{background:linear-gradient(135deg,#feca57,#ff9ff3)}
+  /* Fill input */
+  #fillBox{display:flex;justify-content:center;align-items:center;margin-top:12px;gap:14px}
+  #fillInput{width:920px;height:110px;font-size:60px;padding:12px;border-radius:14px;border:5px solid #4caf50;text-align:center;box-shadow:0 10px 20px rgba(0,0,0,0.12)}
+  /* Submit (bigger) */
+  #submitFillBtn{font-size:32px;padding:18px 28px;border-radius:12px;background:linear-gradient(135deg,#1976d2,#42a5f5);color:#fff;border:none;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,0.16)}
+  #submitFillBtn:hover{transform:translateY(-4px)}
+  /* Buzzers row (bottom) bigger */
+  .buzzers{display:flex;justify-content:space-around;gap:40px;padding:28px 140px;position:absolute;left:0;right:0;bottom:38px}
+  .buzzer{
+    width:220px;height:220px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;box-shadow:0 20px 44px rgba(0,0,0,0.20);border:none;cursor:pointer;transition:transform .12s,box-shadow .12s;
+    text-transform:uppercase;
+  }
+  .buzzer:hover{transform:translateY(-10px); box-shadow:0 30px 60px rgba(0,0,0,0.28);}
+  .buzzer1{background:linear-gradient(135deg,#fff59d,#ffd54f); color:#222}
+  .buzzer2{background:linear-gradient(135deg,#64b5f6,#1e88e5); color:#fff}
+  .buzzer3{background:linear-gradient(135deg,#81c784,#43a047); color:#fff}
+  .buzzer4{background:linear-gradient(135deg,#ff8a80,#f44336); color:#fff}
+  .buzzer.buzzed{box-shadow:0 0 40px gold; animation: pulse .9s infinite}
+  @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+  /* Controls / Fullscreen fallback / Mute */
+  #controls{position:absolute;right:24px;top:18px;display:flex;flex-direction:column;gap:10px}
+  .ctlBtn{font-size:18px;padding:10px 14px;border-radius:8px;border:none;background:#0d47a1;color:#fff;cursor:pointer}
+  #fsFallback{display:none}
+  /* Next Button (big & centered) */
+  #nextBtnCenter{
+    position:absolute; left:50%; transform:translateX(-50%); bottom:120px;
+    font-size:28px; padding:22px 56px; border-radius:20px; border:none;
+    background: linear-gradient(135deg,#ff9800,#ffcc33); color:white; cursor:pointer;
+    box-shadow:0 18px 44px rgba(0,0,0,0.22); transition:transform .14s, box-shadow .14s; z-index:40;
+  }
+  #nextBtnCenter:hover{ transform:translateX(-50%) scale(1.04); box-shadow:0 26px 60px rgba(0,0,0,0.30); }
+  /* message badge */
+  #msg{position:absolute;left:50%;transform:translateX(-50%);bottom:220px;font-size:24px;background:rgba(255,255,255,0.92);padding:8px 14px;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,0.12);display:none}
+  /* confetti pieces */
+  .confetti{position:fixed;width:12px;height:12px;pointer-events:none;border-radius:2px;z-index:9999;will-change:transform,opacity}
+  /* Responsive fallback */
+  @media(max-width:1200px){
+    .title{font-size:44px}
+    #question{font-size:32px;height:140px}
+    .answer{font-size:20px}
+    .buzzer{width:140px;height:140px;font-size:18px}
+    .score{width:260px;height:80px}
+    #fillInput{width:60%;height:80px;font-size:24px}
+  }
+
+  /* ----- Added: clamp to 2 lines for fill-in display ----- */
+  .clamp2{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;       /* giới hạn 2 dòng */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+    word-wrap: break-word;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+  <div id="wrap">
+    <div class="header">
+      <div style="display:flex;align-items:center">
+        <h1 class="title">Supermarket Quiz</h1>
+        <div style="width:18px"></div>
+        <div class="author">Code by ANH NGUYEN</div>
+      </div>
+      <div id="controls">
+        <button id="exitGameBtn" class="ctlBtn" style="background:#dc2626">← Thoát</button>
+        <button id="fsFallback" class="ctlBtn">Enter Fullscreen</button>
+        <button id="muteBtn" class="ctlBtn">Mute</button>
+      </div>
+    </div>
+
+    <div id="score-row">
+      <div class="score" id="scoreBox1"><div class="label">Team 1:</div><div class="value" id="s1">0</div></div>
+      <div class="score" id="scoreBox2"><div class="label">Team 2:</div><div class="value" id="s2">0</div></div>
+      <div class="score" id="scoreBox3"><div class="label">Team 3:</div><div class="value" id="s3">0</div></div>
+      <div class="score" id="scoreBox4"><div class="label">Team 4</div><div class="value" id="s4">0</div></div>
+    </div>
+
+    <div id="question">Welcome to the Supermarket Quiz! Ready to buzz?</div>
+
+    <div id="answers" style="display:none">
+      <button class="answer a" id="ansA" onclick="selectAnswer('A', this)"></button>
+      <button class="answer b" id="ansB" onclick="selectAnswer('B', this)"></button>
+      <button class="answer c" id="ansC" onclick="selectAnswer('C', this)"></button>
+      <button class="answer d" id="ansD" onclick="selectAnswer('D', this)"></button>
+    </div>
+
+
+    <div id="fillBox" style="display:none">
+      <input id="fillInput" placeholder="Type your answer here..." />
+      <button id="submitFillBtn" onclick="submitFill()">SUBMIT</button>
+    </div>
+
+    <div class="buzzers" id="buzzers">
+      <button class="buzzer buzzer1" onclick="buzz(1)">Team 1</button>
+      <button class="buzzer buzzer2" onclick="buzz(2)">Team 2</button>
+      <button class="buzzer buzzer3" onclick="buzz(3)">Team 3</button>
+      <button class="buzzer buzzer4" onclick="buzz(4)">Team 4</button>
+    </div>
+
+    <div id="msg"></div>
+
+    <button id="nextBtnCenter" style="display:none" onclick="nextQuestion()">Next Question</button>
+  </div>
+
+<script src="../js/core/game-bridge.js"></script>
+<script>
+/* ========= questions (full original) ========= */
+const questions = [
+  { type: 'multiple', q: "In the story, who does Amy and Max go to the supermarket with?", options: ["Dad", "Mom", "Grandparents", "Friends"], correct: "B" },
+  { type: 'multiple', q: "What does Amy say when she sees the big supermarket?", options: ["Wow! This is a big supermarket.", "It's too small!", "Let's go home", "I'm hungry!"], correct: "A" },
+  { type: 'multiple', q: "What does Mom need to buy at the drinks aisle?", options: ["Soda and ice tea", "Candy", "Fruit", "Bread"], correct: "A" },
+  { type: 'multiple', q: "Which fruit does Mom ask Amy and Max to take?", options: ["A melon", "Bread", "Soda", "Nothing"], correct: "A" },
+  { type: 'multiple', q: "When does Max say 'OK' to Mom?", options: ["When buying soda", "When getting the melon", "When entering the store", "When the melons fall"], correct: "B" },
+  { type: 'multiple', q: "Which melon does Amy want to take?", options: ["The big one at the bottom", "The one on top", "The small one", "None"], correct: "A" },
+  { type: 'multiple', q: "How does Max advise Amy to take the melon?", options: ["From the bottom", "From the top", "Any one", "Don't take"], correct: "B" },
+  { type: 'multiple', q: "What happens if you take the melon from the bottom?", options: ["The pile of melons falls", "Discount", "Mom is happy", "Nothing"], correct: "A" },
+  { type: 'multiple', q: "When does Amy say 'Oh, no, sorry!'?", options: ["When the melons fall", "When she takes the wrong melon", "When buying soda", "At the door"], correct: "B" },
+  { type: 'multiple', q: "What does the clerk say to Amy when she takes it right?", options: ["Good job!", "Wrong!", "Out of stock", "Too expensive!"], correct: "A" },
+
+  { type: 'tf', q: "Max likes shopping at the supermarket every week.", options: ["True", "False"], correct: "A" },
+  { type: 'tf', q: "The drinks are over there. Mom says.", options: ["True", "False"], correct: "B" },
+  { type: 'tf', q: "Taking the melon from the top is dangerous.", options: ["True", "False"], correct: "B" },
+  { type: 'tf', q: "Amy takes the melon from the bottom without issue.", options: ["True", "False"], correct: "B" },
+  { type: 'tf', q: "Mom asks for a melon, please.", options: ["True", "False"], correct: "A" },
+
+  { type: 'fill', q: "Amy: 'Wow! This is a big ___________!' (Fill in the blank)", answer: "supermarket" },
+  { type: 'fill', q: "Mom: 'Could you give me a _____, please?' (Fill in the blank)", answer: "melon" },
+  { type: 'fill', q: "Max: 'No, Amy! Don't take that melon! Take one from the _____' (Fill in the blank)", answer: "top" },
+  { type: 'fill', q: "Amy: 'That one looks _____. Could we have that one?' (Fill in the blank)", answer: "good" },
+  { type: 'fill', q: "Mom: 'We need some soda and some _____.' (Fill in the blank)", answer: "ice tea" }
+];
+
+
+let activeQuestionAudio = null;
+const _pendingTimers = new Set();
+function trackTimeout(fn, ms) {
+  const id = setTimeout(() => { _pendingTimers.delete(id); fn(); }, ms);
+  _pendingTimers.add(id);
+  return id;
+}
+function cleanupAll() {
+  _pendingTimers.forEach((id) => clearTimeout(id));
+  _pendingTimers.clear();
+  if (activeQuestionAudio) { try { activeQuestionAudio.pause(); } catch (_) {} activeQuestionAudio = null; }
+  try { Object.values(sounds).forEach((s) => s.pause()); } catch (_) {}
+  try { window.speechSynthesis?.cancel(); } catch (_) {}
+}
+
+(function hydrateFromBridge() {
+  try {
+    const payload = window.GameBridge ? window.GameBridge.getActivePayload() : (() => {
+      const raw = sessionStorage.getItem("gs_active_game_payload_v1");
+      return raw ? JSON.parse(raw) : null;
+    })();
+    if (!payload) return;
+    if (payload.unitTitle) {
+      const t = document.querySelector(".title");
+      if (t) t.textContent = `Supermarket Quiz — ${payload.unitTitle}`;
+    }
+    if (Array.isArray(payload.questions) && payload.questions.length > 0) {
+      const adapted = payload.questions
+        .map((raw, idx) => window.GameBridge ? window.GameBridge.normalizeQuestion(raw, idx, payload.unitTitle || "") : raw)
+        .filter(Boolean)
+        .map((q) => {
+          if (q.type === "multiple") {
+            return { type: "multiple", q: q.text, options: (q.options || []).map((o) => String(o).replace(/^[A-D]\.\s*/i, "")), correct: q.correct || "A", image: q.image || "", audio: q.audio || "" };
+          }
+          if (q.type === "tf") {
+            return { type: "tf", q: q.text, options: ["True", "False"], correct: q.correct || "A", image: q.image || "", audio: q.audio || "" };
+          }
+          // fill | rearrange | mistake -> fill prompt
+          const prompt = q.type === "rearrange" && !/rearrange/i.test(q.text) ? `Rearrange: ${q.text}` : q.text;
+          return { type: "fill", q: prompt, answer: q.answer || q.correct || "", image: q.image || "", audio: q.audio || "" };
+        });
+      if (adapted.length > 0) {
+        questions.length = 0;
+        questions.push(...adapted);
+      }
+    }
+  } catch (_) {}
+})();
+
+/* ========= state & resources ========= */
+let currentIndex = 0;
+let selectedTeam = null;
+let scores = [0,0,0,0];
+let muted = false;
+let currentCorrectLabel = '';  // Để lưu label đúng sau shuffle
+
+/* ========== ÂM THANH LOCAL TỪ FOLDER SOUND/ ========== */
+const sounds = {
+  bg: new Audio("../sound/bg-music.mp3"),
+  buzz: new Audio("../sound/buzz.mp3"),
+  correct: new Audio("../sound/correct.wav"),
+  wrong: new Audio("../sound/wrong.wav"),
+  clap: new Audio("../sound/clap.wav")
+};
+sounds.bg.loop = true;
+sounds.bg.volume = 0.05;
+sounds.buzz.volume = 0.5;
+sounds.correct.volume = 0.7;
+sounds.wrong.volume = 0.5;
+sounds.clap.volume = 0.8;
+
+// Preload audio (bắt đầu load ngay, tránh delay khi reload)
+Object.values(sounds).forEach(sound => {
+  sound.preload = 'auto';
+  sound.addEventListener('error', (e) => console.log(`Audio error: ${sound.src} - File có thể thiếu trong folder sound/`));
+});
+
+/* elements */
+const wrap = document.getElementById('wrap');
+const fsFallback = document.getElementById('fsFallback');
+const buzzers = document.getElementById('buzzers');
+const qEl = document.getElementById('question');
+const ansA = document.getElementById('ansA'), ansB = document.getElementById('ansB'), ansC = document.getElementById('ansC'), ansD = document.getElementById('ansD');
+const fillBox = document.getElementById('fillBox'), fillInput = document.getElementById('fillInput'), submitFillBtn = document.getElementById('submitFillBtn');
+const s1 = document.getElementById('s1'), s2 = document.getElementById('s2'), s3 = document.getElementById('s3'), s4 = document.getElementById('s4');
+const msg = document.getElementById('msg');
+const muteBtn = document.getElementById('muteBtn');
+const nextBtnCenter = document.getElementById('nextBtnCenter');
+
+/* ===== scale to viewport (1920x1080 target) ===== */
+function scaleToViewport(){
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const scale = Math.min(vw/1920, vh/1080);
+  wrap.style.transform = `scale(${scale})`;
+  const wScaled = 1920 * scale;
+  wrap.style.marginLeft = `${Math.max((vw - wScaled)/2, 0)}px`;
+}
+window.addEventListener('resize', scaleToViewport);
+
+/* ===== attempt fullscreen on load (user allowed A) ===== */
+window.addEventListener('load', async ()=>{
+  scaleToViewport();
+  try {
+    await document.documentElement.requestFullscreen();
+    fsFallback.style.display = 'none';
+  } catch(e){
+    fsFallback.style.display = 'inline-block';
+  }
+  // preload voices
+  if(!speechSynthesis.getVoices().length) speechSynthesis.onvoiceschanged = pickVoice;
+  else pickVoice();
+});
+
+/* fallback fullscreen btn */
+fsFallback.addEventListener('click', async ()=>{
+  try { await document.documentElement.requestFullscreen(); fsFallback.style.display='none'; } catch(e){ alert('Could not enter fullscreen; try pressing F11'); }
+});
+
+/* choose voice prefer Emily */
+let synth = window.speechSynthesis;
+let selectedVoice = null;
+function pickVoice(){
+  const vs = synth.getVoices();
+  const prefer = [/emily/i, /samantha/i, /zira/i, /google us english/i, /jenny/i, /alloy/i];
+  for(const p of prefer){
+    const v = vs.find(v=> v.name && p.test(v.name));
+    if(v){ selectedVoice = v; return; }
+  }
+  selectedVoice = vs.find(v=> v.lang && v.lang.startsWith('en')) || vs[0] || null;
+}
+
+/* speak helper (replace underscores) */
+function speak(text, opts={}){
+  if(muted || !synth) return;
+  const t = (text || '').replace(/_+/g,' blank ');
+  const ut = new SpeechSynthesisUtterance(t);
+  ut.lang = 'en-US';
+  if(selectedVoice) ut.voice = selectedVoice;
+  ut.rate = opts.rate || 0.95;
+  ut.pitch = opts.pitch || 1.05;
+  try{ speechSynthesis.cancel(); } catch(e){}
+  speechSynthesis.speak(ut);
+}
+
+/* UI helpers */
+function refreshScores(){
+  s1.innerText = Math.max(0, scores[0]);
+  s2.innerText = Math.max(0, scores[1]);
+  s3.innerText = Math.max(0, scores[2]);
+  s4.innerText = Math.max(0, scores[3]);
+}
+function showMsg(t,ms=1400){ msg.innerText = t; msg.style.display='block'; setTimeout(()=> msg.style.display='none', ms); }
+
+/* Shuffle function */
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+/* render question (reset states to avoid lost clicks) */
+function renderQuestion(){
+  if(currentIndex >= questions.length){ finishGame(); return; }
+  const q = questions[currentIndex];
+
+  // reset selection states
+  selectedTeam = null;
+  document.querySelectorAll('.buzzer').forEach(b=>b.classList.remove('buzzed'));
+  document.querySelectorAll('.answer').forEach(a=>{
+    a.disabled = false;
+    a.classList.remove('correct','wrong');
+    a.style.display = 'flex';
+  });
+  buzzers.style.display = 'flex';
+  fillBox.style.display = 'none';
+  const answersEl = document.getElementById('answers');
+  answersEl.style.display = 'grid';
+  nextBtnCenter.style.display = 'none';
+
+  // Reset question style for nowrap -> normal by default
+  qEl.style.whiteSpace = 'normal';
+  qEl.style.lineHeight = '1.05';
+
+  // set question text + optional media
+  qEl.innerHTML = "";
+  if (activeQuestionAudio) { try { activeQuestionAudio.pause(); } catch (_) {} activeQuestionAudio = null; }
+  const qTextSpan = document.createElement("span");
+  qTextSpan.textContent = q.q;
+  qEl.appendChild(qTextSpan);
+  if (q.image) {
+    const img = document.createElement("img");
+    img.style.cssText = "max-height:170px; max-width:260px; border-radius:14px; margin-left:20px; object-fit:contain;";
+    img.alt = "";
+    const applyImg = (url) => { if (url) { img.src = url; qEl.appendChild(img); } };
+    if (window.GameBridge) window.GameBridge.resolveMediaUrl(q.image, true).then(applyImg);
+    else applyImg(q.image);
+  }
+  if (q.audio) {
+    const ab = document.createElement("button");
+    ab.type = "button";
+    ab.textContent = "🔊";
+    ab.style.cssText = "margin-left:18px; font-size:40px; padding:10px 18px; border-radius:14px; border:none; background:#10b981; color:#fff; cursor:pointer;";
+    const applyAud = (url) => {
+      if (!url) return;
+      ab.onclick = (ev) => {
+        ev.stopPropagation();
+        if (activeQuestionAudio) { try { activeQuestionAudio.pause(); } catch (_) {} }
+        activeQuestionAudio = new Audio(url);
+        activeQuestionAudio.play().catch(() => {});
+      };
+      qEl.appendChild(ab);
+    };
+    if (window.GameBridge) window.GameBridge.resolveMediaUrl(q.audio, true).then(applyAud);
+    else applyAud(q.audio);
+  }
+
+  // set choices
+  let opts;
+  if(q.type === 'multiple'){
+    // Shuffle chỉ cho multiple choice
+    opts = [...q.options];
+    shuffle(opts);
+    // Find original correct option
+    const originalCorrectIndex = q.correct.charCodeAt(0) - 65; // 'A' = 0
+    const originalCorrectOpt = q.options[originalCorrectIndex];
+    // Find new index after shuffle
+    const newCorrectIndex = opts.indexOf(originalCorrectOpt);
+    currentCorrectLabel = String.fromCharCode(65 + newCorrectIndex); // New label A/B/C/D
+  } else if(q.type === 'tf'){
+    // Không shuffle cho TF, cố định True (A - trái), False (B - phải)
+    opts = ["True", "False"]; // Cố định opts để True bên trái
+    currentCorrectLabel = q.correct; // Giữ nguyên "A" hoặc "B"
+  } else if(q.type === 'fill'){
+    answersEl.style.display = 'none';
+    // speak sanitized
+    setTimeout(()=> speak(q.q), 500);
+    return;
+  }
+
+  // Set answers based on opts (chung cho cả multiple và tf)
+  ansA.innerText = 'A. ' + opts[0];
+  ansB.innerText = 'B. ' + opts[1];
+  if(q.type === 'tf'){
+    ansC.style.display = 'none';
+    ansD.style.display = 'none';
+  } else {
+    if(opts[2]){ 
+      ansC.style.display = 'flex'; 
+      ansC.innerText = 'C. ' + opts[2]; 
+    } else { 
+      ansC.style.display = 'none'; 
+    }
+    if(opts[3]){ 
+      ansD.style.display = 'flex'; 
+      ansD.innerText = 'D. ' + opts[3]; 
+    } else { 
+      ansD.style.display = 'none'; 
+    }
+  }
+
+  // speak sanitized
+  setTimeout(()=> speak(q.q), 500);
+}
+
+/* buzzer */
+function buzz(n){
+  if(selectedTeam) return;
+  selectedTeam = n;
+  document.querySelectorAll('.buzzer')[n-1].classList.add('buzzed');
+  buzzers.style.display = 'none';
+  const q = questions[currentIndex];
+  const answersEl = document.getElementById('answers');
+  if(q.type === 'fill'){
+    fillBox.style.display = 'flex';
+    fillInput.value = '';
+    fillInput.focus();
+    answersEl.style.display = 'none';
+  } else {
+    answersEl.style.display = 'grid';
+  }
+  if(!muted) sounds.buzz.play().catch(() => console.log('Buzz sound failed'));
+  showMsg(`Team ${n} to answer`);
+}
+
+/* select answer (multiple/tf) */
+function selectAnswer(choice, el){
+  if(!selectedTeam){ showMsg('Please buzz first!'); return; }
+  // prevent double-click
+  document.querySelectorAll('.answer').forEach(a=>a.disabled=true);
+  setTimeout(()=> handleAnswer(choice, el), 120);
+}
+
+/* submit fill */
+function submitFill(){
+  if(!selectedTeam){ showMsg('Please buzz first!'); return; }
+  const val = (fillInput.value || '').trim().toLowerCase();
+  if(!val){ showMsg('Type an answer'); fillInput.focus(); return; }
+  handleAnswer(val, fillInput);
+  fillInput.value = '';
+}
+
+/* check answer and show effects */
+function handleAnswer(choice, el){
+  const q = questions[currentIndex];
+  let correct = false;
+  if(q.type === 'fill'){
+    correct = choice.toLowerCase().includes(q.answer.toLowerCase()) || choice.toLowerCase() === q.answer.toLowerCase();
+  } else {
+    correct = (choice === currentCorrectLabel);
+  }
+  const teamIndex = selectedTeam - 1;
+  if(correct){
+    scores[teamIndex] += 10;
+    refreshScores();
+    if(el) burstAtElement(el);
+    if(!muted) sounds.correct.play().catch(() => console.log('Correct sound failed'));
+    speak(`Good job, Team ${selectedTeam}!`);
+    if(q.type === 'fill'){
+      // --- CHANGED: allow wrapping and clamp to max 2 lines ---
+      // replace underscores with the provided answer text
+      const provided = choice; // what player typed
+      const safeProvided = escapeHtml(provided);
+      const fullQ = q.q.replace(/_+/g, `<span style="color: gold; font-weight: bold; font-size: 80px;">${safeProvided}</span>`);
+      qEl.innerHTML = `<div class="clamp2">${fullQ}</div><div style="font-size:28px;color:green;margin-top:8px;">✅ Correct! Team ${selectedTeam} +10</div>`;
+      // ensure question box normal wrapping (class clamp2 enforces 2 lines)
+      qEl.style.whiteSpace = 'normal';
+      qEl.style.lineHeight = '1.05';
+    } else {
+      qEl.innerHTML = q.q + ` <span style="font-size:28px;color:green;">✅ Correct! Team ${selectedTeam} +10</span>`;
+    }
+  } else {
+    scores[teamIndex] -= 5;
+    refreshScores();
+    if(!muted) sounds.wrong.play().catch(() => console.log('Wrong sound failed'));
+    speak(`Sorry, that's not correct.`);
+    if(q.type === 'fill'){
+      // --- CHANGED: show correct word, wrap, clamp to 2 lines ---
+      const safeAnswer = escapeHtml(q.answer);
+      const fullQ = q.q.replace(/_+/g, `<span style="color: green; font-weight: bold; font-size: 80px;">${safeAnswer}</span>`);
+      qEl.innerHTML = `<div class="clamp2">${fullQ}</div><div style="font-size:28px;color:red;margin-top:8px;">❌ Wrong! Correct: ${safeAnswer}</div>`;
+      qEl.style.whiteSpace = 'normal';
+      qEl.style.lineHeight = '1.05';
+    } else {
+      qEl.innerHTML = q.q + ` <span style="font-size:28px;color:red;">❌ Wrong! Correct: ${currentCorrectLabel}</span>`;
+    }
+  }
+  nextBtnCenter.style.display = 'inline-block';
+}
+
+/* small confetti burst at element */
+function burstAtElement(el){
+  try{
+    const rect = el.getBoundingClientRect();
+    for(let i=0;i<22;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*rect.width) + 'px';
+      c.style.top = (rect.top + rect.height/2 + (Math.random()-0.5)*rect.height) + 'px';
+      c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+      document.body.appendChild(c);
+      const dx = (-200 + Math.random()*400);
+      const dy = (-100 - Math.random()*300);
+      c.animate([{ transform:'translate(0,0) rotate(0deg)', opacity:1 }, { transform:`translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity:0 }], { duration:900+Math.random()*400, easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=> c.remove(),1500);
+    }
+  }catch(e){}
+}
+
+/* full confetti at finish */
+function fullConfetti(){
+  for(let i=0;i<160;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*window.innerWidth + 'px';
+    c.style.top = (-50 - Math.random()*200) + 'px';
+    c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+    const dur = 2200 + Math.random()*2500;
+    c.animate([{ transform:'translateY(0) rotate(0deg)', opacity:1 }, { transform:`translateY(${window.innerHeight + 200}px) rotate(${Math.random()*900}deg)`, opacity:0 }], { duration: dur, easing:'linear' });
+    setTimeout(()=> c.remove(), dur + 100);
+  }
+}
+
+/* next question */
+function nextQuestion(){
+  currentIndex++;
+  if(currentIndex >= questions.length){ finishGame(); return; }
+  renderQuestion();
+}
+
+/* finish */
+function finishGame(){
+  if(!muted) { 
+    sounds.bg.pause(); 
+    sounds.bg.currentTime = 0; 
+    sounds.clap.play().catch(() => console.log('Clap sound failed')); 
+  }
+  fullConfetti();
+  const maxScore = Math.max(...scores);
+  const winners = scores.map((s,i)=> s===maxScore ? i+1 : -1).filter(x=> x>0);
+  const winnerText = winners.length>1 ? `Teams ${winners.join(', ')}` : `Team ${winners[0]}`;
+  qEl.innerHTML = `<div style="font-size:90px;color:gold">${'🎉 ' + winnerText + ' WINS! 🎉'}</div>`;
+  setTimeout(()=> speak(`Congratulations ${winnerText}!`), 300);
+  nextBtnCenter.style.display = 'none';
+  buzzers.style.display = 'none';
+  fillBox.style.display = 'none';
+  nextBtnCenter.style.display = 'none';
+  buzzers.style.display = 'none';
+}
+
+/* toggle mute */
+function toggleMute(){ 
+  muted = !muted; 
+  muteBtn.textContent = muted ? 'Unmute' : 'Mute'; 
+  if(muted){ 
+    sounds.bg.pause(); 
+  } else { 
+    if(started) sounds.bg.play().catch(() => console.log('BG music failed to resume')); 
+  } 
+}
+muteBtn.addEventListener('click', toggleMute);
+
+/* start initial (user gesture required for audio) */
+function startInitial(){
+  if(!muted) sounds.bg.play().catch(() => console.log('BG music failed on start'));
+  currentIndex = 0;
+  scores = [0,0,0,0];
+  refreshScores();
+  renderQuestion();
+}
+
+/* keyboard shortcuts */
+document.addEventListener('keydown', (e)=>{
+  const k = e.key.toLowerCase();
+  if(['1','2','3','4'].includes(k) && buzzers.style.display !== 'none'){ buzz(parseInt(k)); }
+  if(['a','b','c','d'].includes(k) && document.getElementById('answers').style.display !== 'none'){
+    const id = 'ans' + k.toUpperCase();
+    selectAnswer(k.toUpperCase(), document.getElementById(id));
+  }
+  if(k === 'enter' && fillBox.style.display !== 'none') submitFill();
+  if(k === 'm') toggleMute();
+});
+
+document.getElementById("exitGameBtn")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  cleanupAll();
+  if (window.GameBridge) window.GameBridge.requestExitToHost("../index.html");
+  else location.href = "../index.html";
+});
+window.addEventListener("message", (e) => { if (e?.data?.type === "GS_GAME_EXIT") cleanupAll(); });
+window.addEventListener("beforeunload", cleanupAll);
+window.addEventListener("pagehide", cleanupAll);
+
+/* connect inline handlers */
+window.buzz = buzz;
+window.selectAnswer = selectAnswer;
+window.submitFill = submitFill;
+window.nextQuestion = nextQuestion;
+window.toggleMute = toggleMute;
+
+/* scale & auto fullscreen attempt */
+scaleToViewport();
+window.addEventListener('resize', scaleToViewport);
+
+window.addEventListener('DOMContentLoaded', ()=> {
+  // try auto fullscreen (may be blocked)
+  document.documentElement.requestFullscreen().catch(()=>{ fsFallback.style.display='inline-block'; });
+  // ensure audio voices loaded
+  if(!speechSynthesis.getVoices().length) speechSynthesis.onvoiceschanged = pickVoice;
+  else pickVoice();
+});
+
+/* start on first click to allow audio */
+let started = false;
+document.addEventListener('click', function firstStart(e){
+  if(!started){
+    started = true;
+    startInitial();
+    // remove listener after start
+    document.removeEventListener('click', firstStart);
+  }
+});
+
+/* ===== utility: escape HTML to avoid injection when inserting user text into innerHTML ===== */
+function escapeHtml(unsafe) {
+  if (unsafe === undefined || unsafe === null) return '';
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+</script>
+</body>
+</html>

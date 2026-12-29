@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Review 3 (Units 11–15) - Global Success 5</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --accent-bg: #eff6ff;
+  --border: #cbd5e1;
+  --ok-bg: #dcfce7;
+  --ok-bd: #16a34a;
+  --err-bg: #fee2e2;
+  --err-bd: #dc2626;
+  --fs-base: clamp(16px, 1.05vw + 12px, 22px);
+  --fs-h1: clamp(22px, 2vw + 14px, 38px);
+  --touch-min: 48px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: var(--fs-base); line-height: 1.45; }
+.app-shell { width: 100%; max-width: 1680px; margin: 0 auto; padding: clamp(10px, 1.5vw, 24px); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: clamp(12px, 1.4vw, 20px); box-shadow: 0 6px 20px rgba(15,23,42,.06); }
+.topbar h1 { margin: 0; font-size: var(--fs-h1); font-weight: 800; color: var(--primary-dark); }
+.topbar p { margin: 4px 0 0; color: var(--muted); font-size: clamp(14px, 0.9vw + 10px, 19px); font-weight: 600; }
+.controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ctl-btn { min-height: var(--touch-min); padding: 0 14px; border-radius: 12px; border: 2px solid var(--border); background: var(--accent-bg); color: var(--ink); font-weight: 700; font-size: clamp(14px, 0.8vw + 10px, 18px); cursor: pointer; }
+.ctl-btn:hover, .ctl-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tabs-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.tab-btn { min-height: 54px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 800; font-size: clamp(15px, 0.95vw + 10px, 20px); cursor: pointer; }
+.tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.panel { display: none; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; padding: clamp(14px, 1.6vw, 28px); }
+.panel.active { display: block; }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.vocab-card { background: var(--accent-bg); border: 2px solid #93c5fd; border-radius: 16px; padding: 16px; cursor: pointer; transition: transform .12s ease; }
+.vocab-card:active { transform: scale(0.98); }
+.word { font-size: clamp(20px, 1.3vw + 12px, 28px); font-weight: 800; color: var(--primary-dark); }
+.ipa { color: var(--muted); font-weight: 700; margin-top: 2px; }
+.meaning { font-weight: 700; margin-top: 6px; }
+.tap-hint { margin-top: 10px; font-size: 0.82em; color: var(--primary-dark); font-weight: 700; }
+.grammar-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.grammar-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #f8fafc; border: 2px solid var(--border); border-radius: 14px; padding: 14px 16px; font-weight: 700; }
+.mini-speak { min-width: var(--touch-min); min-height: var(--touch-min); border-radius: 12px; border: 2px solid #93c5fd; background: var(--accent-bg); font-size: 1.1em; cursor: pointer; }
+.q-card { background: #f8fafc; border: 2px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.q-title { font-weight: 800; margin-bottom: 12px; }
+.opts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.opt-btn { min-height: 54px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; font-size: inherit; cursor: pointer; text-align: left; }
+.opt-btn.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #14532d; }
+.opt-btn.err { background: var(--err-bg); border-color: var(--err-bd); color: #7f1d1d; }
+.q-feedback { margin-top: 8px; font-weight: 700; min-height: 1.3em; }
+.summary-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--accent-bg); border: 2px solid #93c5fd; border-radius: 14px; padding: 14px 18px; font-weight: 800; }
+body.tv-mode { --fs-base: clamp(22px, 1.5vw + 12px, 32px); --fs-h1: clamp(32px, 2.4vw + 14px, 48px); --touch-min: 60px; }
+body.tv-mode .vocab-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opts-grid { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: stretch; }
+}
+@media (display-mode: standalone), (orientation: landscape) and (max-height: 520px) {
+  .app-shell { padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div>
+      <h1>📘 Review 3 — Units 11–15</h1>
+      <p>Tối ưu Laptop • TV 43" (16:9) • Điện thoại cảm ứng (Offline ready)</p>
+    </div>
+    <div class="controls-row">
+      <button type="button" class="ctl-btn" id="tvModeBtn">📺 Chế độ TV 43"</button>
+      <button type="button" class="ctl-btn" id="fontMinusBtn">A-</button>
+      <button type="button" class="ctl-btn" id="fontPlusBtn">A+</button>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="vocab">📖 Từ vựng</button>
+    <button type="button" class="tab-btn" data-tab="grammar">💬 Mẫu câu</button>
+    <button type="button" class="tab-btn" data-tab="quiz">✅ Luyện tập</button>
+    <button type="button" class="tab-btn" data-tab="summary">🏆 Tổng kết</button>
+  </nav>
+
+  <section class="panel active" id="panel-vocab">
+    <div class="vocab-grid"><div class="vocab-card" onclick="speakWord('family time')">
+            <div class="word">family time</div>
+            <div class="ipa">/ˈfæməli taɪm/</div>
+            <div class="meaning">thời gian gia đình</div>
+            <div class="tap-hint">🔊 Chạm để nghe</div>
+        </div>
+<div class="vocab-card" onclick="speakWord('Tet holiday')">
+            <div class="word">Tet holiday</div>
+            <div class="ipa">/tet ˈhɒlədeɪ/</div>
+            <div class="meaning">dịp Tết</div>
+            <div class="tap-hint">🔊 Chạm để nghe</div>
+        </div>
+<div class="vocab-card" onclick="speakWord('healthy habit')">
+            <div class="word">healthy habit</div>
+            <div class="ipa">/ˈhelθi ˈhæbɪt/</div>
+            <div class="meaning">thói quen lành mạnh</div>
+            <div class="tap-hint">🔊 Chạm để nghe</div>
+        </div>
+<div class="vocab-card" onclick="speakWord('symptom')">
+            <div class="word">symptom</div>
+            <div class="ipa">/ˈsɪmptəm/</div>
+            <div class="meaning">triệu chứng</div>
+            <div class="tap-hint">🔊 Chạm để nghe</div>
+        </div>
+<div class="vocab-card" onclick="speakWord('storybook')">
+            <div class="word">storybook</div>
+            <div class="ipa">/ˈstɔːribʊk/</div>
+            <div class="meaning">truyện tranh</div>
+            <div class="tap-hint">🔊 Chạm để nghe</div>
+        </div></div>
+  </section>
+
+  <section class="panel" id="panel-grammar">
+    <div class="grammar-list"><div class="grammar-card"><span>What should I do to stay healthy? – You should ...</span><button type="button" class="mini-speak" onclick="speakWord('What should I do to stay healthy?')">🔊</button></div>
+<div class="grammar-card"><span>What's the matter with you? – I have a ...</span><button type="button" class="mini-speak" onclick="speakWord('What's the matter with you?')">🔊</button></div>
+<div class="grammar-card"><span>Who is the main character in the story?</span><button type="button" class="mini-speak" onclick="speakWord('Who is the main character in the story?')">🔊</button></div></div>
+  </section>
+
+  <section class="panel" id="panel-quiz">
+    <div class="q-card" data-answered="0">
+            <div class="q-title">1. You ______ drink enough water every day.</div>
+            <div class="opts-grid"><button type="button" class="opt-btn" data-q="0" data-ok="1">should</button>
+<button type="button" class="opt-btn" data-q="0" data-ok="0">shouldn't</button>
+<button type="button" class="opt-btn" data-q="0" data-ok="0">are</button></div>
+            <div class="q-feedback" aria-live="polite"></div>
+        </div>
+<div class="q-card" data-answered="0">
+            <div class="q-title">2. What's the matter? – I have a ______.</div>
+            <div class="opts-grid"><button type="button" class="opt-btn" data-q="1" data-ok="1">toothache</button>
+<button type="button" class="opt-btn" data-q="1" data-ok="0">family</button>
+<button type="button" class="opt-btn" data-q="1" data-ok="0">storybook</button></div>
+            <div class="q-feedback" aria-live="polite"></div>
+        </div>
+<div class="q-card" data-answered="0">
+            <div class="q-title">3. They ______ banh chung for Tet last year.</div>
+            <div class="opts-grid"><button type="button" class="opt-btn" data-q="2" data-ok="0">make</button>
+<button type="button" class="opt-btn" data-q="2" data-ok="1">made</button>
+<button type="button" class="opt-btn" data-q="2" data-ok="0">making</button></div>
+            <div class="q-feedback" aria-live="polite"></div>
+        </div>
+    <div class="summary-bar">
+      <span id="liveScore">Điểm hiện tại: 0 / 3</span>
+      <button type="button" class="ctl-btn" id="resetQuizBtn">Làm lại</button>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-summary">
+    <div class="summary-bar">
+      <span id="finalScore">Hoàn thành Review 3: 0 / 3 câu đúng</span>
+      <button type="button" class="ctl-btn" onclick="switchTab('quiz')">Quay lại luyện tập</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOTAL_Q = 3;
+const answers = {};
+let fontScale = 1;
+
+function speakWord(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (_) {}
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+document.getElementById('tvModeBtn').addEventListener('click', function() {
+  document.body.classList.toggle('tv-mode');
+  this.classList.toggle('active', document.body.classList.contains('tv-mode'));
+});
+
+document.getElementById('fontPlusBtn').addEventListener('click', () => {
+  fontScale = Math.min(1.35, +(fontScale + 0.08).toFixed(2));
+  document.documentElement.style.fontSize = (18 * fontScale) + 'px';
+});
+
+document.getElementById('fontMinusBtn').addEventListener('click', () => {
+  fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
+  document.documentElement.style.fontSize = (18 * fontScale) + 'px';
+});
+
+function updateScore() {
+  const right = Object.values(answers).filter(Boolean).length;
+  const txt = `Điểm hiện tại: ${right} / ${TOTAL_Q}`;
+  document.getElementById('liveScore').textContent = txt;
+  document.getElementById('finalScore').textContent = `Hoàn thành Review 3: ${right} / ${TOTAL_Q} câu đúng`;
+}
+
+document.querySelectorAll('.opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const qIdx = btn.dataset.q;
+    const isOk = btn.dataset.ok === '1';
+    const card = btn.closest('.q-card');
+    card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('ok', 'err'));
+    btn.classList.add(isOk ? 'ok' : 'err');
+    card.querySelector('.q-feedback').textContent = isOk ? '✅ Chính xác!' : '❌ Chưa đúng, thử lại nhé!';
+    answers[qIdx] = isOk;
+    updateScore();
+  });
+});
+
+document.getElementById('resetQuizBtn').addEventListener('click', () => {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('ok', 'err'));
+  document.querySelectorAll('.q-feedback').forEach(el => el.textContent = '');
+  updateScore();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+:root {
+  /* Nền trời xanh chuyển sắc giống ảnh mẫu */
+  --bg-sky-top: #9ad7f5;
+  --bg-sky-mid: #dff2fc;
+  --bg-sky-bottom: #f4f9fd;
+
+  /* Thẻ Unit & bề mặt */
+  --card-bg: #ffffff;
+  --card-border-unit: #2b8be6;
+  --card-border-review: #f59e0b;
+  --card-shadow: 0 6px 18px rgba(15, 42, 74, 0.08);
+  --card-shadow-hover: 0 12px 26px rgba(15, 42, 74, 0.14);
+
+  /* Nhãn trạng thái mở khóa */
+  --status-unlocked-bg: #dcfce7;
+  --status-unlocked-text: #15803d;
+  --status-locked-bg: #f1f5f9;
+  --status-locked-text: #64748b;
+
+  /* Các dòng nhánh nội dung trong mỗi thẻ */
+  --row-bg: #f8fafc;
+  --row-bg-hover: #eff6ff;
+  --row-border: #e2e8f0;
+
+  /* Nút hành động dưới đáy thẻ */
+  --btn-review-bg: #16a34a;
+  --btn-review-hover: #15803d;
+  --btn-review-gold-bg: #eab308;
+  --btn-review-gold-hover: #ca8a04;
+  --btn-review-gold-text: #1e293b;
+
+  --btn-challenge-bg: #1e293b;
+  --btn-challenge-hover: #0f172a;
+
+  /* Tab chọn khối lớp */
+  --tab-bg: #ffffff;
+  --tab-border: #cbd5e1;
+  --tab-text: #334155;
+  --tab-active-bg: #2563eb;
+  --tab-active-text: #ffffff;
+
+  /* Kiểu chữ & kích thước */
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-card: 16px;
+  --radius-row: 9px;
+  --radius-btn: 9px;
+  --container-width: 1220px;
+}

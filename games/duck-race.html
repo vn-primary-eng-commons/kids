@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duck Race 3D v9 - Global Success Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --surface: rgba(255, 255, 255, 0.97);
+    --finish: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    font-family: 'Quicksand', sans-serif; color: var(--ink);
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 1920px; min-height: 100vh; margin: 0 auto;
+    padding: 6px 12px 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+
+  /* TOPBAR: Tên trò chơi + Lượt đội cùng 1 hàng */
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 2px solid #bae6fd; border-radius: 16px;
+    padding: 6px 12px; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14); flex-shrink: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-badge {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    display: grid; place-items: center; font-size: 1.35rem; box-shadow: 0 3px 0 #d97706;
+  }
+  .brand h1 { margin: 0; font-size: clamp(1.05rem, 1.55vw, 1.38rem); font-weight: 800; white-space: nowrap; }
+
+  .team-turn-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; flex: 1; }
+  .turn-chip {
+    padding: 5px 12px; border-radius: 999px; border: 2px solid #cbd5e1;
+    background: linear-gradient(180deg, #ffffff, #f1f5f9); color: #0f172a;
+    font-weight: 800; font-size: clamp(0.84rem, 1.05vw, 0.98rem); cursor: pointer; box-shadow: 0 3px 0 #cbd5e1; white-space: nowrap;
+  }
+  .turn-chip.active {
+    border-color: #d97706; background: linear-gradient(180deg, #fef08a, #f59e0b);
+    color: #451a03; box-shadow: 0 3px 0 #b45309, 0 0 10px rgba(245, 158, 11, 0.45);
+  }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; flex-shrink: 0; }
+  select, button, input, textarea { font-family: inherit; }
+  .btn {
+    border: 0; border-radius: 11px; padding: 6px 11px; font-weight: 800; font-size: 0.88rem;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; min-height: 36px;
+    transition: transform 0.1s ease; white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(2px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(180deg, #0ea5e9, #0284c7); color: #fff; box-shadow: 0 3px 0 #0369a1; }
+  .btn-amber { background: linear-gradient(180deg, #fde047, #f59e0b); color: #0f172a; box-shadow: 0 3px 0 #b45309; }
+  .btn-indigo { background: linear-gradient(180deg, #e0e7ff, #c7d2fe); color: #312e81; box-shadow: 0 3px 0 #a5b4fc; }
+  .btn-ghost { background: linear-gradient(180deg, #f1f5f9, #e2e8f0); color: #0f172a; box-shadow: 0 3px 0 #cbd5e1; }
+  .btn-exit { background: linear-gradient(180deg, #fee2e2, #fecaca); color: #991b1b; box-shadow: 0 3px 0 #fca5a5; }
+
+  /* =============================================
+     ĐƯỜNG ĐUA 3D + NƯỚC CHẢY NGƯỢC CHẬM + SÓNG LĂN TĂN + LÁ SEN SVG
+     ============================================= */
+  .track-wrap {
+    position: relative; border-radius: 22px; padding: 8px 14px 10px 12px;
+    background:
+      radial-gradient(ellipse at 30% 15%, rgba(186, 230, 253, 0.5) 0%, transparent 45%),
+      linear-gradient(180deg, #0e7490 0%, #0284c7 22%, #0369a1 76%, #082f49 100%);
+    border: 4px solid #e0f2fe;
+    box-shadow: 0 14px 28px rgba(3, 105, 161, 0.28), inset 0 6px 18px rgba(255,255,255,0.32), inset 0 -10px 22px rgba(2,6,23,0.45);
+    overflow: hidden; flex-shrink: 0;
+  }
+
+  /* Dòng nước chảy ngược về phía các con vật (từ phải sang trái, chậm, sóng nhỏ lăn tăn) */
+  .reverse-current-layer {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .current-stream {
+    position: absolute; left: -10%; width: 120%; height: 100%;
+    background: repeating-linear-gradient(
+      -12deg,
+      rgba(255, 255, 255, 0) 0px,
+      rgba(224, 242, 254, 0.14) 10px,
+      rgba(255, 255, 255, 0.02) 22px,
+      rgba(125, 211, 252, 0.16) 36px,
+      rgba(255, 255, 255, 0) 54px
+    );
+    background-size: 260px 100%;
+    animation: reverseWaterFlow 14s linear infinite;
+  }
+  @keyframes reverseWaterFlow {
+    0% { background-position: 0 0; }
+    100% { background-position: -260px 0; }
+  }
+
+  .ripple-svg-layer {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  }
+  .svg-decor-layer {
+    position: absolute; inset: 0; pointer-events: none; z-index: 2; overflow: hidden;
+  }
+  .lily-svg {
+    position: absolute; filter: drop-shadow(0 6px 6px rgba(2, 44, 34, 0.55));
+    animation: lilyDrift 6.5s ease-in-out infinite;
+  }
+  @keyframes lilyDrift {
+    0%, 100% { transform: translateX(0px) translateY(0px) rotate(-1deg); }
+    50% { transform: translateX(-8px) translateY(2px) rotate(1.5deg); }
+  }
+
+  .track-header {
+    position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: #fff; font-weight: 800; margin-bottom: 5px; font-size: clamp(0.88rem, 1.2vw, 1.05rem);
+    text-shadow: 0 2px 4px rgba(15,23,42,0.55);
+  }
+  .goal-pill { background: rgba(15,23,42,0.45); padding: 3px 12px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45); }
+
+  .lanes-perspective { position: relative; z-index: 4; perspective: 980px; }
+  .lanes { position: relative; display: flex; flex-direction: column; gap: 5px; transform: rotateX(11deg); transform-origin: center bottom; }
+  .finish-line {
+    position: absolute; top: 0; bottom: 0; right: 64px; width: 14px;
+    background-image: repeating-linear-gradient(0deg, #ffffff 0px, #ffffff 9px, #0f172a 9px, #0f172a 18px);
+    border-radius: 4px; z-index: 3; pointer-events: none; box-shadow: 0 0 12px rgba(255,255,255,0.65);
+  }
+  .finish-label {
+    position: absolute; top: -10px; right: 52px; transform: translateX(50%);
+    background: var(--finish); color: #fff; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; z-index: 6;
+  }
+
+  .lane {
+    position: relative; height: clamp(44px, 5.6vh, 56px); border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(14,165,233,0.14) 55%, rgba(2,6,23,0.28) 100%);
+    border: 1.5px solid rgba(255,255,255,0.45);
+    box-shadow: inset 0 2px 5px rgba(255,255,255,0.25), 0 5px 12px rgba(2,6,23,0.28);
+    display: flex; align-items: center; padding: 0 78px 0 12px;
+  }
+  .lane.leader { background: linear-gradient(180deg, rgba(254,240,138,0.34) 0%, rgba(250,204,21,0.16) 100%); border-color: #fde047; }
+  .lane-meta { display: flex; align-items: center; gap: 6px; z-index: 2; color: #fff; text-shadow: 0 2px 4px rgba(15,23,42,0.7); min-width: 158px; font-weight: 800; font-size: clamp(0.84rem, 1.15vw, 1rem); white-space: nowrap; }
+  .lane-track { position: relative; flex: 1; height: 100%; }
+
+  /* Nhân vật 3D SVG (vịt, gà con, thiên nga, hồng hạc) quay mặt về FINISH + vệt sóng nước ngược */
+  .duck-runner {
+    position: absolute; top: 50%; left: 0%; transform: translate(-18%, -50%);
+    transition: left 2s cubic-bezier(0.22, 0.82, 0.36, 1); /* Di chuyển chậm đúng 2 giây cho mỗi bước */
+    z-index: 7; will-change: left;
+  }
+  .duck-wake {
+    position: absolute; left: -14px; top: 68%; width: 26px; height: 8px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.72); border-right-color: transparent;
+    animation: wakePulse 1.2s ease-out infinite;
+  }
+  @keyframes wakePulse { 0% { transform: scaleX(0.6); opacity: 0.9; } 100% { transform: scaleX(1.6) translateX(-8px); opacity: 0; } }
+  .duck-shadow {
+    position: absolute; left: 50%; bottom: -3px; width: 38px; height: 10px; border-radius: 50%;
+    background: rgba(2, 6, 23, 0.42); transform: translateX(-50%); filter: blur(1px);
+  }
+  .duck-svg-wrap { display: inline-block; animation: float3D 2.2s ease-in-out infinite; }
+  .duck-runner.boost .duck-svg-wrap { animation: swimSlowBoost 2s ease-in-out 1; }
+  @keyframes float3D { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2.5px) rotate(1.8deg); } }
+  @keyframes swimSlowBoost { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.09); } }
+
+  .lane-step-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 8; width: 44px; height: 34px; border-radius: 10px; border: 2px solid #fff; background: linear-gradient(180deg, rgba(30,41,59,0.88), rgba(15,23,42,0.96)); color: #fff; font-weight: 800; cursor: pointer; }
+
+  /* =============================================
+     KHU VỰC CÂU HỎI Ở GIỮA (CANH GIỮA, KHÔNG CÓ TAB DẠNG BÀI)
+     + CÁC BOX ĐÁP ÁN CHỮ RẤT TO BÊN DƯỚI
+     ============================================= */
+  .stage-panel {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    background: var(--surface); border: 3px solid #7dd3fc; border-radius: 24px;
+    padding: clamp(14px, 2.2vh, 26px) clamp(16px, 2.5vw, 32px);
+    box-shadow: 0 14px 30px rgba(15,23,42,0.12); min-height: 0;
+  }
+
+  .question-box {
+    position: relative;
+    text-align: center;
+    background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 3px solid #38bdf8;
+    border-radius: 22px;
+    padding: clamp(16px, 2.4vh, 28px) 24px;
+    box-shadow: 0 7px 0 #0284c7, inset 0 2px 0 rgba(255,255,255,0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+
+  .q-counter-pill {
+    position: absolute; top: 10px; right: 14px;
+    background: #dbeafe; color: #1d4ed8; font-weight: 800; font-size: 0.9rem;
+    padding: 3px 12px; border-radius: 999px;
+  }
+
+  .q-prompt {
+    font-size: clamp(2.1rem, 4.1vw, 3.5rem);
+    font-weight: 800; line-height: 1.15; color: #0f172a; margin: 0;
+    max-width: 92%;
+  }
+  .q-hint {
+    font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+    font-weight: 700; color: #0369a1;
+  }
+  .q-image-box {
+    margin-top: 6px; max-height: clamp(90px, 14vh, 150px);
+    border-radius: 14px; overflow: hidden; border: 2px solid #7dd3fc; background: #fff;
+  }
+  .q-image-box img { max-height: 140px; width: auto; display: block; object-fit: contain; }
+
+  /* 4 BOX ĐÁP ÁN A, B, C, D — CHỮ TO HƠN NỮA */
+  .options-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 18px);
+  }
+  .opt-btn {
+    text-align: left; padding: clamp(18px, 2.5vh, 28px) clamp(20px, 2.4vw, 30px);
+    border-radius: 20px; border: 3px solid transparent; color: #fff;
+    font-size: clamp(2.05rem, 3.6vw, 3.25rem); font-weight: 800; line-height: 1.1;
+    cursor: pointer; min-height: clamp(96px, 14vh, 150px);
+    display: flex; align-items: center; gap: 18px;
+    text-shadow: 0 2px 4px rgba(15,23,42,0.35);
+    transition: transform 0.1s ease, filter 0.12s ease;
+  }
+  .opt-btn.opt-theme-0 { background: linear-gradient(180deg,#38bdf8,#0284c7); border-color:#bae6fd; box-shadow:0 7px 0 #075985; }
+  .opt-btn.opt-theme-1 { background: linear-gradient(180deg,#fbbf24,#d97706); border-color:#fef08a; color:#1e293b; text-shadow:none; box-shadow:0 7px 0 #92400e; }
+  .opt-btn.opt-theme-2 { background: linear-gradient(180deg,#a78bfa,#7c3aed); border-color:#ddd6fe; box-shadow:0 7px 0 #4c1d95; }
+  .opt-btn.opt-theme-3 { background: linear-gradient(180deg,#fb7185,#e11d48); border-color:#fecdd3; box-shadow:0 7px 0 #881337; }
+  .opt-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+  .opt-btn:active:not(:disabled) { transform: translateY(4px); }
+  .opt-key {
+    flex-shrink: 0; width: 58px; height: 58px; border-radius: 15px;
+    background: rgba(255,255,255,0.95); color: #0f172a;
+    display: grid; place-items: center; font-size: 1.9rem; font-weight: 800;
+    box-shadow: 0 3px 0 rgba(15,23,42,0.22);
+  }
+  .opt-btn.correct { background: linear-gradient(180deg,#34d399,#059669) !important; border-color:#d1fae5 !important; color:#fff !important; box-shadow:0 7px 0 #065f46 !important; }
+  .opt-btn.wrong { background: linear-gradient(180deg,#94a3b8,#475569) !important; opacity:0.65; }
+
+  /* Sắp xếp / Nối cặp khi mẫu câu được chọn là loại đó */
+  .scramble-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .scramble-slots { min-height: 82px; padding: 14px; border-radius: 16px; border: 3px dashed #38bdf8; background: #f0f9ff; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .scramble-bank { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+  .tile-btn { padding: 14px 22px; border-radius: 14px; border: 2px solid #0284c7; background: linear-gradient(180deg,#38bdf8,#0284c7); color: #fff; font-size: clamp(1.65rem,2.6vw,2.35rem); font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #075985; }
+  .tile-btn.used { opacity: 0.3; pointer-events: none; }
+  .tile-btn.answer-tile { background: linear-gradient(180deg,#fde047,#f59e0b); border-color:#d97706; color:#0f172a; box-shadow:0 5px 0 #b45309; }
+
+  .match-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 24px; }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .match-item { height: 78px; padding: 8px 16px; border-radius: 16px; border: 3px solid #94a3b8; background: #fff; color: #0f172a; font-size: clamp(1.45rem,2.2vw,2.05rem); font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #cbd5e1; display: flex; align-items: center; justify-content: center; gap: 10px; overflow: hidden; }
+  .match-item img { width: 58px; height: 58px; object-fit: contain; border-radius: 8px; flex-shrink: 0; }
+  .match-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .match-item.selected { border-color: #f59e0b; background: #fef08a; }
+  .match-item.matched { border-color: #10b981; background: #a7f3d0; color: #064e3b; pointer-events: none; }
+  .match-item.shake { animation: shakeX 0.35s ease; border-color: #ef4444; background: #fee2e2; }
+  @keyframes shakeX { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  .feedback {
+    padding: 10px 16px; border-radius: 14px; font-weight: 800; font-size: clamp(1.05rem,1.45vw,1.3rem);
+    background: #f1f5f9; color: #334155; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .feedback.ok { background: #d1fae5; color: #065f46; }
+  .feedback.bad { background: #fee2e2; color: #991b1b; }
+
+  /* MODAL SOẠN CÂU HỎI VỚI MẪU CÂU RIÊNG CHO TỪNG DẠNG */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.72); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
+  .modal-backdrop.open { display: flex; }
+  .modal-card { max-width: 960px; width: 100%; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 22px; padding: 20px 22px; border: 3px solid #38bdf8; box-shadow: 0 24px 60px rgba(15,23,42,0.35); }
+  .modal-card h2 { margin: 0 0 6px; font-size: 1.4rem; font-weight: 800; }
+  .target-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .field-label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 800; color: #0f172a; }
+  .field-input { width: 100%; border-radius: 10px; border: 1.5px solid #cbd5e1; padding: 8px 10px; font-size: 0.92rem; font-weight: 600; background: #fff; }
+  .editor-type-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .ed-type-tab { border: 2px solid #cbd5e1; background: #f8fafc; color: #0f172a; padding: 7px 14px; border-radius: 12px; font-weight: 800; font-size: 0.92rem; cursor: pointer; }
+  .ed-type-tab.active { background: linear-gradient(180deg,#0ea5e9,#0284c7); border-color:#0369a1; color:#fff; }
+  .template-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; background: #fefce8; border: 1.5px solid #fde047; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.88rem; font-weight: 800; }
+  .editor-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .q-editor-card { border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; }
+  .q-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: #0369a1; }
+  .q-editor-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .mcq-choice-card { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; }
+  .mcq-choice-card.is-answer { border-color: #10b981; background: #ecfdf5; }
+  .pick-ans-btn { flex-shrink: 0; border: 2px solid #94a3b8; background: #f1f5f9; color: #0f172a; border-radius: 9px; padding: 6px 10px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+  .pick-ans-btn.active { border-color: #059669; background: #10b981; color: #fff; }
+  .match-pair-row { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; align-items: center; background: #fff; padding: 8px; border-radius: 12px; border: 1.5px solid #e2e8f0; }
+  .podium-list { list-style: none; padding: 0; margin: 14px 0 18px; display: flex; flex-direction: column; gap: 8px; }
+  .podium-item { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px; background: #f8fafc; border: 1.5px solid #e2e8f0; font-weight: 800; font-size: 1.05rem; }
+
+  .q-card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn-mini { min-height: 28px; padding: 3px 9px; font-size: 0.8rem; border-radius: 8px; }
+  .btn-save-one { background: linear-gradient(180deg, #34d399, #059669); color: #fff; box-shadow: 0 2px 0 #047857; }
+  .btn-edit-one { background: linear-gradient(180deg, #e0f2fe, #bae6fd); color: #0369a1; box-shadow: 0 2px 0 #7dd3fc; }
+  .img-picker-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .img-thumb-preview { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; }
+  .q-editor-card.locked input, .q-editor-card.locked select { background: #f1f5f9; color: #334155; pointer-events: none; }
+  .q-editor-card.locked .pick-ans-btn { pointer-events: none; opacity: 0.85; }
+  .q-editor-card.locked .img-upload-label { pointer-events: none; opacity: 0.5; }
+  .vocab-suggest-box {
+    background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 12px; display: none;
+  }
+  .vocab-suggest-box.open { display: block; }
+  .vocab-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .vocab-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1.5px solid #34d399; border-radius: 999px;
+    padding: 4px 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .match-pair-row { grid-template-columns: 1fr 1fr auto auto !important; }
+  .match-img-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-top: 4px; flex-wrap: wrap; }
+
+  .action-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🦆</div>
+        <h1 id="game-title">Duck Race 3D</h1>
+      </div>
+      <div class="team-turn-row" id="teamTurnRow" role="group" aria-label="Chọn đội trả lời"></div>
+      <div class="controls">
+        <button type="button" class="btn btn-indigo" id="customDrawerBtn">✏️ Soạn câu hỏi</button>
+        <button type="button" class="btn btn-amber" id="speakBtn">🔊 Đọc</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">↺ Đua lại</button>
+        <button type="button" class="btn btn-exit" id="exitBtn">✕ Thoát</button>
+      </div>
+    </header>
+
+    <!-- ĐƯỜNG ĐUA 3D + NƯỚC CHẢY NGƯỢC CHẬM + SÓNG LĂN TĂN + LÁ SEN SVG -->
+    <section class="track-wrap" aria-label="Đường đua hồ sen 3D">
+      <div class="reverse-current-layer" aria-hidden="true">
+        <div class="current-stream"></div>
+      </div>
+
+      <svg class="ripple-svg-layer" id="rippleSvgLayer" viewBox="0 0 1200 280" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+      <div class="svg-decor-layer" aria-hidden="true">
+        <svg class="lily-svg" style="left:16%;top:14%;width:68px;height:56px;" viewBox="0 0 100 84">
+          <ellipse cx="52" cy="46" rx="44" ry="34" fill="#15803d"/>
+          <path d="M52,46 L96,36 A44,34 0 1,0 96,56 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="2.5"/>
+          <path d="M52,46 L88,42 M52,46 L72,18 M52,46 L34,20 M52,46 L24,54 M52,46 L68,72" stroke="#166534" stroke-width="2" opacity="0.65"/>
+          <circle cx="52" cy="46" r="11" fill="#fbcfe8"/><circle cx="52" cy="46" r="5" fill="#facc15"/>
+        </svg>
+        <svg class="lily-svg" style="left:58%;top:66%;width:62px;height:52px;animation-delay:2.1s;" viewBox="0 0 100 84">
+          <ellipse cx="52" cy="46" rx="44" ry="34" fill="#14532d"/>
+          <path d="M52,46 L96,36 A44,34 0 1,0 96,56 Z" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
+          <circle cx="52" cy="46" r="9" fill="#f9a8d4"/><circle cx="52" cy="46" r="4" fill="#fde047"/>
+        </svg>
+      </div>
+
+      <div class="track-header">
+        <span id="roundInfo">Lượt của: Duck Team</span>
+        <span class="goal-pill" id="leaderPill">Dẫn đầu: Xuất phát</span>
+      </div>
+
+      <div class="lanes-perspective">
+        <div class="lanes" id="lanesContainer">
+          <div class="finish-label">FINISH</div>
+          <div class="finish-line" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC CÂU HỎI Ở GIỮA + BOX ĐÁP ÁN CHỮ TO -->
+    <main class="stage-panel" aria-live="polite">
+      <div class="question-box">
+        <span class="q-counter-pill" id="qCounter">Câu 1 / 1</span>
+        <div class="q-prompt" id="qPrompt">Đang tải câu hỏi...</div>
+        <div class="q-hint" id="qHint"></div>
+        <div class="q-image-box" id="qImageBox" style="display:none;">
+          <img id="qImage" alt="Hình minh họa câu hỏi" />
+        </div>
+      </div>
+
+      <div id="activityArea"></div>
+
+      <div class="feedback" id="feedbackBox">
+        <span id="feedbackText">Chọn đáp án đúng để đội của bạn tiến 1 bước!</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-amber" id="checkBtn" style="display:none;">✓ Kiểm tra</button>
+          <button type="button" class="btn btn-ghost" id="clearActivityBtn" style="display:none;">↺ Xếp lại</button>
+          <button type="button" class="btn btn-primary" id="nextQBtn" disabled>Câu tiếp →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL SOẠN CÂU HỎI: MẪU CÂU RIÊNG CHO TỪNG DẠNG BÀI -->
+  <div class="modal-backdrop" id="customModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-card">
+      <h2 id="customModalTitle">✏️ Soạn câu hỏi &amp; Chọn mẫu câu theo dạng bài</h2>
+      <div class="target-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+        <label class="field-label">Lưu vào Lớp
+          <select id="saveGradeSelect" class="field-input">
+            <option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5" selected>Lớp 5</option>
+          </select>
+        </label>
+        <label class="field-label">Lưu vào Unit / Mục
+          <select id="saveUnitSelect" class="field-input"></select>
+        </label>
+        <label class="field-label">Bộ đã lưu
+          <button type="button" class="btn btn-ghost" id="loadSavedBtn" style="min-height:36px;justify-content:center;">📂 Tải bộ Lớp/Unit</button>
+        </label>
+        <label class="field-label">Tự động tạo
+          <button type="button" class="btn btn-amber" id="suggestVocabBtn" style="min-height:36px;justify-content:center;">✨ Đề xuất từ vựng</button>
+        </label>
+      </div>
+      <div class="vocab-suggest-box" id="vocabSuggestBox">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong id="vocabSuggestTitle" style="color:#065f46;font-size:0.95rem;">Từ vựng đề xuất</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-save-one btn-mini" id="applyVocabToMcqBtn">+ Tạo Trắc nghiệm</button>
+            <button type="button" class="btn btn-primary btn-mini" id="applyVocabToMatchBtn">+ Tạo Nối cặp</button>
+            <button type="button" class="btn btn-amber btn-mini" id="applyVocabToMixedBtn">+ Tạo Tổng hợp</button>
+            <button type="button" class="btn btn-ghost btn-mini" id="closeVocabSuggestBtn">Ẩn</button>
+          </div>
+        </div>
+        <div class="vocab-chip-grid" id="vocabChipGrid"></div>
+      </div>
+
+      <div class="editor-type-tabs" id="editorTypeTabs">
+        <button type="button" class="ed-type-tab active" data-ed-type="all">🧩 Tổng hợp (nhiều dạng)</button>
+        <button type="button" class="ed-type-tab" data-ed-type="mcq">📝 Lọc Trắc nghiệm</button>
+        <button type="button" class="ed-type-tab" data-ed-type="scramble">🔤 Lọc Sắp xếp</button>
+        <button type="button" class="ed-type-tab" data-ed-type="match">🔗 Lọc Nối cặp</button>
+      </div>
+
+      <div class="template-bar">
+        <span>Mẫu câu nhanh:</span>
+        <button type="button" class="btn btn-ghost" id="tplMeaningBtn" style="min-height:30px;padding:3px 9px;">Nghĩa tiếng Việt</button>
+        <button type="button" class="btn btn-ghost" id="tplGapBtn" style="min-height:30px;padding:3px 9px;">Điền từ còn thiếu</button>
+        <button type="button" class="btn btn-ghost" id="tplListenBtn" style="min-height:30px;padding:3px 9px;">Nghe &amp; chọn</button>
+        <button type="button" class="btn btn-amber" id="addNewQuestionBtn" style="margin-left:auto;min-height:32px;">➕ Thêm câu mới</button>
+        <button type="button" class="btn btn-indigo" id="addEditorItemBtn" style="min-height:32px;">+ Thêm mục</button>
+      </div>
+
+      <div class="editor-list" id="editorFormList"></div>
+      <div id="saveStatusNote" style="font-weight:800; color:#0369a1; min-height:22px;"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-ghost" id="closeCustomBtn">Đóng</button>
+        <button type="button" class="btn btn-primary" id="saveAndApplyBtn">💾 Lưu &amp; Áp dụng ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINNER MODAL -->
+  <div class="modal-backdrop" id="winnerModal" role="dialog" aria-modal="true" aria-labelledby="winnerTitle">
+    <div class="modal-card" style="max-width:520px; text-align:center; border-color:#fbbf24;">
+      <div style="font-size:3rem;" aria-hidden="true">🏆</div>
+      <h2 id="winnerTitle" style="font-size:1.9rem;">Duck Team Về Đích!</h2>
+      <p id="winnerSub"></p>
+      <ul class="podium-list" id="podiumList"></ul>
+      <div class="action-row" style="justify-content:center;">
+        <button type="button" class="btn btn-amber" id="playAgainBtn">🏁 Đua ván mới</button>
+        <button type="button" class="btn btn-ghost" id="closeWinnerBtn">Xem bảng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SAVED_SETS_KEY = "gs_duck_race_pro_sets_v9";
+      const KEYS_ABCD = ["A", "B", "C", "D"];
+      const TEAMS = [
+        { name: "Duck Team", kind: "duck", body: "#fde047", wing: "#f59e0b", beak: "#ea580c" },
+        { name: "Chick Team", kind: "chick", body: "#fef08a", wing: "#eab308", beak: "#f97316" },
+        { name: "Swan Team", kind: "swan", body: "#f8fafc", wing: "#cbd5e1", beak: "#fb923c" },
+        { name: "Flamingo Team", kind: "flamingo", body: "#fb7185", wing: "#f43f5e", beak: "#0f172a" }
+      ];
+
+
+      const VOCAB_SUGGESTIONS = {
+        "5_1": [
+          { en: "library", vi: "thư viện", sentence: "Where is the library?" },
+          { en: "classroom", vi: "phòng học", sentence: "Our classroom is big." },
+          { en: "playground", vi: "sân chơi", sentence: "We play in the playground." },
+          { en: "computer room", vi: "phòng tin học", sentence: "The computer room is on the second floor." },
+          { en: "art room", vi: "phòng mỹ thuật", sentence: "I draw pictures in the art room." },
+          { en: "music room", vi: "phòng âm nhạc", sentence: "We sing in the music room." }
+        ],
+        "5_2": [
+          { en: "flat", vi: "căn hộ", sentence: "I live in a flat." },
+          { en: "house", vi: "ngôi nhà", sentence: "She lives in a house." },
+          { en: "tower", vi: "tòa tháp", sentence: "My uncle lives in a tower." },
+          { en: "address", vi: "địa chỉ", sentence: "What is your address?" }
+        ],
+        "2_1": [
+          { en: "birthday", vi: "sinh nhật", sentence: "It is my birthday." },
+          { en: "cake", vi: "bánh kem", sentence: "I like cake." },
+          { en: "pasta", vi: "mì Ý", sentence: "I like pasta." },
+          { en: "popcorn", vi: "bắp rang bơ", sentence: "She likes popcorn." },
+          { en: "pizza", vi: "bánh pizza", sentence: "Let's eat pizza." }
+        ]
+      };
+
+      function getSuggestedVocab(g, u) {
+        const key = `${g}_${u}`;
+        if (VOCAB_SUGGESTIONS[key]) return VOCAB_SUGGESTIONS[key];
+        return [
+          { en: "library", vi: "thư viện", sentence: "Where is the library?" },
+          { en: "classroom", vi: "phòng học", sentence: "Our classroom is big." },
+          { en: "doctor", vi: "bác sĩ", sentence: "She wants to be a doctor." },
+          { en: "engineer", vi: "kỹ sư", sentence: "My uncle is an engineer." }
+        ];
+      }
+
+      function createQuestionItem(type, seed) {
+        const s = seed || {};
+        const drafts = s.drafts || {};
+        const mcqDraft = Object.assign({
+          prompt: s.prompt || 'Nghĩa: "thư viện"',
+          image: s.image || "",
+          hint: s.hint || "Where is the library?",
+          options: Array.isArray(s.options) ? s.options.slice(0, 4) : ["library", "classroom", "engineer", "doctor"],
+          correctIndex: typeof s.correctIndex === "number" ? s.correctIndex : 0
+        }, drafts.mcq || {});
+        while (mcqDraft.options.length < 4) mcqDraft.options.push("");
+
+        const scrambleDraft = Object.assign({
+          prompt: "Sắp xếp thành câu hoàn chỉnh",
+          target: s.target || "Where is the library?",
+          hint: s.hint || "Hỏi vị trí thư viện",
+          mode: s.mode || "sentence"
+        }, drafts.scramble || {});
+
+        const rawMatch = drafts.match || {};
+        const seedPairs = Array.isArray(rawMatch.pairs) && rawMatch.pairs.length
+          ? rawMatch.pairs
+          : [{
+              pairStyle: rawMatch.pairStyle || s.pairStyle || "word-word",
+              left: rawMatch.left !== undefined ? rawMatch.left : (s.left || "library"),
+              right: rawMatch.right !== undefined ? rawMatch.right : (s.right || "thư viện"),
+              rightImage: rawMatch.rightImage !== undefined ? rawMatch.rightImage : (s.rightImage || "")
+            }];
+        const matchDraft = {
+          prompt: rawMatch.prompt || s.prompt || "Nối các cặp tương ứng",
+          pairs: seedPairs.map((p) => ({
+            pairStyle: p.pairStyle || "word-word",
+            left: p.left || "",
+            right: p.right || "",
+            rightImage: p.rightImage || ""
+          }))
+        };
+
+        return {
+          id: s.id || ("q_" + Math.random().toString(36).slice(2, 9)),
+          type: type || s.type || "mcq",
+          _editing: s._editing !== false,
+          drafts: { mcq: mcqDraft, scramble: scrambleDraft, match: matchDraft }
+        };
+      }
+
+      function normalizeBank(rawBank) {
+        if (rawBank && Array.isArray(rawBank.items) && rawBank.items.length) {
+          return { items: rawBank.items.map((it) => createQuestionItem(it.type, it)) };
+        }
+        const items = [];
+        (rawBank?.mcq || []).forEach((q) => items.push(createQuestionItem("mcq", Object.assign({ _editing: false }, q))));
+        (rawBank?.scramble || []).forEach((q) => items.push(createQuestionItem("scramble", Object.assign({ _editing: false }, q))));
+        (rawBank?.match || []).forEach((p) => items.push(createQuestionItem("match", Object.assign({ _editing: false, prompt: "Nối cặp từ/câu/hình" }, p))));
+        return { items: items.length ? items : DEFAULT_ITEMS.map((it) => createQuestionItem(it.type, it)) };
+      }
+
+      const DEFAULT_ITEMS = [
+        createQuestionItem("mcq", { _editing: false, prompt: 'Nghĩa: "thư viện"', hint: "Where is the library?", options: ["library", "classroom", "engineer", "doctor"], correctIndex: 0 }),
+        createQuestionItem("mcq", { _editing: false, prompt: 'Điền từ: "Our ____ is big."', hint: "Phòng học", options: ["classroom", "mountain", "breakfast", "always"], correctIndex: 0 }),
+        createQuestionItem("scramble", { _editing: false, prompt: "Sắp xếp thành câu hoàn chỉnh", target: "Where is the library?", hint: "Hỏi vị trí thư viện", mode: "sentence" }),
+        createQuestionItem("match", {
+          _editing: false,
+          prompt: "Nối cặp từ vựng (Phòng học)",
+          drafts: {
+            match: {
+              prompt: "Nối cặp từ vựng (Phòng học)",
+              pairs: [
+                { pairStyle: "word-word", left: "library", right: "thư viện", rightImage: "" },
+                { pairStyle: "word-word", left: "classroom", right: "phòng học", rightImage: "" },
+                { pairStyle: "word-image", left: "playground", right: "sân chơi", rightImage: "" }
+              ]
+            }
+          }
+        })
+      ];
+
+      function saveBankToStorage(g, u, noteMsg) {
+        const sets = readSavedSets();
+        const cleanItems = state.bank.items.map((it) => ({
+          id: it.id,
+          type: it.type,
+          _editing: false,
+          drafts: JSON.parse(JSON.stringify(it.drafts))
+        }));
+        sets[setKey(g, u)] = { grade: g, unit: u, bank: { items: cleanItems }, updatedAt: Date.now() };
+        writeSavedSets(sets);
+        el.saveStatusNote.textContent = noteMsg || `Đã lưu bộ câu hỏi Lớp ${g} - Unit ${u}.`;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        goal: 8, activeTeam: 0, scores: [0,0,0,0],
+        bank: { items: DEFAULT_ITEMS.map((it) => createQuestionItem(it.type, it)) },
+        editorFilter: "all", qIndex: 0, answered: false, finished: false,
+        grade: Number(params.get("grade")) || 5, unit: Number(params.get("unit")) || 1,
+        scrambleChosen: [], matchLeftSel: null, matchMatched: new Set(),
+        audioCtx: null
+      };
+
+      const el = {
+        gameTitle: document.getElementById("game-title"),
+        teamTurnRow: document.getElementById("teamTurnRow"),
+        customDrawerBtn: document.getElementById("customDrawerBtn"),
+        speakBtn: document.getElementById("speakBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        exitBtn: document.getElementById("exitBtn"),
+        rippleSvgLayer: document.getElementById("rippleSvgLayer"),
+        lanesContainer: document.getElementById("lanesContainer"),
+        roundInfo: document.getElementById("roundInfo"),
+        leaderPill: document.getElementById("leaderPill"),
+        qCounter: document.getElementById("qCounter"),
+        qPrompt: document.getElementById("qPrompt"),
+        qHint: document.getElementById("qHint"),
+        qImageBox: document.getElementById("qImageBox"),
+        qImage: document.getElementById("qImage"),
+        activityArea: document.getElementById("activityArea"),
+        feedbackBox: document.getElementById("feedbackBox"),
+        feedbackText: document.getElementById("feedbackText"),
+        checkBtn: document.getElementById("checkBtn"),
+        clearActivityBtn: document.getElementById("clearActivityBtn"),
+        nextQBtn: document.getElementById("nextQBtn"),
+        customModal: document.getElementById("customModal"),
+        saveGradeSelect: document.getElementById("saveGradeSelect"),
+        saveUnitSelect: document.getElementById("saveUnitSelect"),
+        loadSavedBtn: document.getElementById("loadSavedBtn"),
+        editorTypeTabs: document.getElementById("editorTypeTabs"),
+        addEditorItemBtn: document.getElementById("addEditorItemBtn"),
+        editorFormList: document.getElementById("editorFormList"),
+        saveStatusNote: document.getElementById("saveStatusNote"),
+        closeCustomBtn: document.getElementById("closeCustomBtn"),
+        saveAndApplyBtn: document.getElementById("saveAndApplyBtn"),
+        winnerModal: document.getElementById("winnerModal"),
+        winnerTitle: document.getElementById("winnerTitle"),
+        winnerSub: document.getElementById("winnerSub"),
+        podiumList: document.getElementById("podiumList"),
+        playAgainBtn: document.getElementById("playAgainBtn"),
+        closeWinnerBtn: document.getElementById("closeWinnerBtn")
+      };
+
+      const shuffle = (arr) => { const c = arr.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+      /* =============================================
+         WEB AUDIO SFX: VỖ TAY KHI ĐÚNG, BÁO SAI, ĐỒNG XU, KÈN ĐÍCH
+         ============================================= */
+      function getAudioCtx() {
+        if (!state.audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) state.audioCtx = new Ctx();
+        }
+        if (state.audioCtx && state.audioCtx.state === "suspended") state.audioCtx.resume().catch(() => {});
+        return state.audioCtx;
+      }
+
+      function playApplause() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Mô phỏng tiếng vỗ tay rộn rã bằng noise bursts + chord sáng
+        for (let i = 0; i < 9; i++) {
+          const t = now + i * 0.085 + (Math.random() * 0.02);
+          const bufSize = Math.floor(ctx.sampleRate * 0.075);
+          const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let j = 0; j < bufSize; j++) data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufSize * 0.32));
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass"; filter.frequency.value = 1400 + Math.random() * 900; filter.Q.value = 1.2;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.32, t);
+          gain.gain.exponentialRampToValueAtTime(0.01, t + 0.075);
+          src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+          src.start(t);
+        }
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator(); const g = ctx.createGain();
+          osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          g.gain.setValueAtTime(0.12, now + idx * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.35);
+          osc.connect(g); g.connect(ctx.destination); osc.start(now + idx * 0.07); osc.stop(now + idx * 0.07 + 0.36);
+        });
+      }
+
+      function playWrongSound() {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator(); const g = ctx.createGain();
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.31);
+      }
+
+      function playFanfare() {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        playApplause();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = "triangle"; o.frequency.setValueAtTime(f, now + i * 0.14);
+          g.gain.setValueAtTime(0.18, now + i * 0.14); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
+          o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.46);
+        });
+      }
+
+      /* Sóng nhỏ lăn tăn trên mặt nước */
+      function spawnSmallRipple() {
+        if (!el.rippleSvgLayer) return;
+        const cx = 140 + Math.random() * 940;
+        const cy = 40 + Math.random() * 210;
+        const ns = "http://www.w3.org/2000/svg";
+        const ellipse = document.createElementNS(ns, "ellipse");
+        ellipse.setAttribute("cx", cx); ellipse.setAttribute("cy", cy);
+        ellipse.setAttribute("rx", "8"); ellipse.setAttribute("ry", "3");
+        ellipse.setAttribute("fill", "none");
+        ellipse.setAttribute("stroke", "rgba(255,255,255,0.72)");
+        ellipse.setAttribute("stroke-width", "1.6");
+        el.rippleSvgLayer.appendChild(ellipse);
+
+        let frame = 0;
+        const anim = () => {
+          frame++;
+          const p = frame / 65;
+          if (p >= 1) { ellipse.remove(); return; }
+          ellipse.setAttribute("cx", String(cx - p * 26)); // trôi ngược nhẹ theo dòng nước
+          ellipse.setAttribute("rx", String(8 + p * 34));
+          ellipse.setAttribute("ry", String(3 + p * 10));
+          ellipse.setAttribute("stroke-opacity", String((1 - p) * 0.72));
+          requestAnimationFrame(anim);
+        };
+        requestAnimationFrame(anim);
+      }
+
+      function startSmallRipples() {
+        spawnSmallRipple();
+        const loop = () => setTimeout(() => { spawnSmallRipple(); loop(); }, 950 + Math.random() * 1400);
+        loop();
+      }
+
+      /* SVG 3D con vật (quay mặt về phải -> FINISH) */
+      function buildAnimalSvg(team) {
+        return `
+          <svg width="56" height="44" viewBox="0 0 64 50" aria-hidden="true">
+            <defs>
+              <radialGradient id="g-${team.kind}" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+                <stop offset="45%" stop-color="${team.body}"/>
+                <stop offset="100%" stop-color="${team.wing}"/>
+              </radialGradient>
+            </defs>
+            <!-- Cổ / đầu hướng sang phải -->
+            <circle cx="45" cy="19" r="9.5" fill="url(#g-${team.kind})"/>
+            <polygon points="53,17 63,20 53,23" fill="${team.beak}"/>
+            <circle cx="48" cy="17" r="1.8" fill="#0f172a"/>
+            <!-- Thân nổi khối -->
+            <ellipse cx="30" cy="31" rx="18" ry="11.5" fill="url(#g-${team.kind})"/>
+            <!-- Đuôi -->
+            <polygon points="12,26 4,19 10,33" fill="${team.wing}"/>
+            <!-- Cánh -->
+            <ellipse cx="30" cy="31" rx="9" ry="5.5" fill="${team.wing}" opacity="0.85"/>
+          </svg>
+        `;
+      }
+
+      function populateUnitOptions(grade) {
+        const maxUnit = Number(grade) === 5 ? 20 : 10;
+        const opts = ['<option value="0">Unit 0 (Starter)</option>'];
+        for (let i = 1; i <= maxUnit; i++) opts.push(`<option value="${i}">Unit ${i}</option>`);
+        opts.push('<option value="hk1">Ôn tập HK1</option><option value="hk2">Ôn tập HK2</option>');
+        el.saveUnitSelect.innerHTML = opts.join("");
+        if (el.saveUnitSelect.querySelector(`option[value="${state.unit}"]`)) el.saveUnitSelect.value = String(state.unit);
+      }
+
+      function readSavedSets() { try { return JSON.parse(localStorage.getItem(SAVED_SETS_KEY) || "{}"); } catch (_) { return {}; } }
+      function writeSavedSets(sets) { try { localStorage.setItem(SAVED_SETS_KEY, JSON.stringify(sets)); return true; } catch (_) { return false; } }
+      const setKey = (g, u) => `g${g}_u${u}`;
+
+      function speak(text) {
+        if (!text || !("speechSynthesis" in window)) return;
+        try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.92; window.speechSynthesis.speak(u); } catch (_) {}
+      }
+
+      function renderTurnChips() {
+        el.teamTurnRow.innerHTML = "";
+        TEAMS.forEach((team, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = `turn-chip${i === state.activeTeam ? " active" : ""}`;
+          btn.textContent = `🦆 ${team.name}`;
+          btn.addEventListener("click", () => { state.activeTeam = i; renderTurnChips(); updateRoundInfo(); });
+          el.teamTurnRow.appendChild(btn);
+        });
+      }
+
+      function renderLanes() {
+        el.lanesContainer.querySelectorAll(".lane").forEach((n) => n.remove());
+        let leaderIdx = 0;
+        for (let i = 1; i < TEAMS.length; i++) if (state.scores[i] > state.scores[leaderIdx]) leaderIdx = i;
+        TEAMS.forEach((team, i) => {
+          const score = state.scores[i] || 0;
+          const pct = Math.min(100, (score / state.goal) * 100);
+          const lane = document.createElement("div");
+          lane.className = `lane${i === leaderIdx && score > 0 ? " leader" : ""}`;
+          lane.innerHTML = `
+            <div class="lane-meta">${team.name} • ${score}/${state.goal}</div>
+            <div class="lane-track">
+              <div class="duck-runner" data-team="${i}" style="left:${pct}%">
+                <span class="duck-wake"></span>
+                <span class="duck-shadow"></span>
+                <span class="duck-svg-wrap">${buildAnimalSvg(team)}</span>
+              </div>
+            </div>
+          `;
+          const stepBtn = document.createElement("button");
+          stepBtn.type = "button"; stepBtn.className = "lane-step-btn"; stepBtn.textContent = "+1"; stepBtn.disabled = state.finished;
+          stepBtn.addEventListener("click", () => advanceTeam(i, "Cộng điểm thủ công"));
+          lane.appendChild(stepBtn);
+          el.lanesContainer.appendChild(lane);
+        });
+        el.leaderPill.textContent = state.scores[leaderIdx] > 0 ? `Dẫn đầu: ${TEAMS[leaderIdx].name} (${state.scores[leaderIdx]})` : "Dẫn đầu: Xuất phát";
+      }
+
+      function updateRoundInfo() {
+        el.roundInfo.textContent = state.finished ? "Đã về đích! Bấm Đua lại để chơi ván mới." : `Lượt của: ${TEAMS[state.activeTeam].name}`;
+      }
+
+      function advanceTeam(teamIdx, reason) {
+        if (state.finished) return;
+        playApplause();
+        state.scores[teamIdx] = Math.min(state.goal, (state.scores[teamIdx] || 0) + 1);
+        renderLanes();
+        const duckEl = el.lanesContainer.querySelector(`.duck-runner[data-team="${teamIdx}"]`);
+        if (duckEl) { duckEl.classList.remove("boost"); void duckEl.offsetWidth; duckEl.classList.add("boost"); }
+        if (state.scores[teamIdx] >= state.goal) {
+          state.finished = true; updateRoundInfo(); playFanfare(); openWinnerModal(); return;
+        }
+        el.feedbackBox.className = "feedback ok";
+        el.feedbackText.textContent = `👏 ${reason} — ${TEAMS[teamIdx].name} tiến ${state.scores[teamIdx]}/${state.goal}!`;
+      }
+
+      function completeQuestion(isCorrect, message) {
+        state.answered = true;
+        if (isCorrect) advanceTeam(state.activeTeam, message);
+        else { playWrongSound(); el.feedbackBox.className = "feedback bad"; el.feedbackText.textContent = `❌ ${message}`; }
+        state.activeTeam = (state.activeTeam + 1) % TEAMS.length;
+        renderTurnChips();
+        el.nextQBtn.disabled = false;
+        el.checkBtn.style.display = "none";
+        el.clearActivityBtn.style.display = "none";
+      }
+
+      function renderQuestion() {
+        state.answered = false;
+        el.nextQBtn.disabled = true;
+        el.checkBtn.style.display = "none";
+        el.clearActivityBtn.style.display = "none";
+        el.activityArea.innerHTML = "";
+        el.qImageBox.style.display = "none";
+
+        const qList = state.bank.items && state.bank.items.length ? state.bank.items : DEFAULT_ITEMS;
+        const item = qList[state.qIndex % qList.length];
+        el.qCounter.textContent = `Câu ${(state.qIndex % qList.length) + 1} / ${qList.length}`;
+
+        if (item.type === "scramble") {
+          const q = item.drafts.scramble;
+          el.qPrompt.textContent = q.prompt || "Sắp xếp thành câu hoàn chỉnh";
+          el.qHint.textContent = q.hint || "";
+          const tokens = (q.mode === "word" ? Array.from(String(q.target || "").replace(/\s+/g, "")) : String(q.target || "").trim().split(/\s+/)).filter(Boolean);
+          const bankTokens = shuffle(tokens.map((t, i) => ({ id: i, text: t })));
+          state.scrambleChosen = [];
+          const wrap = document.createElement("div"); wrap.className = "scramble-wrap";
+          const slots = document.createElement("div"); slots.className = "scramble-slots";
+          const bankEl = document.createElement("div"); bankEl.className = "scramble-bank";
+          const redrawScramble = () => {
+            slots.innerHTML = "";
+            state.scrambleChosen.forEach((tok, pos) => {
+              const b = document.createElement("button"); b.type = "button"; b.className = "tile-btn answer-tile"; b.textContent = tok.text;
+              b.addEventListener("click", () => { if (state.answered) return; state.scrambleChosen.splice(pos, 1); redrawScramble(); });
+              slots.appendChild(b);
+            });
+            bankEl.innerHTML = "";
+            bankTokens.forEach((tok) => {
+              const used = state.scrambleChosen.some((c) => c.id === tok.id);
+              const b = document.createElement("button"); b.type = "button"; b.className = `tile-btn${used ? " used" : ""}`; b.textContent = tok.text;
+              b.addEventListener("click", () => { if (state.answered || used) return; state.scrambleChosen.push(tok); redrawScramble(); });
+              bankEl.appendChild(b);
+            });
+          };
+          redrawScramble();
+          wrap.appendChild(slots); wrap.appendChild(bankEl);
+          el.activityArea.appendChild(wrap);
+          el.checkBtn.style.display = "inline-flex";
+          el.clearActivityBtn.style.display = "inline-flex";
+          el.checkBtn.onclick = () => {
+            if (state.answered || state.finished) return;
+            const joined = state.scrambleChosen.map((t) => t.text).join(q.mode === "word" ? "" : " ").trim();
+            const expected = String(q.target || "").trim();
+            if (joined.toLowerCase() === expected.toLowerCase()) completeQuestion(true, `Chính xác "${expected}"`);
+            else completeQuestion(false, `Đáp án đúng là "${expected}"`);
+          };
+          el.clearActivityBtn.onclick = () => { state.scrambleChosen = []; redrawScramble(); };
+        } else if (item.type === "match") {
+          const mDraft = item.drafts.match;
+          const pairs = (Array.isArray(mDraft.pairs) && mDraft.pairs.length ? mDraft.pairs : [{ pairStyle: "word-word", left: "", right: "", rightImage: "" }])
+            .filter((p) => (p.left || "").trim() || (p.right || "").trim() || p.rightImage);
+          const activePairs = pairs.length ? pairs : [{ pairStyle: "word-word", left: "library", right: "thư viện", rightImage: "" }];
+          el.qPrompt.textContent = mDraft.prompt || "Nối các cặp tương ứng";
+          el.qHint.textContent = `Nối đúng ${activePairs.length} cặp ở câu này`;
+          state.matchLeftSel = null; state.matchMatched = new Set();
+          const leftItems = shuffle(activePairs.map((pair, i) => ({ id: i, text: (pair.left || "").trim() })));
+          const rightItems = shuffle(activePairs.map((pair, i) => ({ id: i, text: (pair.right || "").trim(), img: pair.rightImage || "", style: pair.pairStyle || "word-word" })));
+          const grid = document.createElement("div"); grid.className = "match-grid";
+          const colL = document.createElement("div"); colL.className = "match-col";
+          const colR = document.createElement("div"); colR.className = "match-col";
+          const redrawMatch = () => {
+            colL.innerHTML = ""; colR.innerHTML = "";
+            leftItems.forEach((it) => {
+              const btn = document.createElement("button"); btn.type = "button";
+              btn.className = `match-item${state.matchMatched.has(it.id) ? " matched" : state.matchLeftSel === it.id ? " selected" : ""}`;
+              btn.textContent = it.text;
+              btn.addEventListener("click", () => { if (state.answered || state.matchMatched.has(it.id)) return; state.matchLeftSel = it.id; redrawMatch(); });
+              colL.appendChild(btn);
+            });
+            rightItems.forEach((it) => {
+              const btn = document.createElement("button"); btn.type = "button";
+              btn.className = `match-item${state.matchMatched.has(it.id) ? " matched" : ""}`;
+              if ((it.style === "word-image" || it.style === "sentence-image") && it.img) {
+                btn.innerHTML = `<img src="${esc(it.img)}" alt="" />` + (it.text ? `<span>${esc(it.text)}</span>` : "");
+              } else {
+                btn.textContent = it.text || "";
+              }
+              btn.addEventListener("click", () => {
+                if (state.answered || state.matchMatched.has(it.id)) return;
+                if (state.matchLeftSel === null) return;
+                if (state.matchLeftSel === it.id) {
+                  state.matchMatched.add(it.id); state.matchLeftSel = null; playApplause(); redrawMatch();
+                  if (state.matchMatched.size === activePairs.length) completeQuestion(true, "Nối đúng tất cả các cặp!");
+                } else {
+                  playWrongSound(); btn.classList.add("shake"); setTimeout(() => btn.classList.remove("shake"), 380);
+                }
+              });
+              colR.appendChild(btn);
+            });
+          };
+          redrawMatch(); grid.appendChild(colL); grid.appendChild(colR);
+          el.activityArea.appendChild(grid);
+        } else {
+          const q = item.drafts.mcq;
+          el.qPrompt.textContent = q.prompt || "Câu hỏi trắc nghiệm";
+          el.qHint.textContent = q.hint || "";
+          if (q.image) { el.qImage.src = q.image; el.qImageBox.style.display = "block"; }
+          const grid = document.createElement("div"); grid.className = "options-grid";
+          const opts = [0,1,2,3].map((i) => ({ text: q.options[i] || `Option ${KEYS_ABCD[i]}`, isCorrect: i === q.correctIndex }));
+          shuffle(opts).forEach((o, idx) => {
+            const btn = document.createElement("button"); btn.type = "button";
+            btn.className = `opt-btn opt-theme-${idx % 4}`;
+            btn.innerHTML = `<span class="opt-key">${KEYS_ABCD[idx]}</span><span>${esc(o.text)}</span>`;
+            btn.addEventListener("click", () => {
+              if (state.answered || state.finished) return;
+              grid.querySelectorAll(".opt-btn").forEach((b) => { b.disabled = true; });
+              if (o.isCorrect) { btn.classList.add("correct"); completeQuestion(true, `Chính xác "${o.text}"`); }
+              else { btn.classList.add("wrong"); completeQuestion(false, `Đáp án đúng là "${q.options[q.correctIndex] || ""}"`); }
+            });
+            grid.appendChild(btn);
+          });
+          el.activityArea.appendChild(grid);
+        }
+        updateRoundInfo();
+      }
+
+      /* Form soạn riêng từng loại + mẫu câu */
+      function renderEditorForm() {
+        el.editorFormList.innerHTML = "";
+        el.editorTypeTabs.querySelectorAll(".ed-type-tab").forEach((t) => t.classList.toggle("active", t.dataset.edType === state.editorFilter));
+
+        const entries = state.bank.items
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => state.editorFilter === "all" || item.type === state.editorFilter);
+
+        entries.forEach(({ item, idx }) => {
+          const isEditing = item._editing !== false;
+          const card = document.createElement("div");
+          card.className = `q-editor-card${isEditing ? "" : " locked"}`;
+
+          const headHtml = `
+            <div class="q-editor-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>Câu ${idx + 1}</span>
+                <select class="field-input q-type-select" style="width:auto;padding:4px 8px;font-size:0.85rem;">
+                  <option value="mcq" ${item.type === "mcq" ? "selected" : ""}>Trắc nghiệm A–D</option>
+                  <option value="scramble" ${item.type === "scramble" ? "selected" : ""}>Sắp xếp từ/câu</option>
+                  <option value="match" ${item.type === "match" ? "selected" : ""}>Nối cặp</option>
+                </select>
+              </div>
+              <div class="q-card-actions">
+                <button type="button" class="btn btn-edit-one btn-mini edit-one-btn">${isEditing ? "🔒 Khóa" : "✏️ Sửa"}</button>
+                <button type="button" class="btn btn-save-one btn-mini save-one-btn">💾 Lưu câu</button>
+                <button type="button" class="btn btn-exit btn-mini del-btn">Xóa</button>
+              </div>
+            </div>
+          `;
+
+          let bodyHtml = "";
+          if (item.type === "mcq") {
+            const q = item.drafts.mcq;
+            bodyHtml = `
+              <div class="q-editor-row">
+                <input class="field-input q-prompt" placeholder="Câu hỏi / mẫu câu" value="${esc(q.prompt)}" />
+                <input class="field-input q-hint" placeholder="Gợi ý / nghĩa" value="${esc(q.hint || "")}" />
+              </div>
+              <div class="img-picker-row">
+                <label class="btn btn-ghost btn-mini img-upload-label" style="cursor:pointer;">
+                  🖼️ Chèn hình câu hỏi
+                  <input type="file" accept="image/*" class="q-img-input" style="display:none;" />
+                </label>
+                ${q.image ? `<img src="${esc(q.image)}" class="img-thumb-preview" alt="" /><button type="button" class="btn btn-exit btn-mini clear-q-img-btn">Bỏ hình</button>` : `<span style="font-size:0.8rem;color:#64748b;">Chưa có hình</span>`}
+              </div>
+              <div class="q-editor-row mcq-opts-grid"></div>
+            `;
+          } else if (item.type === "scramble") {
+            const q = item.drafts.scramble;
+            bodyHtml = `
+              <div class="q-editor-row">
+                <input class="field-input s-prompt" placeholder="Hướng dẫn sắp xếp" value="${esc(q.prompt)}" />
+                <input class="field-input s-target" placeholder="Câu hoặc từ đúng" value="${esc(q.target)}" />
+              </div>
+            `;
+          } else {
+            const mDraft = item.drafts.match;
+            if (!Array.isArray(mDraft.pairs) || !mDraft.pairs.length) {
+              mDraft.pairs = [{ pairStyle: "word-word", left: "", right: "", rightImage: "" }];
+            }
+            const pairsHtml = mDraft.pairs.map((p, pIdx) => {
+              const needImg = p.pairStyle === "word-image" || p.pairStyle === "sentence-image";
+              return `
+                <div class="match-pair-row" data-pair-idx="${pIdx}" style="flex-wrap:wrap;">
+                  <div style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <strong style="font-size:0.85rem;color:#0f172a;">Cặp ${pIdx + 1}</strong>
+                    ${mDraft.pairs.length > 1 ? `<button type="button" class="btn btn-exit btn-mini del-pair-btn" data-pair-idx="${pIdx}">Xóa cặp</button>` : ""}
+                  </div>
+                  <input class="field-input m-left" data-pair-idx="${pIdx}" placeholder="Vế trái (Từ hoặc Câu)" value="${esc(p.left)}" />
+                  <input class="field-input m-right" data-pair-idx="${pIdx}" placeholder="Vế phải (Nghĩa / Mô tả)" value="${esc(p.right)}" />
+                  <select class="field-input m-style" data-pair-idx="${pIdx}" style="width:auto;">
+                    <option value="word-word" ${p.pairStyle === "word-word" ? "selected" : ""}>Chữ–Chữ</option>
+                    <option value="word-sentence" ${p.pairStyle === "word-sentence" ? "selected" : ""}>Chữ–Câu</option>
+                    <option value="word-image" ${p.pairStyle === "word-image" ? "selected" : ""}>Chữ–Hình</option>
+                    <option value="sentence-image" ${p.pairStyle === "sentence-image" ? "selected" : ""}>Câu–Hình</option>
+                  </select>
+                  ${needImg ? `
+                  <div class="match-img-bar">
+                    <label class="btn btn-indigo btn-mini img-upload-label" style="cursor:pointer;">
+                      🖼️ Chèn hình minh họa
+                      <input type="file" accept="image/*" class="m-img-input" data-pair-idx="${pIdx}" style="display:none;" />
+                    </label>
+                    ${p.rightImage ? `<img src="${esc(p.rightImage)}" class="img-thumb-preview" alt="" /><button type="button" class="btn btn-exit btn-mini clear-m-img-btn" data-pair-idx="${pIdx}">Bỏ hình</button>` : `<span style="font-size:0.8rem;color:#64748b;">Chọn hình từ máy tính</span>`}
+                  </div>` : ""}
+                </div>
+              `;
+            }).join("");
+            bodyHtml = `
+              <div class="q-editor-row" style="grid-template-columns: 1fr auto; align-items:center;">
+                <input class="field-input m-prompt" placeholder="Tiêu đề câu nối cặp (VD: Nối cặp từ vựng Unit 1)" value="${esc(mDraft.prompt || "")}" />
+                <button type="button" class="btn btn-save-one btn-mini add-pair-btn">+ Thêm cặp</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">${pairsHtml}</div>
+            `;
+          }
+
+          card.innerHTML = headHtml + bodyHtml;
+
+          // Chỉ đổi loại của CHÍNH câu này, giữ nguyên mọi câu khác
+          card.querySelector(".q-type-select").addEventListener("change", (e) => {
+            item.type = e.target.value;
+            item._editing = true;
+            renderEditorForm();
+          });
+          card.querySelector(".edit-one-btn").addEventListener("click", () => {
+            item._editing = !isEditing;
+            renderEditorForm();
+          });
+          card.querySelector(".save-one-btn").addEventListener("click", () => {
+            item._editing = false;
+            const g = Number(el.saveGradeSelect.value), u = el.saveUnitSelect.value;
+            saveBankToStorage(g, u, `Đã lưu Câu ${idx + 1} (không ảnh hưởng các câu khác).`);
+            renderEditorForm();
+          });
+          card.querySelector(".del-btn").addEventListener("click", () => {
+            if (state.bank.items.length > 1) {
+              state.bank.items.splice(idx, 1);
+              renderEditorForm();
+            }
+          });
+
+          if (item.type === "mcq") {
+            const q = item.drafts.mcq;
+            const optsGrid = card.querySelector(".mcq-opts-grid");
+            [0,1,2,3].forEach((optIdx) => {
+              const isAns = q.correctIndex === optIdx;
+              const box = document.createElement("div"); box.className = `mcq-choice-card${isAns ? " is-answer" : ""}`;
+              box.innerHTML = `<button type="button" class="pick-ans-btn${isAns ? " active" : ""}">${isAns ? "✓ Đáp án" : "Chọn " + KEYS_ABCD[optIdx]}</button><input class="field-input opt-val" placeholder="Đáp án ${KEYS_ABCD[optIdx]}" value="${esc(q.options[optIdx] || "")}" />`;
+              box.querySelector(".pick-ans-btn").addEventListener("click", () => { q.correctIndex = optIdx; renderEditorForm(); });
+              box.querySelector(".opt-val").addEventListener("input", (e) => { q.options[optIdx] = e.target.value; });
+              optsGrid.appendChild(box);
+            });
+            card.querySelector(".q-prompt").addEventListener("input", (e) => { q.prompt = e.target.value; });
+            card.querySelector(".q-hint").addEventListener("input", (e) => { q.hint = e.target.value; });
+            card.querySelector(".q-img-input").addEventListener("change", (e) => {
+              const file = e.target.files?.[0]; if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => { q.image = String(reader.result || ""); renderEditorForm(); };
+              reader.readAsDataURL(file);
+            });
+            const clearImgBtn = card.querySelector(".clear-q-img-btn");
+            if (clearImgBtn) clearImgBtn.addEventListener("click", () => { q.image = ""; renderEditorForm(); });
+          } else if (item.type === "scramble") {
+            const q = item.drafts.scramble;
+            card.querySelector(".s-prompt").addEventListener("input", (e) => { q.prompt = e.target.value; });
+            card.querySelector(".s-target").addEventListener("input", (e) => { q.target = e.target.value; });
+          } else {
+            const mDraft = item.drafts.match;
+            card.querySelector(".m-prompt").addEventListener("input", (e) => { mDraft.prompt = e.target.value; });
+            card.querySelector(".add-pair-btn").addEventListener("click", () => {
+              mDraft.pairs.push({ pairStyle: "word-word", left: "", right: "", rightImage: "" });
+              item._editing = true;
+              renderEditorForm();
+            });
+            card.querySelectorAll(".del-pair-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const pIdx = Number(btn.dataset.pairIdx);
+                if (mDraft.pairs.length > 1) {
+                  mDraft.pairs.splice(pIdx, 1);
+                  renderEditorForm();
+                }
+              });
+            });
+            card.querySelectorAll(".m-left").forEach((inp) => {
+              inp.addEventListener("input", (e) => {
+                const p = mDraft.pairs[Number(inp.dataset.pairIdx)];
+                if (p) p.left = e.target.value;
+              });
+            });
+            card.querySelectorAll(".m-right").forEach((inp) => {
+              inp.addEventListener("input", (e) => {
+                const p = mDraft.pairs[Number(inp.dataset.pairIdx)];
+                if (p) p.right = e.target.value;
+              });
+            });
+            card.querySelectorAll(".m-style").forEach((sel) => {
+              sel.addEventListener("change", (e) => {
+                const p = mDraft.pairs[Number(sel.dataset.pairIdx)];
+                if (p) { p.pairStyle = e.target.value; renderEditorForm(); }
+              });
+            });
+            card.querySelectorAll(".m-img-input").forEach((inp) => {
+              inp.addEventListener("change", (e) => {
+                const file = e.target.files?.[0]; if (!file) return;
+                const p = mDraft.pairs[Number(inp.dataset.pairIdx)];
+                if (!p) return;
+                const reader = new FileReader();
+                reader.onload = () => { p.rightImage = String(reader.result || ""); renderEditorForm(); };
+                reader.readAsDataURL(file);
+              });
+            });
+            card.querySelectorAll(".clear-m-img-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const p = mDraft.pairs[Number(btn.dataset.pairIdx)];
+                if (p) { p.rightImage = ""; renderEditorForm(); }
+              });
+            });
+          }
+
+          el.editorFormList.appendChild(card);
+        });
+      }
+
+      function applyTemplate(promptText, hintText) {
+        state.bank.items.push(createQuestionItem("mcq", { prompt: promptText, hint: hintText, options: ["","","",""], correctIndex: 0, _editing: true }));
+        renderEditorForm();
+      }
+
+      function openWinnerModal() {
+        const ranking = TEAMS.map((t, i) => ({ name: t.name, score: state.scores[i] || 0 })).sort((a, b) => b.score - a.score);
+        el.winnerTitle.textContent = `🏆 ${ranking[0].name} Về Đích!`;
+        el.winnerSub.textContent = `Lớp ${state.grade} • Unit ${state.unit}`;
+        el.podiumList.innerHTML = ranking.map((r, pos) => `<li class="podium-item"><span>#${pos + 1} 🦆 ${r.name}</span><span>${r.score} / ${state.goal}</span></li>`).join("");
+        el.winnerModal.classList.add("open");
+      }
+
+      function resetRace(keepIndex = false) {
+        state.scores = [0,0,0,0]; state.activeTeam = 0; state.finished = false; state.answered = false;
+        if (!keepIndex) state.qIndex = 0;
+        el.winnerModal.classList.remove("open");
+        renderLanes(); renderTurnChips(); renderQuestion();
+      }
+
+      function exitGame() {
+        try { if (window.parent && window.parent !== window) { window.parent.postMessage({ type: "GS_CLOSE_OVERLAY" }, "*"); return; } } catch (_) {}
+        if (window.history.length > 1) window.history.back(); else window.location.href = "../index.html";
+      }
+
+      el.customDrawerBtn.addEventListener("click", () => { el.saveGradeSelect.value = String(state.grade); populateUnitOptions(state.grade); renderEditorForm(); el.customModal.classList.add("open"); });
+      el.closeCustomBtn.addEventListener("click", () => el.customModal.classList.remove("open"));
+      el.saveGradeSelect.addEventListener("change", () => populateUnitOptions(el.saveGradeSelect.value));
+      el.editorTypeTabs.querySelectorAll(".ed-type-tab").forEach((t) => t.addEventListener("click", () => { state.editorFilter = t.dataset.edType; renderEditorForm(); }));
+      document.getElementById("tplMeaningBtn").addEventListener("click", () => applyTemplate('Nghĩa: "..."', "Dịch sang tiếng Anh"));
+      document.getElementById("tplGapBtn").addEventListener("click", () => applyTemplate('Điền từ: "I ____ a student."', "Chọn từ đúng"));
+      document.getElementById("tplListenBtn").addEventListener("click", () => applyTemplate("Nghe và chọn đáp án đúng", "Bấm 🔊 Đọc"));
+      document.getElementById("addNewQuestionBtn").addEventListener("click", () => {
+        state.bank.items.push(createQuestionItem("mcq", { prompt: "", hint: "", options: ["","","",""], correctIndex: 0, _editing: true }));
+        renderEditorForm();
+        el.editorFormList.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      el.addEditorItemBtn.addEventListener("click", () => {
+        const t = state.editorFilter === "all" ? "mcq" : state.editorFilter;
+        state.bank.items.push(createQuestionItem(t, { _editing: true }));
+        renderEditorForm();
+      });
+      el.loadSavedBtn.addEventListener("click", () => {
+        const g = Number(el.saveGradeSelect.value), u = el.saveUnitSelect.value;
+        const found = readSavedSets()[setKey(g, u)];
+        if (!found || !found.bank) { el.saveStatusNote.textContent = `Chưa có bộ lưu cho Lớp ${g} - Unit ${u}.`; return; }
+        state.bank = normalizeBank(found.bank); renderEditorForm(); el.saveStatusNote.textContent = `Đã tải bộ Lớp ${g} - Unit ${u}.`;
+      });
+      const vocabSuggestBox = document.getElementById("vocabSuggestBox");
+      const vocabSuggestTitle = document.getElementById("vocabSuggestTitle");
+      const vocabChipGrid = document.getElementById("vocabChipGrid");
+      let currentSuggested = [];
+
+      document.getElementById("suggestVocabBtn").addEventListener("click", () => {
+        const g = el.saveGradeSelect.value, u = el.saveUnitSelect.value;
+        currentSuggested = getSuggestedVocab(g, u);
+        vocabSuggestTitle.textContent = `Từ vựng đề xuất cho Lớp ${g} – Unit ${u} (bỏ tích từ không muốn dùng):`;
+        vocabChipGrid.innerHTML = currentSuggested.map((v, i) => `
+          <label class="vocab-chip">
+            <input type="checkbox" class="vocab-check" data-idx="${i}" checked />
+            <span><strong>${esc(v.en)}</strong> (${esc(v.vi)})</span>
+          </label>
+        `).join("");
+        vocabSuggestBox.classList.add("open");
+      });
+      document.getElementById("closeVocabSuggestBtn").addEventListener("click", () => vocabSuggestBox.classList.remove("open"));
+      function getExistingKeys() {
+        const keys = new Set();
+        (state.bank.items || []).forEach((it) => {
+          const m = it.drafts?.mcq;
+          const s = it.drafts?.scramble;
+          const ma = it.drafts?.match;
+          if (it.type === "mcq" && m) keys.add(`mcq:${(m.options?.[m.correctIndex] || "").toLowerCase().trim()}`);
+          if (it.type === "scramble" && s) keys.add(`scramble:${(s.target || "").toLowerCase().trim()}`);
+          if (it.type === "match" && ma) (ma.pairs || []).forEach((pr) => keys.add(`match:${(pr.left || "").toLowerCase().trim()}`));
+        });
+        return keys;
+      }
+
+      document.getElementById("applyVocabToMcqBtn").addEventListener("click", () => {
+        const checked = Array.from(vocabChipGrid.querySelectorAll(".vocab-check:checked")).map((c) => currentSuggested[Number(c.dataset.idx)]);
+        if (!checked.length) return;
+        const pool = currentSuggested.map((x) => x.en);
+        const existing = getExistingKeys();
+        let added = 0;
+        checked.forEach((v) => {
+          const k = `mcq:${v.en.toLowerCase().trim()}`;
+          if (existing.has(k)) return;
+          existing.add(k);
+          const distractors = shuffle(pool.filter((w) => w !== v.en)).slice(0, 3);
+          while (distractors.length < 3) distractors.push("word " + (distractors.length + 1));
+          state.bank.items.push(createQuestionItem("mcq", { prompt: `Nghĩa: "${v.vi}"`, hint: v.sentence || "", options: [v.en, ...distractors], correctIndex: 0, _editing: true }));
+          added++;
+        });
+        state.editorFilter = "all";
+        renderEditorForm();
+        el.saveStatusNote.textContent = added > 0 ? `Đã thêm ${added} câu Trắc nghiệm mới (đã lọc trùng).` : "Các từ này đã có câu Trắc nghiệm rồi, không thêm trùng lặp.";
+      });
+
+      document.getElementById("applyVocabToMatchBtn").addEventListener("click", () => {
+        const checked = Array.from(vocabChipGrid.querySelectorAll(".vocab-check:checked")).map((c) => currentSuggested[Number(c.dataset.idx)]);
+        if (!checked.length) return;
+        const existing = getExistingKeys();
+        let added = 0;
+        checked.forEach((v) => {
+          const k = `match:${v.en.toLowerCase().trim()}`;
+          if (existing.has(k)) return;
+          existing.add(k);
+          state.bank.items.push(createQuestionItem("match", { prompt: `Nối cặp từ vựng: ${v.en}`, drafts: { match: { prompt: `Nối cặp từ vựng: ${v.en}`, pairs: [{ pairStyle: "word-image", left: v.en, right: v.vi, rightImage: "" }] } }, _editing: true }));
+          added++;
+        });
+        state.editorFilter = "match";
+        renderEditorForm();
+        el.saveStatusNote.textContent = added > 0 ? `Đã thêm ${added} cặp nối (Chữ–Hình) mới (đã lọc trùng).` : "Các từ này đã có cặp nối rồi, không thêm trùng lặp.";
+      });
+
+      document.getElementById("applyVocabToMixedBtn").addEventListener("click", () => {
+        const checked = shuffle(Array.from(vocabChipGrid.querySelectorAll(".vocab-check:checked")).map((c) => currentSuggested[Number(c.dataset.idx)]));
+        if (!checked.length) return;
+        const pool = currentSuggested.map((x) => x.en);
+        const existing = getExistingKeys();
+        const types = ["mcq", "scramble", "match"];
+        let added = 0;
+        checked.forEach((v) => {
+          // Chọn ngẫu nhiên dạng bài chưa bị trùng cho từ này
+          const candidates = shuffle(types).filter((t) => {
+            if (t === "mcq") return !existing.has(`mcq:${v.en.toLowerCase().trim()}`);
+            if (t === "scramble") return !existing.has(`scramble:${(v.sentence || v.en).toLowerCase().trim()}`);
+            return !existing.has(`match:${v.en.toLowerCase().trim()}`);
+          });
+          if (!candidates.length) return;
+          const t = candidates[0];
+          if (t === "mcq") {
+            existing.add(`mcq:${v.en.toLowerCase().trim()}`);
+            const distractors = shuffle(pool.filter((w) => w !== v.en)).slice(0, 3);
+            while (distractors.length < 3) distractors.push("word " + (distractors.length + 1));
+            state.bank.items.push(createQuestionItem("mcq", { prompt: `Nghĩa: "${v.vi}"`, hint: v.sentence || "", options: [v.en, ...distractors], correctIndex: 0, _editing: true }));
+          } else if (t === "scramble") {
+            existing.add(`scramble:${(v.sentence || v.en).toLowerCase().trim()}`);
+            state.bank.items.push(createQuestionItem("scramble", { prompt: "Sắp xếp thành câu", target: v.sentence || v.en, hint: v.vi, _editing: true }));
+          } else {
+            existing.add(`match:${v.en.toLowerCase().trim()}`);
+            state.bank.items.push(createQuestionItem("match", { prompt: `Nối cặp từ vựng: ${v.en}`, drafts: { match: { prompt: `Nối cặp từ vựng: ${v.en}`, pairs: [{ pairStyle: "word-image", left: v.en, right: v.vi, rightImage: "" }] } }, _editing: true }));
+          }
+          added++;
+        });
+        state.editorFilter = "all";
+        renderEditorForm();
+        el.saveStatusNote.textContent = added > 0 ? `Đã thêm ${added} câu tổng hợp ngẫu nhiên (không trùng lặp).` : "Toàn bộ từ vựng của Unit này đã có đủ các dạng câu hỏi, không thêm trùng!";
+      });
+
+      el.saveAndApplyBtn.addEventListener("click", () => {
+        const g = Number(el.saveGradeSelect.value), u = el.saveUnitSelect.value;
+        const sets = readSavedSets(); sets[setKey(g, u)] = { grade: g, unit: u, bank: state.bank, updatedAt: Date.now() }; writeSavedSets(sets);
+        state.grade = g; state.unit = u; el.customModal.classList.remove("open"); resetRace(false);
+      });
+      el.nextQBtn.addEventListener("click", () => { state.qIndex++; renderQuestion(); });
+      el.speakBtn.addEventListener("click", () => { const cur = state.bank.items[state.qIndex % state.bank.items.length]; speak(cur?.drafts?.mcq?.options?.[cur.drafts.mcq.correctIndex] || cur?.drafts?.scramble?.target || cur?.drafts?.match?.left || ""); });
+      el.resetBtn.addEventListener("click", () => resetRace(false));
+      el.exitBtn.addEventListener("click", exitGame);
+      el.playAgainBtn.addEventListener("click", () => resetRace(false));
+      el.closeWinnerBtn.addEventListener("click", () => el.winnerModal.classList.remove("open"));
+
+      populateUnitOptions(state.grade);
+      const savedInit = readSavedSets()[setKey(state.grade, state.unit)];
+      if (savedInit && savedInit.bank) state.bank = normalizeBank(savedInit.bank);
+      el.gameTitle.textContent = params.get("title") || "Duck Race 3D";
+      resetRace(false);
+      startSmallRipples();
+    })();
+  </script>
+</body>
+</html>

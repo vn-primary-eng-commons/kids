@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Lớp Học — Cute Monsters &amp; Kỹ Năng ClassDojo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --accent: #f97316;
+      --electric: #06b6d4;
+      --lime: #10b981;
+      --coral: #f43f5e;
+      --amber: #facc15;
+      --bg-top: #eef6ff;
+      --bg-mid: #fff7ed;
+      --bg-bot: #ecfeff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #334155;
+      --border: #cbd5e1;
+      --tv-cols: 6;
+      --depth-shadow: 0 10px 0 rgba(15, 23, 42, 0.12), 0 18px 32px rgba(37, 99, 235, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(249, 115, 22, 0.18), transparent 38%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--ink);
+      font-size: clamp(16px, 1.05vw, 20px);
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(115deg, #1d4ed8 0%, #06b6d4 52%, #f97316 100%);
+      color: #fff;
+      padding: 13px 2.2%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 4px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+    header h1 {
+      font-size: clamp(1.35rem, 1.9vw, 2.08rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-shadow: 0 3px 0 rgba(15, 23, 42, 0.22);
+    }
+    header p { font-size: clamp(0.92rem, 1.05vw, 1.12rem); opacity: 0.98; font-weight: 700; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: clamp(0.92rem, 0.98vw, 1.08rem);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(3px); }
+    .btn-light {
+      background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      color: var(--ink);
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+    .btn-ok {
+      background: linear-gradient(180deg, #34d399, #059669);
+      color: #fff;
+      box-shadow: 0 4px 0 #065f46;
+    }
+    .btn-bad {
+      background: linear-gradient(180deg, #fb7185, #e11d48);
+      color: #fff;
+      box-shadow: 0 4px 0 #9f1239;
+    }
+    .btn-warn {
+      background: linear-gradient(180deg, #fde047, #f59e0b);
+      color: #0f172a;
+      box-shadow: 0 4px 0 #b45309;
+    }
+    .btn-dark {
+      background: linear-gradient(180deg, #334155, #0f172a);
+      color: #fff;
+      box-shadow: 0 4px 0 #020617;
+    }
+    .btn-outline {
+      background: linear-gradient(180deg, #ffffff, #e2e8f0);
+      color: var(--ink);
+      border-color: #94a3b8;
+      box-shadow: 0 3px 0 #94a3b8;
+    }
+
+    .layout {
+      max-width: 1920px;
+      margin: 14px auto 36px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 14px;
+      align-items: start;
+    }@media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .sidebar {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #ffffff;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--depth-shadow);
+    }
+    .sidebar h2 { font-size: 1.15rem; font-weight: 800; }
+    .class-list { display: flex; flex-direction: column; gap: 7px; }
+    .class-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 800;
+      text-align: left;
+      font-size: 1rem;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .class-item.active {
+      background: linear-gradient(135deg, #dbeafe, #cffafe);
+      border-color: var(--primary);
+      color: #0f172a;
+      box-shadow: 0 3px 0 #2563eb;
+    }
+    .class-item small { color: var(--muted); font-weight: 700; }
+    .add-class-form { display: flex; gap: 6px; }
+    .add-class-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .main-panel { display: flex; flex-direction: column; gap: 12px; }
+    .panel-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.92));
+      border: 2px solid #ffffff;
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--depth-shadow);
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff, #e0f2fe);
+      border: 2px solid #bae6fd;
+      font-weight: 800;
+      font-size: clamp(0.95rem, 1.05vw, 1.18rem);
+      box-shadow: 0 3px 0 #7dd3fc;
+    }
+    .view-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .add-student-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .add-student-row input, .add-student-row select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #fff;
+    }
+    .add-student-row input { flex: 1 1 200px; }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--tv-cols, 6), minmax(0, 1fr));
+      gap: clamp(10px, 0.9vw, 16px);
+    }
+    @media (max-width: 1280px) { .roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 760px) { .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .student-card {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 78%, #eff6ff 100%);
+      border: 2.5px solid #ffffff;
+      border-bottom: 8px solid var(--primary);
+      border-radius: 22px;
+      padding: 10px 10px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12), inset 0 2px 0 #ffffff;
+      transition: transform 0.16s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 250px;
+    }
+    .student-card:hover { transform: translateY(-4px); }
+    .student-card[data-tier="hero"] { border-bottom-color: #f97316; background: linear-gradient(180deg, #fffbeb 0%, #ffedd5 100%); }
+    .student-card[data-tier="baby"] { border-bottom-color: #06b6d4; background: linear-gradient(180deg, #ecfeff 0%, #e0f2fe 100%); }
+    .student-card[data-tier="crack"] { border-bottom-color: #8b5cf6; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .stage-pill {
+      font-size: clamp(0.78rem, 0.82vw, 0.96rem);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e0f2fe, #bae6fd);
+      color: #0369a1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .del-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .monster-box {
+      width: clamp(64px, 5.4vw, 94px);
+      height: clamp(64px, 5.4vw, 94px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.16));
+    }
+    .monster-img { width: 100%; height: 100%; object-fit: contain; }
+    .wobble { animation: wobble 2.4s ease-in-out infinite; transform-origin: 50% 85%; }
+    .bounce { animation: bounce 1.8s ease-in-out infinite; transform-origin: 50% 85%; }
+    @keyframes wobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .student-name {
+      font-size: clamp(1.18rem, 1.48vw, 1.82rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #020617;
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.15);
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #06b6d4, #2563eb, #f97316); }
+    .points-text {
+      font-size: clamp(1.22rem, 1.45vw, 1.8rem);
+      font-weight: 900;
+      color: #059669;
+      line-height: 1.1;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+    .points-text.neg { color: #e11d48; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .card-actions .btn, .student-card > .btn {
+      min-height: 38px;
+      padding: 5px 8px;
+      font-size: clamp(0.86rem, 0.92vw, 1.05rem);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 22px;
+      border: 3px solid var(--primary);
+      box-shadow: var(--depth-shadow);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .skill-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .skill-btn.pos { border-color: #34d399; background: #ecfdf5; color: #065f46; box-shadow: 0 3px 0 #10b981; }
+    .skill-btn.neg { border-color: #fb7185; background: #fff1f2; color: #9f1239; box-shadow: 0 3px 0 #f43f5e; }
+    .bulk-textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 10px 0 14px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px) scale(0.95);
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 3px solid #fde047;
+      padding: 16px 32px;
+      border-radius: 22px;
+      font-size: clamp(1.15rem, 1.55vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      text-align: center;
+      max-width: min(92vw, 860px);
+      box-shadow: 0 12px 0 rgba(15, 23, 42, 0.35), 0 24px 44px rgba(29, 78, 216, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .toast.toast-evolve {
+      background: linear-gradient(135deg, #9a3412 0%, #f97316 55%, #eab308 100%);
+      border-color: #ffffff;
+      color: #0f172a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .toast.toast-warn {
+      background: linear-gradient(135deg, #9f1239 0%, #e11d48 100%);
+      border-color: #fecdd3;
+    }
+
+    /* Colorful contrasting cards that highlight the golden-brown woven nest */
+    .student-card {
+      background: linear-gradient(170deg, #e0f2fe 0%, #ede9fe 100%);
+      border: 2.5px solid #ffffff;
+      border-bottom: 8px solid #2563eb;
+    }
+    .student-card[data-tier="crack"] {
+      background: linear-gradient(170deg, #f3e8ff 0%, #fce7f3 100%);
+      border-bottom-color: #9333ea;
+    }
+    .student-card[data-tier="baby"] {
+      background: linear-gradient(170deg, #cffafe 0%, #d1fae5 100%);
+      border-bottom-color: #0891b2;
+    }
+    .student-card[data-tier="hero"] {
+      background: linear-gradient(170deg, #fef3c7 0%, #ffedd5 100%);
+      border-bottom-color: #f97316;
+    }
+    /* Nest stage layering */
+    .nest-stage {
+      position: relative;
+      width: clamp(92px, 7.6vw, 130px);
+      height: clamp(82px, 6.8vw, 114px);
+      margin: 2px auto 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .nest-layer {
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    .nest-back { z-index: 1; }
+    .nest-front { z-index: 3; }
+    .nest-stage .monster-box {
+      position: relative;
+      z-index: 2;
+      width: clamp(66px, 5.5vw, 96px);
+      height: clamp(66px, 5.5vw, 96px);
+      margin: 0 auto 12px;
+    }
+    /* Egg animations: lying horizontally -> rising upright -> cracking wiggle */
+    .egg-rise {
+      transform-origin: 50% 88%;
+      animation: eggRiseStand 3.6s ease-in-out infinite;
+    }
+    @keyframes eggRiseStand {
+      0%, 14%   { transform: rotate(-68deg) translateY(8px); }
+      38%, 58%  { transform: rotate(0deg) translateY(-2px); }
+      68%       { transform: rotate(9deg) translateY(-2px); }
+      78%       { transform: rotate(-7deg) translateY(-2px); }
+      100%      { transform: rotate(-68deg) translateY(8px); }
+    }
+    .egg-crack {
+      transform-origin: 50% 88%;
+      animation: eggCrackWiggle 1.4s ease-in-out infinite;
+    }
+    @keyframes eggCrackWiggle {
+      0%, 100% { transform: rotate(0deg) translateY(-2px); }
+      20%      { transform: rotate(-11deg) translateY(-4px); }
+      40%      { transform: rotate(11deg) translateY(-4px); }
+      60%      { transform: rotate(-7deg) translateY(-3px); }
+      80%      { transform: rotate(7deg) translateY(-3px); }
+    }
+
+    /* Bigger nest stage */
+    .nest-stage {
+      width: clamp(114px, 9.2vw, 152px);
+      height: clamp(98px, 8.0vw, 130px);
+    }
+    .nest-layer {
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    /* When hatched (baby): nest fades out gradually and drops down */
+    .nest-stage.stage-baby .nest-layer {
+      opacity: 0;
+      transform: translateY(14px) scale(0.86);
+    }
+    /* Mature / Hero / Grad: nest completely gone */
+    .nest-stage.stage-mature .nest-layer,
+    .nest-stage.stage-hero .nest-layer,
+    .nest-stage.stage-grad .nest-layer {
+      display: none;
+    }
+    .nest-stage.stage-baby .monster-box,
+    .nest-stage.stage-mature .monster-box,
+    .nest-stage.stage-hero .monster-box,
+    .nest-stage.stage-grad .monster-box {
+      width: clamp(82px, 6.8vw, 114px);
+      height: clamp(82px, 6.8vw, 114px);
+      margin-bottom: 4px;
+    }
+    /* Flapping hover animation for hero & graduated monsters */
+    .fly-flap {
+      animation: flyFlap 1.2s ease-in-out infinite;
+    }
+    @keyframes flyFlap {
+      0%, 100% { transform: translateY(0) scaleX(1) scaleY(1); }
+      25%      { transform: translateY(-7px) scaleX(1.06) scaleY(0.96); }
+      50%      { transform: translateY(-10px) scaleX(0.98) scaleY(1.03); }
+      75%      { transform: translateY(-5px) scaleX(1.05) scaleY(0.97); }
+    }
+    .student-card[data-tier="mature"] {
+      background: linear-gradient(170deg, #dcfce7 0%, #bae6fd 100%);
+      border-bottom-color: #16a34a;
+    }
+    .student-card[data-tier="grad"] {
+      background: linear-gradient(170deg, #fef9c3 0%, #fde68a 55%, #fed7aa 100%);
+      border-bottom-color: #ca8a04;
+      box-shadow: 0 12px 28px rgba(234, 179, 8, 0.35), inset 0 2px 0 #ffffff;
+    }
+
+    .class-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .class-row .class-item {
+      flex: 1;
+      min-width: 0;
+    }
+    .del-class-btn {
+      width: 34px;
+      border-radius: 12px;
+      border: 2px solid #fecdd3;
+      background: #fff1f2;
+      color: #e11d48;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #fda4af;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .del-class-btn:hover {
+      background: #ffe4e6;
+      transform: translateY(-1px);
+    }
+    .del-class-btn:active {
+      transform: translateY(2px);
+    }
+    .nest-stage.stage-grad .monster-box {
+      width: clamp(98px, 8.2vw, 136px);
+      height: clamp(82px, 6.8vw, 114px);
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+    .modal-backdrop.open { display: flex; }
+    .edit-class-btn {
+      width: 34px;
+      border-radius: 12px;
+      border: 2px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #93c5fd;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .edit-class-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+    .edit-class-meta { margin-bottom: 12px; }
+    .edit-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .edit-input {
+      flex: 1 1 180px;
+      min-height: 40px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      border: 2px solid #94a3b8;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .edit-select {
+      min-height: 40px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 2px solid #94a3b8;
+      font-family: inherit;
+      font-weight: 700;
+      background: #fff;
+    }
+    .edit-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 0 10px;
+      border-top: 2px solid #f1f5f9;
+      border-bottom: 2px solid #f1f5f9;
+      margin-bottom: 10px;
+    }
+    .edit-student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .edit-student-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+    }
+    .edit-idx { font-weight: 800; color: var(--muted); min-width: 24px; }
+    .edit-name-inline {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-weight: 700;
+      background: #fff;
+    }
+    .edit-pts { font-weight: 800; color: #059669; min-width: 48px; text-align: right; }
+    .edit-del-one { min-height: 34px; padding: 4px 10px; font-size: 0.88rem; }
+    .edit-empty { text-align: center; color: var(--muted); font-weight: 700; padding: 18px; }
+
+    /* Gentle randomized egg motion variants */
+    .egg-rise.motion-a { animation: eggRiseStandA var(--egg-dur, 4.4s) ease-in-out var(--egg-delay, 0s) infinite; }
+    .egg-rise.motion-b { animation: eggRiseStandB var(--egg-dur, 5.0s) ease-in-out var(--egg-delay, 0s) infinite; }
+    .egg-rise.motion-c { animation: eggRiseStandC var(--egg-dur, 4.0s) ease-in-out var(--egg-delay, 0s) infinite; }
+
+    @keyframes eggRiseStandA {
+      0%, 18%   { transform: rotate(-22deg) translateY(3px); }
+      45%, 65%  { transform: rotate(0deg) translateY(-1px); }
+      76%       { transform: rotate(3.5deg) translateY(-1px); }
+      88%       { transform: rotate(-3deg) translateY(-1px); }
+      100%      { transform: rotate(-22deg) translateY(3px); }
+    }
+    @keyframes eggRiseStandB {
+      0%, 20%   { transform: rotate(20deg) translateY(3px); }
+      48%, 66%  { transform: rotate(1deg) translateY(-1.5px); }
+      78%       { transform: rotate(-4deg) translateY(-1px); }
+      90%       { transform: rotate(2.5deg) translateY(-1px); }
+      100%      { transform: rotate(20deg) translateY(3px); }
+    }
+    @keyframes eggRiseStandC {
+      0%, 16%   { transform: rotate(-14deg) translate(1px, 2px); }
+      42%, 60%  { transform: rotate(4deg) translate(-1px, -1.5px); }
+      74%       { transform: rotate(-5deg) translate(1px, -1px); }
+      88%       { transform: rotate(2deg) translateY(-1px); }
+      100%      { transform: rotate(-14deg) translate(1px, 2px); }
+    }
+
+    .egg-crack.motion-a { animation: eggCrackWiggleA var(--egg-dur, 2.1s) ease-in-out var(--egg-delay, 0s) infinite; }
+    .egg-crack.motion-b { animation: eggCrackWiggleB var(--egg-dur, 2.5s) ease-in-out var(--egg-delay, 0s) infinite; }
+    .egg-crack.motion-c { animation: eggCrackWiggleC var(--egg-dur, 1.85s) ease-in-out var(--egg-delay, 0s) infinite; }
+
+    @keyframes eggCrackWiggleA {
+      0%, 100% { transform: rotate(0deg) translateY(-1px); }
+      25%      { transform: rotate(-4.5deg) translateY(-2px); }
+      50%      { transform: rotate(4.5deg) translateY(-2px); }
+      75%      { transform: rotate(-3deg) translateY(-1.5px); }
+    }
+    @keyframes eggCrackWiggleB {
+      0%, 100% { transform: rotate(-1.5deg) translateY(-1px); }
+      30%      { transform: rotate(5.5deg) translateY(-2px); }
+      65%      { transform: rotate(-5.5deg) translateY(-1.5px); }
+    }
+    @keyframes eggCrackWiggleC {
+      0%, 100% { transform: rotate(1.5deg) translateY(-1px); }
+      25%      { transform: rotate(-6deg) translateY(-2px); }
+      55%      { transform: rotate(5.5deg) translateY(-1.5px); }
+      82%      { transform: rotate(-3.5deg) translateY(-1.5px); }
+    }
+
+    .bounce { animation: bounce var(--egg-dur, 1.8s) ease-in-out var(--egg-delay, 0s) infinite; }
+    .fly-flap { animation: flyFlap var(--egg-dur, 1.2s) ease-in-out var(--egg-delay, 0s) infinite; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🐣 Quản Lý Lớp Học — Cute Monsters</h1>
+      <p>Nhiều lớp • Nhập danh sách lớp nhanh • Khen thưởng kỹ năng kiểu ClassDojo</p>
+    </div>
+    <div class="toolbar">
+      <a class="btn btn-light" href="index.html">🏠 Trang chủ</a>
+      <a class="btn btn-light" href="studio.html">🎨 Game Studio</a>
+      <button type="button" class="btn btn-dark" id="resetClassBtn">↺ Đặt lại điểm lớp</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>📚 Danh sách lớp</h2>
+      <div class="class-list" id="classList"></div>
+      <form class="add-class-form" id="addClassForm">
+        <input id="newClassInput" type="text" placeholder="VD: Lớp 5A2" required />
+        <button type="submit" class="btn btn-primary" title="Tạo lớp mới">+</button>
+        <button type="button" class="btn btn-warn" id="createAndImportBtn" title="Tạo lớp và nhập danh sách HS" aria-label="Tạo lớp và nhập danh sách HS">📂</button>
+      </form>
+    </aside>
+
+    <main class="main-panel">
+      <section class="panel-card">
+        <div class="stats-row">
+          <div class="stat-pills" id="statsPills"></div>
+          <div class="view-controls">
+            <select id="colsSelect" class="btn btn-outline" aria-label="Số cột trên hàng">
+              <option value="5">5 cột / hàng</option>
+              <option value="6" selected>6 cột / hàng</option>
+              <option value="7">7 cột / hàng</option>
+              <option value="8">8 cột / hàng</option>
+            </select>
+            <select id="sortSelect" class="btn btn-outline" aria-label="Sắp xếp">
+              <option value="order">Thứ tự thêm</option>
+              <option value="points-desc">Điểm cao → thấp</option>
+              <option value="name-asc">Tên A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <form class="add-student-row" id="addStudentForm">
+          <input id="studentNameInput" type="text" placeholder="Thêm 1 học sinh (VD: Minh Anh)" required />
+          <select id="speciesSelect">
+            <option value="blue">💙 Bé Xanh</option>
+            <option value="orange">🧡 Bé Cam</option>
+            <option value="green">💚 Bé Lá</option>
+            <option value="purple">💜 Bé Tím</option>
+          </select>
+          <button type="submit" class="btn btn-ok">+ Thêm học sinh</button>
+        </form>
+      </section>
+
+      <section class="roster-grid" id="rosterGrid"></section>
+    </main>
+  </div>
+
+  <!-- Modal Khen thưởng Kỹ năng -->
+  <div class="modal-backdrop" id="skillsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="skillsModalTitle">⭐ Khen thưởng / Nhắc nhở</h2>
+        <button type="button" class="btn btn-outline" id="closeSkillsBtn">✕</button>
+      </div>
+      <h3 style="margin-bottom:8px; color:#166534;">Tích cực (+)</h3>
+      <div class="skill-grid" id="posSkillsGrid"></div>
+      <h3 style="margin-bottom:8px; color:#991b1b;">Cần cố gắng (-)</h3>
+      <div class="skill-grid" id="negSkillsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Chỉnh sửa danh sách lớp -->
+  <div class="modal-backdrop" id="editClassModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="editClassTitle">✏️ Chỉnh sửa danh sách lớp</h2>
+        <button type="button" class="btn btn-outline" id="closeEditClassBtn">✕</button>
+      </div>
+      <div class="edit-class-meta">
+        <label for="editClassNameInput" style="font-weight:800;">Tên lớp:</label>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <input id="editClassNameInput" type="text" class="edit-input" placeholder="Tên lớp..." />
+          <button type="button" class="btn btn-primary" id="saveClassNameBtn">Lưu tên</button>
+          <button type="button" class="btn btn-bad" id="deleteWholeClassBtn">🗑️ Xóa lớp</button>
+        </div>
+      </div>
+
+      <form class="edit-add-row" id="editAddStudentForm">
+        <input id="editStudentNameInput" type="text" class="edit-input" placeholder="Thêm học sinh mới..." required />
+        <select id="editSpeciesSelect" class="edit-select">
+          <option value="blue">💙 Bé Xanh</option>
+          <option value="orange">🧡 Bé Cam</option>
+          <option value="green">💚 Bé Lá</option>
+          <option value="purple">💜 Bé Tím</option>
+        </select>
+        <button type="submit" class="btn btn-ok">+ Thêm</button>
+      </form>
+
+      <div class="edit-toolbar">
+        <span id="editStudentCount" style="font-weight:800; color:var(--muted);">0 học sinh</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-warn" id="editOpenImportBtn">📂 Nhập danh sách</button>
+          <button type="button" class="btn btn-outline" id="editResetPointsBtn">↺ Đặt lại điểm</button>
+          <button type="button" class="btn btn-bad" id="editDeleteAllBtn">🗑️ Xóa tất cả HS</button>
+        </div>
+      </div>
+
+      <div class="edit-student-list" id="editStudentList"></div>
+    </div>
+  </div>
+
+  <!-- Modal Nhập danh sách lớp -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>📂 Nhập danh sách lớp</h2>
+        <button type="button" class="btn btn-outline" id="closeImportBtn">✕</button>
+      </div>
+      <p style="color:var(--muted); font-weight:600;">Copy cột tên học sinh trong Excel hoặc danh sách trong Word rồi dán vào đây (mỗi học sinh 1 dòng):</p>
+      <textarea class="bulk-textarea" id="bulkNamesInput" placeholder="Nguyễn Minh Anh&#10;Trần Gia Huy&#10;Lê Khánh Vy&#10;Phạm Hoàng Nam"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-outline" id="cancelImportBtn">Hủy</button>
+        <button type="button" class="btn btn-ok" id="confirmImportBtn">✓ Nạp vào lớp hiện tại</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "gs_classroom_v2";
+    const SPECIES = ["blue", "orange", "green", "purple"];
+    const POS_SKILLS = [
+      { label: "Phát biểu tốt", delta: 1, icon: "✋" },
+      { label: "Làm bài đầy đủ", delta: 1, icon: "📘" },
+      { label: "Hợp tác nhóm", delta: 1, icon: "🤝" },
+      { label: "Giúp đỡ bạn", delta: 1, icon: "💖" },
+      { label: "Chăm chỉ", delta: 1, icon: "🌟" },
+      { label: "Sáng tạo", delta: 2, icon: "💡" },
+      { label: "Speaking xuất sắc", delta: 2, icon: "🎤" },
+      { label: "Vô địch Mini-game", delta: 3, icon: "🏆" }
+    ];
+    const NEG_SKILLS = [
+      { label: "Thiếu tập trung", delta: -1, icon: "👀" },
+      { label: "Nói chuyện riêng", delta: -1, icon: "💬" },
+      { label: "Quên làm bài", delta: -1, icon: "📝" },
+      { label: "Đi muộn", delta: -1, icon: "⏰" },
+      { label: "Mất trật tự", delta: -1, icon: "🔔" }
+    ];
+
+    const DEFAULT_DATA = {
+      activeClassId: "c_5a1",
+      classes: [
+        {
+          id: "c_5a1",
+          name: "Lớp 5A1",
+          students: [
+            { id: "s1", name: "Minh Anh", species: "orange", points: 2 },
+            { id: "s2", name: "Gia Huy", species: "green", points: 8 },
+            { id: "s3", name: "Khánh Vy", species: "purple", points: 18 },
+            { id: "s4", name: "Hoàng Nam", species: "blue", points: 34 }
+          ]
+        },
+        {
+          id: "c_2a1",
+          name: "Lớp 2A1",
+          students: [
+            { id: "s5", name: "Bảo Ngọc", species: "blue", points: 0 },
+            { id: "s6", name: "Tuấn Kiệt", species: "orange", points: 12 }
+          ]
+        }
+      ]
+    };
+
+    const state = { data: DEFAULT_DATA, sort: "order", activeStudentId: null };
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playSound(kind) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const tone = (freq, start, dur, type = "sine", gainVal = 0.14) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.03);
+      };
+      if (kind === "evolve") {
+        tone(523.25, 0.00, 0.14, "triangle", 0.18);
+        tone(659.25, 0.11, 0.14, "triangle", 0.18);
+        tone(783.99, 0.22, 0.16, "triangle", 0.20);
+        tone(1046.5, 0.34, 0.36, "sine", 0.22);
+      } else if (kind === "pos") {
+        tone(659.25, 0.00, 0.12, "triangle", 0.14);
+        tone(880.00, 0.09, 0.18, "sine", 0.15);
+      } else if (kind === "neg") {
+        tone(311.13, 0.00, 0.14, "sawtooth", 0.09);
+        tone(233.08, 0.11, 0.18, "triangle", 0.11);
+      } else {
+        tone(587.33, 0.00, 0.12, "sine", 0.12);
+      }
+    }
+
+    function showToast(msg, kind = "info") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("toast-evolve", "toast-warn");
+      if (kind === "evolve") t.classList.add("toast-evolve");
+      if (kind === "warn") t.classList.add("toast-warn");
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      const duration = kind === "evolve" ? 3200 : 2300;
+      showToast._timer = setTimeout(() => t.classList.remove("show"), duration);
+      playSound(kind);
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch (_) {}
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && Array.isArray(parsed.classes) && parsed.classes.length) {
+          state.data = parsed;
+        }
+      } catch (_) {}
+    }
+
+    function getActiveClass() {
+      return state.data.classes.find((c) => c.id === state.data.activeClassId) || state.data.classes[0];
+    }
+
+
+    const MONSTER_PALETTE = {
+      blue:   { main: "#2563eb", light: "#93c5fd", dark: "#1e3a8a", cheek: "#ff6b9d", spot: "#60a5fa" },
+      orange: { main: "#f97316", light: "#fdba74", dark: "#9a3412", cheek: "#ff477e", spot: "#fb923c" },
+      green:  { main: "#10b981", light: "#6ee7b7", dark: "#065f46", cheek: "#ff6b9d", spot: "#34d399" },
+      purple: { main: "#8b5cf6", light: "#c4b5fd", dark: "#4c1d95", cheek: "#f472b6", spot: "#a78bfa" }
+    };
+
+    const NEST_BACK_SVG = `<svg class="nest-layer nest-back" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M18,22 L4,8" stroke="#6b4423" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M8,10 Q2,0 14,2 Q18,12 8,10 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+      <path d="M98,20 L114,7" stroke="#6b4423" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M110,9 Q118,-1 105,1 Q101,11 110,9 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+      <path d="M62,15 L72,4" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70,6 Q76,-1 64,1 Q61,8 70,6 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.6"/>
+      <ellipse cx="60" cy="36" rx="44" ry="18" fill="#7c4a1d" stroke="#45250a" stroke-width="3"/>
+      <ellipse cx="60" cy="34" rx="34" ry="12" fill="#4a2b10"/>
+    </svg>`;
+
+    const NEST_FRONT_SVG = `<svg class="nest-layer nest-front" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12,30 Q60,64 108,30 Q106,58 60,62 Q14,58 12,30 Z" fill="#c69039" stroke="#45250a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M18,36 Q60,56 102,36" fill="none" stroke="#854d0e" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M22,44 Q60,62 98,44" fill="none" stroke="#a16207" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M10,32 L28,39" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M110,31 L92,38" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M32,48 Q60,58 88,48" fill="none" stroke="#713f12" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M28,53 Q18,46 16,58 Q26,62 28,53 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/>
+      <path d="M36,55 Q46,49 48,60 Q38,63 36,55 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.8"/>
+    </svg>`;
+
+    function buildMonsterSvgDataUri(species, stageKey) {
+      const p = MONSTER_PALETTE[species] || MONSTER_PALETTE.blue;
+      let bodySvg = "";
+      if (stageKey === "egg" || stageKey === "crack") {
+        const crackLine = stageKey === "crack"
+          ? `<path d="M25,40 L38,50 L50,38 L62,51 L75,40" fill="none" stroke="${p.dark}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+             <path d="M28,42 L38,50 L50,38 L62,51 L72,42" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+          : "";
+        bodySvg = `
+          <ellipse cx="50" cy="54" rx="28" ry="34" fill="${p.light}" stroke="${p.dark}" stroke-width="4"/>
+          <path d="M24,58 Q50,86 76,58 Q73,88 50,89 Q27,88 24,58 Z" fill="${p.main}"/>
+          <circle cx="32" cy="40" r="4" fill="${p.spot}" opacity="0.65"/>
+          <circle cx="67" cy="42" r="5" fill="${p.spot}" opacity="0.65"/>
+          <ellipse cx="36" cy="30" rx="6" ry="10" transform="rotate(-22 36 30)" fill="#ffffff" opacity="0.82"/>
+          ${crackLine}
+          <circle cx="39" cy="60" r="6" fill="#ffffff"/>
+          <circle cx="61" cy="60" r="6" fill="#ffffff"/>
+          <circle cx="40" cy="60" r="3.8" fill="#0f172a"/>
+          <circle cx="60" cy="60" r="3.8" fill="#0f172a"/>
+          <circle cx="41.5" cy="58.3" r="1.5" fill="#ffffff"/>
+          <circle cx="61.5" cy="58.3" r="1.5" fill="#ffffff"/>
+          <circle cx="31" cy="66" r="4.5" fill="${p.cheek}" opacity="0.85"/>
+          <circle cx="69" cy="66" r="4.5" fill="${p.cheek}" opacity="0.85"/>
+          <polygon points="44,68 56,68 50,76" fill="#f59e0b" stroke="#9a3412" stroke-width="1.8" stroke-linejoin="round"/>
+        `;
+      } else if (stageKey === "baby") {
+        // Cute newly-hatched baby chick with little crest, tiny wings, beak & feet
+        bodySvg = `
+          <!-- Little head crest (mào lông tơ) -->
+          <path d="M46,24 Q42,10 50,14 Q56,8 56,23 Z" fill="${p.main}" stroke="${p.dark}" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Tiny feet -->
+          <path d="M36,84 L32,92 M36,84 L38,93 M36,84 L42,91" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M64,84 L58,91 M64,84 L62,93 M64,84 L68,92" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Tiny stubby wings -->
+          <ellipse cx="22" cy="58" rx="9" ry="13" transform="rotate(20 22 58)" fill="${p.light}" stroke="${p.dark}" stroke-width="3"/>
+          <ellipse cx="78" cy="58" rx="9" ry="13" transform="rotate(-20 78 58)" fill="${p.light}" stroke="${p.dark}" stroke-width="3"/>
+          <!-- Plump round bird body -->
+          <ellipse cx="50" cy="56" rx="28" ry="30" fill="${p.main}" stroke="${p.dark}" stroke-width="3.8"/>
+          <ellipse cx="50" cy="68" rx="18" ry="14" fill="${p.light}"/>
+          <!-- Big sparkling eyes -->
+          <circle cx="38" cy="48" r="8.2" fill="#ffffff"/>
+          <circle cx="62" cy="48" r="8.2" fill="#ffffff"/>
+          <circle cx="39.5" cy="48" r="4.5" fill="#0f172a"/>
+          <circle cx="60.5" cy="48" r="4.5" fill="#0f172a"/>
+          <circle cx="41.5" cy="46" r="1.8" fill="#ffffff"/>
+          <circle cx="62.5" cy="46" r="1.8" fill="#ffffff"/>
+          <!-- Rosy cheeks -->
+          <circle cx="29" cy="57" r="5" fill="${p.cheek}" opacity="0.8"/>
+          <circle cx="71" cy="57" r="5" fill="${p.cheek}" opacity="0.8"/>
+          <!-- Cute beak -->
+          <polygon points="43,56 57,56 50,65" fill="#facc15" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+        `;
+      } else if (stageKey === "mature") {
+        // Growing cute bird with sprouting feathered wings & tail
+        bodySvg = `
+          <!-- Tail feathers -->
+          <path d="M50,82 L40,95 L50,89 L60,95 Z" fill="${p.dark}" stroke="${p.dark}" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Crest feathers -->
+          <path d="M44,23 Q38,8 48,13 Q54,4 58,15 Q63,11 58,24 Z" fill="${p.main}" stroke="${p.dark}" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Sprouting wings -->
+          <path d="M23,50 Q4,38 7,62 Q16,69 25,63 Z" fill="${p.light}" stroke="${p.dark}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M77,50 Q96,38 93,62 Q84,69 75,63 Z" fill="${p.light}" stroke="${p.dark}" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Feet -->
+          <path d="M38,83 L34,92 M38,83 L42,92" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M62,83 L58,92 M62,83 L66,92" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- Bird body -->
+          <ellipse cx="50" cy="54" rx="28" ry="30" fill="${p.main}" stroke="${p.dark}" stroke-width="3.8"/>
+          <ellipse cx="50" cy="67" rx="18" ry="14" fill="#fef08a"/>
+          <!-- Eyes -->
+          <circle cx="38" cy="46" r="8.5" fill="#ffffff"/>
+          <circle cx="62" cy="46" r="8.5" fill="#ffffff"/>
+          <circle cx="39.5" cy="46" r="4.6" fill="#0f172a"/>
+          <circle cx="60.5" cy="46" r="4.6" fill="#0f172a"/>
+          <circle cx="41.5" cy="44" r="1.9" fill="#ffffff"/>
+          <circle cx="62.5" cy="44" r="1.9" fill="#ffffff"/>
+          <!-- Cheeks -->
+          <circle cx="29" cy="56" r="5.2" fill="${p.cheek}" opacity="0.8"/>
+          <circle cx="71" cy="56" r="5.2" fill="${p.cheek}" opacity="0.8"/>
+          <!-- Smiling beak -->
+          <polygon points="42,55 58,55 50,65" fill="#facc15" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+        `;
+      } else {
+        const isGrad = stageKey === "grad";
+        if (isGrad) {
+          // Wide, layered, bird-like wings with scalloped primary feathers + graduation cap
+          bodySvg = `
+            <g transform="translate(10,0)">
+              <!-- Tail fan feathers -->
+              <path d="M50,80 L30,97 L41,91 L46,98 L50,91 L54,98 L59,91 L70,97 Z" fill="${p.dark}" stroke="${p.dark}" stroke-width="2" stroke-linejoin="round"/>
+              <!-- Wide majestic layered LEFT wing -->
+              <path d="M27,54 Q6,16 -9,26 Q-12,35 -4,38 Q-12,46 -5,51 Q-10,59 -1,62 Q-4,69 8,69 Q18,68 29,63 Z" fill="${p.main}" stroke="${p.dark}" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M25,55 Q9,28 -2,35 Q-1,43 6,45 Q0,51 6,55 Q12,62 27,60 Z" fill="${p.light}" stroke="${p.dark}" stroke-width="1.8" stroke-linejoin="round" opacity="0.92"/>
+              <path d="M20,42 Q8,36 2,39 M21,49 Q9,45 3,49 M22,56 Q12,55 7,59" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+              <!-- Wide majestic layered RIGHT wing -->
+              <path d="M73,54 Q94,16 109,26 Q112,35 104,38 Q112,46 105,51 Q110,59 101,62 Q104,69 92,69 Q82,68 71,63 Z" fill="${p.main}" stroke="${p.dark}" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M75,55 Q91,28 102,35 Q101,43 94,45 Q100,51 94,55 Q88,62 73,60 Z" fill="${p.light}" stroke="${p.dark}" stroke-width="1.8" stroke-linejoin="round" opacity="0.92"/>
+              <path d="M80,42 Q92,36 98,39 M79,49 Q91,45 97,49 M78,56 Q88,55 93,59" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+              <!-- Feet -->
+              <path d="M38,83 L34,92 M38,83 L42,92" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M62,83 L58,92 M62,83 L66,92" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- Round bird body -->
+              <ellipse cx="50" cy="56" rx="27" ry="29" fill="${p.main}" stroke="${p.dark}" stroke-width="3.8"/>
+              <ellipse cx="50" cy="68" rx="18" ry="14" fill="#fef08a"/>
+              <!-- Sparkling eyes -->
+              <circle cx="38" cy="48" r="8.8" fill="#ffffff"/>
+              <circle cx="62" cy="48" r="8.8" fill="#ffffff"/>
+              <circle cx="39.5" cy="48" r="4.6" fill="#0f172a"/>
+              <circle cx="60.5" cy="48" r="4.6" fill="#0f172a"/>
+              <circle cx="41.5" cy="46" r="2" fill="#ffffff"/>
+              <circle cx="62.5" cy="46" r="2" fill="#ffffff"/>
+              <!-- Rosy cheeks -->
+              <circle cx="29" cy="58" r="5.2" fill="${p.cheek}" opacity="0.82"/>
+              <circle cx="71" cy="58" r="5.2" fill="${p.cheek}" opacity="0.82"/>
+              <!-- Golden beak -->
+              <polygon points="41,56 59,56 50,67" fill="#facc15" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Graduation cap (mũ tốt nghiệp) -->
+              <polygon points="50,2 84,15 50,28 16,15" fill="#0f172a" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M32,21 L32,31 Q50,37 68,31 L68,21" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="50" cy="15" r="3" fill="#facc15"/>
+              <path d="M50,15 Q72,18 76,34" fill="none" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="76" cy="36" r="3.5" fill="#f59e0b"/>
+            </g>
+          `;
+        } else {
+          bodySvg = `
+            <!-- Tail feathers -->
+            <path d="M50,82 L36,96 L46,90 L50,97 L54,90 L64,96 Z" fill="${p.dark}" stroke="${p.dark}" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Large flapping feathered wings -->
+            <path d="M24,52 Q-2,22 4,58 Q10,74 26,66 Z" fill="${p.light}" stroke="${p.dark}" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M18,56 Q6,48 8,58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <path d="M76,52 Q102,22 96,58 Q90,74 74,66 Z" fill="${p.light}" stroke="${p.dark}" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M82,56 Q94,48 92,58" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+            <!-- Feet -->
+            <path d="M38,83 L34,92 M38,83 L42,92" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M62,83 L58,92 M62,83 L66,92" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- Round bird body -->
+            <ellipse cx="50" cy="56" rx="28" ry="29" fill="${p.main}" stroke="${p.dark}" stroke-width="3.8"/>
+            <ellipse cx="50" cy="68" rx="18" ry="14" fill="#fef08a"/>
+            <!-- Sparkling eyes -->
+            <circle cx="38" cy="48" r="8.8" fill="#ffffff"/>
+            <circle cx="62" cy="48" r="8.8" fill="#ffffff"/>
+            <circle cx="39.5" cy="48" r="4.6" fill="#0f172a"/>
+            <circle cx="60.5" cy="48" r="4.6" fill="#0f172a"/>
+            <circle cx="41.5" cy="46" r="2" fill="#ffffff"/>
+            <circle cx="62.5" cy="46" r="2" fill="#ffffff"/>
+            <!-- Rosy cheeks -->
+            <circle cx="29" cy="58" r="5.2" fill="${p.cheek}" opacity="0.82"/>
+            <circle cx="71" cy="58" r="5.2" fill="${p.cheek}" opacity="0.82"/>
+            <!-- Golden beak -->
+            <polygon points="41,56 59,56 50,67" fill="#facc15" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- Crown-like golden crest -->
+            <path d="M40,24 Q34,8 46,14 Q50,2 56,14 Q66,8 60,24 Z" fill="#facc15" stroke="#b45309" stroke-width="2.6" stroke-linejoin="round"/>
+          `;
+        }
+      }
+      const vb = stageKey === "grad" ? "0 0 120 100" : "0 0 100 100";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${bodySvg}</svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getMotionStyle(studentId, stageKey) {
+      const h = hashString(String(studentId || ""));
+      const variants = ["motion-a", "motion-b", "motion-c"];
+      const variant = variants[h % variants.length];
+      const r1 = ((h % 1000) / 1000);
+      const r2 = (((h >>> 10) % 1000) / 1000);
+      const baseDur = stageKey === "crack" ? 1.8 : stageKey === "egg" ? 4.0 : stageKey === "fly-flap" ? 1.15 : 1.75;
+      const spread = stageKey === "crack" ? 0.95 : stageKey === "egg" ? 1.7 : 0.65;
+      const dur = (baseDur + r1 * spread).toFixed(2);
+      const delay = (-r2 * 4.5).toFixed(2);
+      return { variant, style: `--egg-dur:${dur}s; --egg-delay:${delay}s;` };
+    }
+
+    function getStage(points) {
+      if (points >= 40) return { key: "grad",   label: "🎓 Tốt nghiệp", pct: 100, anim: "fly-flap" };
+      if (points >= 30) return { key: "hero",   label: "🦅 Trưởng thành", pct: Math.round(((points - 30) / 10) * 100), anim: "fly-flap" };
+      if (points >= 20) return { key: "mature", label: "🪽 Thành thục", pct: Math.round(((points - 20) / 10) * 100), anim: "bounce" };
+      if (points >= 10) return { key: "baby",   label: "🐾 Đã nở", pct: Math.round(((points - 10) / 10) * 100), anim: "bounce" };
+      if (points >= 5)  return { key: "crack",  label: "🐣 Trứng nứt", pct: Math.round(((points - 5) / 5) * 100), anim: "egg-crack" };
+      return { key: "egg", label: "🥚 Đang ấp", pct: Math.max(0, Math.round((Math.max(0, points) / 5) * 100)), anim: "egg-rise" };
+    }
+
+    function renderClasses() {
+      const wrap = document.getElementById("classList");
+      const active = getActiveClass();
+      wrap.innerHTML = state.data.classes.map((c) => `
+        <div class="class-row">
+          <button type="button" class="class-item ${c.id === active?.id ? "active" : ""}" data-cid="${escapeHtml(c.id)}">
+            <span>${escapeHtml(c.name)}</span>
+            <small>${c.students.length} HS</small>
+          </button>
+          <button type="button" class="edit-class-btn" data-edit-cid="${escapeHtml(c.id)}" title="Chỉnh sửa danh sách ${escapeHtml(c.name)}" aria-label="Chỉnh sửa danh sách ${escapeHtml(c.name)}">✏️</button>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll("[data-cid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.data.activeClassId = btn.dataset.cid;
+          saveData();
+          renderAll();
+        });
+      });
+
+      wrap.querySelectorAll("[data-edit-cid]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openEditClassModal(btn.dataset.editCid);
+        });
+      });
+    }
+
+    function renderStats(cls) {
+      const wrap = document.getElementById("statsPills");
+      const total = cls.students.length;
+      const pts = cls.students.reduce((s, x) => s + Number(x.points || 0), 0);
+      const egg = cls.students.filter((x) => x.points < 5).length;
+      const crack = cls.students.filter((x) => x.points >= 5 && x.points < 10).length;
+      const baby = cls.students.filter((x) => x.points >= 10 && x.points < 20).length;
+      const mature = cls.students.filter((x) => x.points >= 20 && x.points < 30).length;
+      const hero = cls.students.filter((x) => x.points >= 30 && x.points < 40).length;
+      const grad = cls.students.filter((x) => x.points >= 40).length;
+      wrap.innerHTML = `
+        <span class="pill">👥 Sĩ số: ${total}</span>
+        <span class="pill">⭐ Tổng điểm: ${pts}</span>
+        <span class="pill">🥚 Ấp: ${egg}</span>
+        <span class="pill">🐣 Sắp nở: ${crack}</span>
+        <span class="pill">🐾 Đã nở: ${baby}</span>
+        <span class="pill">🪽 Thành thục: ${mature}</span>
+        <span class="pill">🦅 Trưởng thành: ${hero}</span>
+        <span class="pill">🎓 Tốt nghiệp: ${grad}</span>
+      `;
+    }
+
+    function renderRoster() {
+      const cls = getActiveClass();
+      if (!cls) return;
+      renderStats(cls);
+
+      const grid = document.getElementById("rosterGrid");
+      const list = cls.students.slice();
+      if (state.sort === "points-desc") list.sort((a, b) => b.points - a.points);
+      if (state.sort === "name-asc") list.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1; text-align:center; font-weight:700; color:var(--muted);">Lớp chưa có học sinh. Hãy thêm từng em hoặc bấm "Nhập danh sách lớp".</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((s) => {
+        const st = getStage(s.points);
+        const m = getMotionStyle(s.id, st.key);
+        const safeSpecies = SPECIES.includes(s.species) ? s.species : "blue";
+        const imgPath = `assets/monsters/${safeSpecies}_${st.key}.png`;
+        return `
+          <article class="student-card" data-sid="${escapeHtml(s.id)}" data-tier="${st.key}">
+            <div class="card-head">
+              <span class="stage-pill">${st.label}</span>
+            </div>
+            <div class="nest-stage stage-${st.key}">
+              ${NEST_BACK_SVG}
+              <div class="monster-box">
+                <img class="monster-img ${st.anim} ${m.variant}" style="${m.style}" src="${buildMonsterSvgDataUri(safeSpecies, st.key)}" alt="${escapeHtml(s.name)}" />
+              </div>
+              ${NEST_FRONT_SVG}
+            </div>
+            <div class="student-name">${escapeHtml(s.name)}</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%"></div></div>
+            <div class="points-text ${s.points < 0 ? "neg" : ""}">${s.points >= 0 ? "+" : ""}${s.points} điểm</div>
+            <button type="button" class="btn btn-primary" data-skill="${escapeHtml(s.id)}">⭐ Khen thưởng</button>
+            <div class="card-actions">
+              <button type="button" class="btn btn-bad" data-delta="-1" data-id="${escapeHtml(s.id)}">-1</button>
+              <button type="button" class="btn btn-ok" data-delta="1" data-id="${escapeHtml(s.id)}">+1</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-delta]").forEach((btn) => {
+        btn.addEventListener("click", () => applyDelta(btn.dataset.id, Number(btn.dataset.delta), "điểm nhanh"));
+      });
+      grid.querySelectorAll("[data-skill]").forEach((btn) => {
+        btn.addEventListener("click", () => openSkillsModal(btn.dataset.skill));
+      });
+
+    }
+
+    function applyDelta(studentId, delta, reason) {
+      const cls = getActiveClass();
+      const s = cls?.students.find((x) => x.id === studentId);
+      if (!s) return;
+      const before = getStage(s.points).key;
+      s.points += delta;
+      const after = getStage(s.points).key;
+      saveData();
+      renderAll();
+      if (before !== after && delta > 0) {
+        showToast(`🎉 ${s.name} vừa tiến hóa lên ${getStage(s.points).label}!`, "evolve");
+      } else if (delta < 0) {
+        showToast(`${s.name}: ${delta} (${reason})`, "warn");
+      } else {
+        showToast(`${s.name}: +${delta} (${reason})`, "pos");
+      }
+    }
+
+    function openSkillsModal(studentId) {
+      const cls = getActiveClass();
+      const s = cls?.students.find((x) => x.id === studentId);
+      if (!s) return;
+      state.activeStudentId = studentId;
+      document.getElementById("skillsModalTitle").textContent = `⭐ ${s.name} (${s.points} điểm)`;
+      document.getElementById("posSkillsGrid").innerHTML = POS_SKILLS.map((k) =>
+        `<button type="button" class="skill-btn pos" data-d="${k.delta}" data-l="${escapeHtml(k.label)}"><span>${k.icon} ${escapeHtml(k.label)}</span><strong>+${k.delta}</strong></button>`
+      ).join("");
+      document.getElementById("negSkillsGrid").innerHTML = NEG_SKILLS.map((k) =>
+        `<button type="button" class="skill-btn neg" data-d="${k.delta}" data-l="${escapeHtml(k.label)}"><span>${k.icon} ${escapeHtml(k.label)}</span><strong>${k.delta}</strong></button>`
+      ).join("");
+      document.querySelectorAll("#skillsModal .skill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyDelta(state.activeStudentId, Number(btn.dataset.d), btn.dataset.l);
+          document.getElementById("skillsModal").classList.remove("open");
+        });
+      });
+      document.getElementById("skillsModal").classList.add("open");
+    }
+
+    function renderAll() {
+      renderClasses();
+      renderRoster();
+    }
+
+    document.getElementById("addClassForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("newClassInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      const id = "c_" + Date.now().toString(36);
+      state.data.classes.push({ id, name, students: [] });
+      state.data.activeClassId = id;
+      inp.value = "";
+      saveData();
+      renderAll();
+      showToast(`Đã tạo ${name}`);
+    });
+
+    document.getElementById("addStudentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("studentNameInput");
+      const species = document.getElementById("speciesSelect").value;
+      const name = inp.value.trim();
+      if (!name) return;
+      getActiveClass().students.push({ id: "s_" + Date.now().toString(36), name, species, points: 0 });
+      inp.value = "";
+      saveData();
+      renderAll();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderRoster();
+    });
+
+    document.getElementById("resetClassBtn").addEventListener("click", () => {
+      const cls = getActiveClass();
+      if (!cls) return;
+      cls.students = cls.students.map((s) => ({ ...s, points: 0 }));
+      saveData();
+      renderAll();
+      showToast(`Đã đặt lại điểm ${cls.name}`);
+    });
+
+    let importTargetClassId = null;
+
+    function openImportForClass(classId) {
+      importTargetClassId = classId || getActiveClass()?.id || null;
+      const cls = state.data.classes.find((c) => c.id === importTargetClassId);
+      const titleEl = document.querySelector("#importModal .modal-head h2");
+      if (titleEl && cls) titleEl.textContent = `📂 Nhập danh sách — ${cls.name}`;
+      document.getElementById("importModal").classList.add("open");
+    }
+
+    document.getElementById("closeSkillsBtn").addEventListener("click", () => document.getElementById("skillsModal").classList.remove("open"));
+    document.getElementById("createAndImportBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newClassInput");
+      const name = inp.value.trim();
+      if (!name) {
+        inp.focus();
+        showToast("Nhập tên lớp trước khi tạo và nhập danh sách!");
+        return;
+      }
+      const id = "c_" + Date.now().toString(36);
+      state.data.classes.push({ id, name, students: [] });
+      state.data.activeClassId = id;
+      inp.value = "";
+      saveData();
+      renderAll();
+      openImportForClass(id);
+    });
+    document.getElementById("editOpenImportBtn").addEventListener("click", () => {
+      openImportForClass(editingClassId || getActiveClass()?.id);
+    });
+    document.getElementById("closeImportBtn").addEventListener("click", () => document.getElementById("importModal").classList.remove("open"));
+    document.getElementById("cancelImportBtn").addEventListener("click", () => document.getElementById("importModal").classList.remove("open"));
+
+    document.getElementById("confirmImportBtn").addEventListener("click", () => {
+      const raw = document.getElementById("bulkNamesInput").value;
+      const names = raw.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+      if (!names.length) return;
+      const cls = state.data.classes.find((c) => c.id === importTargetClassId) || getActiveClass();
+      if (!cls) return;
+      names.forEach((name, idx) => {
+        cls.students.push({
+          id: "s_" + Date.now().toString(36) + "_" + idx,
+          name,
+          species: SPECIES[idx % SPECIES.length],
+          points: 0
+        });
+      });
+      document.getElementById("bulkNamesInput").value = "";
+      document.getElementById("importModal").classList.remove("open");
+      saveData();
+      renderAll();
+      if (editingClassId === cls.id && document.getElementById("editClassModal").classList.contains("open")) {
+        renderEditStudentList();
+      }
+      showToast(`Đã nạp ${names.length} học sinh vào ${cls.name}`);
+    });
+
+
+    let editingClassId = null;
+
+    function getEditingClass() {
+      return state.data.classes.find((c) => c.id === editingClassId) || null;
+    }
+
+    function openEditClassModal(classId) {
+      editingClassId = classId;
+      const cls = getEditingClass();
+      if (!cls) return;
+      document.getElementById("editClassTitle").textContent = `✏️ Chỉnh sửa — ${cls.name}`;
+      document.getElementById("editClassNameInput").value = cls.name;
+      renderEditStudentList();
+      document.getElementById("editClassModal").classList.add("open");
+    }
+
+    function renderEditStudentList() {
+      const cls = getEditingClass();
+      if (!cls) return;
+      document.getElementById("editStudentCount").textContent = `${cls.students.length} học sinh`;
+      const listEl = document.getElementById("editStudentList");
+      if (!cls.students.length) {
+        listEl.innerHTML = `<div class="edit-empty">Chưa có học sinh nào trong lớp này.</div>`;
+        return;
+      }
+      listEl.innerHTML = cls.students.map((s, idx) => `
+        <div class="edit-student-item">
+          <span class="edit-idx">${idx + 1}.</span>
+          <input type="text" class="edit-name-inline" data-rename-id="${escapeHtml(s.id)}" value="${escapeHtml(s.name)}" aria-label="Tên học sinh" />
+          <span class="edit-pts">${s.points >= 0 ? "+" : ""}${s.points} đ</span>
+          <button type="button" class="btn btn-bad edit-del-one" data-remove-sid="${escapeHtml(s.id)}" title="Xóa học sinh này">Xóa</button>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("[data-rename-id]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const val = inp.value.trim();
+          const st = cls.students.find((x) => x.id === inp.dataset.renameId);
+          if (!st) return;
+          if (!val) {
+            inp.value = st.name;
+            return;
+          }
+          st.name = val;
+          saveData();
+          renderRoster();
+          showToast(`Đã đổi tên thành "${val}"`);
+        });
+      });
+
+      listEl.querySelectorAll("[data-remove-sid]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sid = btn.dataset.removeSid;
+          const st = cls.students.find((x) => x.id === sid);
+          cls.students = cls.students.filter((x) => x.id !== sid);
+          saveData();
+          renderEditStudentList();
+          renderAll();
+          if (st) showToast(`Đã xóa ${st.name}`);
+        });
+      });
+    }
+
+    document.getElementById("closeEditClassBtn").addEventListener("click", () => {
+      document.getElementById("editClassModal").classList.remove("open");
+    });
+
+    document.getElementById("saveClassNameBtn").addEventListener("click", () => {
+      const cls = getEditingClass();
+      if (!cls) return;
+      const nextName = document.getElementById("editClassNameInput").value.trim();
+      if (!nextName) return;
+      cls.name = nextName;
+      document.getElementById("editClassTitle").textContent = `✏️ Chỉnh sửa — ${cls.name}`;
+      saveData();
+      renderAll();
+      showToast(`Đã đổi tên lớp thành "${nextName}"`);
+    });
+
+    document.getElementById("deleteWholeClassBtn").addEventListener("click", () => {
+      const cls = getEditingClass();
+      if (!cls) return;
+      if (state.data.classes.length <= 1) {
+        showToast("Cần giữ lại ít nhất 1 lớp học!");
+        return;
+      }
+      if (!confirm(`Xóa toàn bộ lớp "${cls.name}" (${cls.students.length} học sinh)?`)) return;
+      state.data.classes = state.data.classes.filter((x) => x.id !== cls.id);
+      if (state.data.activeClassId === cls.id) {
+        state.data.activeClassId = state.data.classes[0].id;
+      }
+      document.getElementById("editClassModal").classList.remove("open");
+      saveData();
+      renderAll();
+      showToast(`Đã xóa lớp ${cls.name}`);
+    });
+
+    document.getElementById("editAddStudentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cls = getEditingClass();
+      if (!cls) return;
+      const inp = document.getElementById("editStudentNameInput");
+      const species = document.getElementById("editSpeciesSelect").value;
+      const name = inp.value.trim();
+      if (!name) return;
+      cls.students.push({ id: "s_" + Date.now().toString(36), name, species, points: 0 });
+      inp.value = "";
+      saveData();
+      renderEditStudentList();
+      renderAll();
+      showToast(`Đã thêm ${name}`);
+    });
+
+    document.getElementById("editResetPointsBtn").addEventListener("click", () => {
+      const cls = getEditingClass();
+      if (!cls || !cls.students.length) return;
+      if (!confirm(`Đặt lại điểm tất cả học sinh của ${cls.name} về 0?`)) return;
+      cls.students = cls.students.map((s) => ({ ...s, points: 0 }));
+      saveData();
+      renderEditStudentList();
+      renderAll();
+      showToast(`Đã đặt lại điểm ${cls.name}`);
+    });
+
+    document.getElementById("editDeleteAllBtn").addEventListener("click", () => {
+      const cls = getEditingClass();
+      if (!cls || !cls.students.length) return;
+      if (!confirm(`Xóa TẤT CẢ ${cls.students.length} học sinh trong ${cls.name}?`)) return;
+      cls.students = [];
+      saveData();
+      renderEditStudentList();
+      renderAll();
+      showToast(`Đã xóa toàn bộ học sinh của ${cls.name}`);
+    });
+
+    const colsSelect = document.getElementById("colsSelect");
+    colsSelect.addEventListener("change", (e) => {
+      document.documentElement.style.setProperty("--tv-cols", e.target.value);
+    });
+
+    loadData();
+    renderAll();
+  </script>
+</body>
+</html>

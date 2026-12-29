@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – Quản lý mã kích hoạt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body{font-family:'Quicksand',sans-serif;background:#f8fafc;padding:24px;color:#0f172a}
+    .card{max-width:1000px;margin:0 auto 18px;background:#fff;border:2px solid #cbd5e1;border-radius:20px;padding:22px}
+    input,button{padding:10px 14px;border-radius:10px;font-family:inherit;font-size:1rem}
+    input{border:2px solid #cbd5e1}
+    button{border:none;background:#0f172a;color:#fff;font-weight:800;cursor:pointer}
+    table{width:100%;border-collapse:collapse;margin-top:14px}
+    th,td{border-bottom:1px solid #e2e8f0;padding:10px;text-align:left}
+  </style>
+</head>
+<body>
+  <div class="card" id="guard">Đang kiểm tra quyền Admin...</div>
+  <div class="card" id="adminPanel" style="display:none;">
+    <h1>Quản trị Mã Kích Hoạt Giáo Viên</h1>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <input id="codeText" placeholder="VD: GV-MHOA-2026" />
+      <input id="maxUses" type="number" value="20" style="width:110px;" />
+      <input id="note" placeholder="Ghi chú (VD: Tổ Bộ môn Mỹ Hòa)" />
+      <button id="createBtn">Tạo mã</button>
+    </div>
+    <table>
+      <thead><tr><th>Mã</th><th>Đã dùng</th><th>Trạng thái</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = { /* Dán cấu hình Firebase của bạn */ };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    async function loadCodes() {
+      const snap = await getDocs(collection(db, "activation_codes"));
+      rows.innerHTML = snap.docs.map(d => {
+        const x = d.data();
+        return `<tr>
+          <td><b>${d.id}</b></td>
+          <td>${x.usedCount || 0}/${x.maxUses || 1}</td>
+          <td>${x.active ? "Đang mở" : "Đã khóa"}</td>
+          <td>${x.note || ""}</td>
+          <td><button onclick="window.toggleCode('${d.id}', ${!x.active})">${x.active ? "Khóa" : "Mở"}</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    window.toggleCode = async (id, active) => {
+      await updateDoc(doc(db, "activation_codes", id), { active });
+      loadCodes();
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { location.href = "login.html"; return; }
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (snap.data()?.role !== "admin") { guard.textContent = "Chỉ Admin mới được truy cập trang này."; return; }
+      guard.style.display = "none";
+      adminPanel.style.display = "block";
+      loadCodes();
+    });
+
+    createBtn.onclick = async () => {
+      const code = codeText.value.trim().toUpperCase();
+      if (!code) return;
+      await setDoc(doc(db, "activation_codes", code), {
+        code,
+        roleTarget: "teacher",
+        maxUses: Number(maxUses.value) || 1,
+        usedCount: 0,
+        active: true,
+        note: note.value.trim(),
+        createdBy: auth.currentUser.uid,
+        createdAt: serverTimestamp()
+      });
+      codeText.value = "";
+      loadCodes();
+    };
+  </script>
+</body>
+</html>

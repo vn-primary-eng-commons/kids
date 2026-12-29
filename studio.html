@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Studio — Global Success Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0284c7;
+      --accent: #4f46e5;
+      --success: #059669;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --purple: #7c3aed;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --soft: #f8fafc;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(125deg, var(--primary), var(--accent));
+      color: #fff;
+      padding: 18px 4%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    header h1 { font-size: clamp(1.45rem, 2.5vw, 2.05rem); font-weight: 800; }
+    header p { font-size: 0.96rem; opacity: 0.95; font-weight: 600; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { min-height: 36px; padding: 5px 11px; font-size: 0.85rem; border-radius: 10px; }
+    .btn-light { background: #fff; color: var(--ink); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+
+    main { max-width: 1460px; margin: 20px auto 64px; padding: 0 18px; }
+
+    .banner {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #78350f;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .banner.error { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+    .banner.ok { background: #d1fae5; border-color: #10b981; color: #064e3b; }
+
+    .storage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .storage-meter {
+      flex: 1 1 200px;
+      max-width: 280px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .storage-fill { height: 100%; background: linear-gradient(90deg, var(--success), var(--primary)); width: 0%; }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) { .grid-main { grid-template-columns: 1fr; } }
+
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Template selector */
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .template-grid { grid-template-columns: 1fr; } }
+    .tpl-card {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      background: var(--soft);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: all 0.14s ease;
+    }
+    .tpl-card:hover { border-color: var(--primary); }
+    .tpl-card.active {
+      border-color: var(--accent);
+      background: #eef2ff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.14);
+    }
+    .tpl-icon { font-size: 1.85rem; line-height: 1; }
+    .tpl-card strong { display: block; font-size: 1rem; color: var(--ink); }
+    .tpl-card small { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) { .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 0.88rem; font-weight: 800; margin-bottom: 5px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+    .field { margin-bottom: 12px; }
+
+    /* Media picker box */
+    .media-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .media-row input[type="text"] { flex: 1 1 180px; }
+    .media-preview-img {
+      width: 78px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: none;
+    }
+    .thumb-preview {
+      width: 140px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #e2e8f0;
+      display: none;
+    }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Action toolbar */
+    .sticky-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 2px solid #f1f5f9;
+      margin-top: 8px;
+    }
+
+    /* Question / Vocab cards */
+    .item-list { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
+    .q-card {
+      background: var(--soft);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .q-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .q-card strong { font-size: 0.98rem; color: var(--ink); }
+    .q-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .chip.ok { background: #dcfce7; color: #166534; }
+    .chip.type { background: #ede9fe; color: #6d28d9; }
+    .chip.media { background: #fef3c7; color: #92400e; }
+    .q-actions { display: flex; gap: 5px; flex-wrap: nowrap; flex-shrink: 0; }
+    .q-thumb { max-height: 54px; max-width: 84px; border-radius: 8px; object-fit: cover; margin-top: 6px; display: block; border: 1px solid #cbd5e1; }
+
+    /* Saved custom games */
+    .saved-game {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 16px;
+      border: 2px solid #e2e8f0;
+      background: var(--soft);
+      margin-bottom: 10px;
+    }
+    .saved-thumb {
+      width: 78px;
+      height: 60px;
+      min-width: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid #cbd5e1;
+      background: #e2e8f0;
+      display: none;
+    }
+    .saved-meta { flex: 1; min-width: 0; }
+    .saved-meta strong { display: block; font-size: 0.98rem; }
+    .saved-meta small { display: block; color: var(--muted); font-weight: 700; font-size: 0.82rem; margin-bottom: 6px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 14px;
+      color: var(--muted);
+      font-weight: 700;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Fullscreen Preview Modal */
+    #previewOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+    }
+    #previewOverlay.open { display: block; }
+    #previewOverlay .ov-bar {
+      position: fixed;
+      top: 10px;
+      right: 14px;
+      z-index: 10000;
+      display: flex;
+      gap: 8px;
+    }
+    #previewFrame { width: 100%; height: 100%; border: none; background: #fff; }
+
+    .hidden-input { display: none; }
+    .file-label-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--ink);
+      margin-bottom: 0;
+    }
+    .file-label-btn:hover { border-color: var(--primary); color: var(--primary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🎨 Game Studio — Trình Tạo Mini-Game</h1>
+      <p>Chọn mẫu game • Soạn câu hỏi/thẻ từ vựng kèm Ảnh &amp; Âm thanh • Tự động đưa lên trang chủ</p>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-light" href="index.html">🏠 Trang chủ</a>
+      <a class="btn btn-light" href="classroom.html">🐣 Quản lý lớp học</a>
+      <a class="btn btn-light" href="login.html?tab=login">🔑 Tài khoản</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="statusBanner" class="banner">Đang khởi tạo Game Studio...</div>
+
+    <div class="storage-bar">
+      <span id="lsStatsText">localStorage: đang tính...</span>
+      <div class="storage-meter" title="Mức sử dụng localStorage (~5MB)"><div class="storage-fill" id="lsStatsFill"></div></div>
+      <span id="idbStatsText">Kho Media IndexedDB: đang tính...</span>
+    </div>
+
+    <div class="grid-main">
+      <!-- LEFT: EDITOR -->
+      <div class="stack">
+        <!-- 1. Template & Metadata -->
+        <section class="card">
+          <h2>
+            <span>1. Chọn mẫu game &amp; Thông tin hiển thị</span>
+            <button type="button" class="btn btn-sm btn-outline" id="newGameBtn">+ Game mới</button>
+          </h2>
+
+          <div class="field">
+            <label>Mẫu game (Template)</label>
+            <div class="template-grid" id="templateGrid"></div>
+          </div>
+
+          <div class="field">
+            <label for="gameTitle">Tên game (hiện trên thẻ Mini-Game ở trang chủ)</label>
+            <input id="gameTitle" type="text" placeholder="VD: Ôn Tập Unit 1 — Ai Nhanh Hơn?" />
+          </div>
+
+          <div class="form-grid-3 field">
+            <div>
+              <label for="gradeSelect">Khối lớp</label>
+              <select id="gradeSelect">
+                <option value="1">Lớp 1</option>
+                <option value="2">Lớp 2</option>
+                <option value="3">Lớp 3</option>
+                <option value="4">Lớp 4</option>
+                <option value="5" selected>Lớp 5</option>
+              </select>
+            </div>
+            <div>
+              <label for="unitSelect">Unit (Global Success 5: 1–20)</label>
+              <select id="unitSelect"></select>
+            </div>
+            <div>
+              <label for="categorySelect">Nhóm kỹ năng</label>
+              <select id="categorySelect">
+                <option value="both">Từ vựng &amp; Mẫu câu</option>
+                <option value="vocab">Từ vựng</option>
+                <option value="sentence">Mẫu câu &amp; Ngữ pháp</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2 field">
+            <div>
+              <label for="playersInput">Số người / đội chơi</label>
+              <input id="playersInput" type="text" placeholder="VD: 2 Đội, 4 Đội, Cả lớp" />
+            </div>
+            <div>
+              <label for="descInput">Mô tả ngắn</label>
+              <input id="descInput" type="text" placeholder="VD: Luyện từ vựng & mẫu câu Unit 1" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Ảnh đại diện game (Thumbnail — PNG/JPG/JPEG/GIF/WEBP)</label>
+            <div class="media-row">
+              <img id="thumbPreview" class="thumb-preview" alt="Game Thumbnail Preview" />
+              <input id="thumbPathInput" type="text" placeholder="Dán đường dẫn tương đối (VD: images/games/treasure_hunt/pirate-game-bg.png) hoặc chọn file" />
+              <label class="file-label-btn" for="thumbFileInput">🖼️ Chọn ảnh</label>
+              <input id="thumbFileInput" class="hidden-input" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,image/*" />
+              <button type="button" class="btn btn-sm btn-outline" id="clearThumbBtn">Xóa ảnh</button>
+            </div>
+          </div>
+
+          <div class="media-row" style="background:#eef2ff; border-color:#a5b4fc;">
+            <strong style="font-size:0.9rem; color:#3730a3;">📚 Nạp nhanh từ Unit sách Global Success 5:</strong>
+            <select id="cloneUnitSelect" style="flex:1 1 180px;"></select>
+            <button type="button" class="btn btn-sm btn-accent" id="cloneUnitBtn">Nạp vào Studio</button>
+          </div>
+
+          <div class="sticky-actions">
+            <button type="button" class="btn btn-success" id="saveGameBtn">💾 Lưu game (hiện trên trang chủ)</button>
+            <button type="button" class="btn btn-primary" id="previewGameBtn">▶ Xem thử ngay</button>
+            <button type="button" class="btn btn-warn" id="exportJsonBtn">📤 Xuất JSON</button>
+          </div>
+        </section>
+
+        <!-- 2. Content Editor Tabs -->
+        <section class="card">
+          <h2>2. Soạn nội dung game</h2>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="tab-questions">❓ Câu hỏi (<span id="qCountTab">0</span>)</button>
+            <button type="button" class="tab-btn" data-tab="tab-vocab">🃏 Thẻ từ vựng (<span id="vCountTab">0</span>)</button>
+            <button type="button" class="tab-btn" data-tab="tab-import">📥 Nhập nhanh JSON / Excel</button>
+          </div>
+
+          <!-- TAB: QUESTIONS -->
+          <div class="tab-panel active" id="tab-questions">
+            <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:14px; margin-bottom:16px;">
+              <div class="form-grid-2 field">
+                <div>
+                  <label for="qTypeSelect">Dạng câu hỏi</label>
+                  <select id="qTypeSelect">
+                    <option value="multiple">Trắc nghiệm 4 đáp án</option>
+                    <option value="fill">Điền từ (Fill in blank)</option>
+                    <option value="rearrange">Sắp xếp câu (Rearrange)</option>
+                    <option value="tf">Đúng / Sai (True / False)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="qUnitInput">Ghi chú Unit</label>
+                  <input id="qUnitInput" type="text" placeholder="VD: Unit 1" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="qTextInput">Nội dung câu hỏi</label>
+                <input id="qTextInput" type="text" placeholder="VD: What's your favourite sport?" />
+              </div>
+
+              <!-- Multiple choice fields -->
+              <div id="mcqFields">
+                <div class="form-grid-2 field">
+                  <div><label for="optA">Đáp án A</label><input id="optA" type="text" placeholder="Đáp án A" /></div>
+                  <div><label for="optB">Đáp án B</label><input id="optB" type="text" placeholder="Đáp án B" /></div>
+                  <div><label for="optC">Đáp án C</label><input id="optC" type="text" placeholder="Đáp án C" /></div>
+                  <div><label for="optD">Đáp án D</label><input id="optD" type="text" placeholder="Đáp án D" /></div>
+                </div>
+                <div class="field">
+                  <label for="mcqCorrect">Đáp án đúng</label>
+                  <select id="mcqCorrect">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- True/False fields -->
+              <div id="tfFields" style="display:none;">
+                <div class="field">
+                  <label for="tfCorrect">Đáp án đúng</label>
+                  <select id="tfCorrect">
+                    <option value="A">True (Đúng)</option>
+                    <option value="B">False (Sai)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Fill / Rearrange fields -->
+              <div id="textAnsFields" style="display:none;">
+                <div class="field">
+                  <label for="qAnswerInput" id="qAnswerLabel">Đáp án đúng</label>
+                  <input id="qAnswerInput" type="text" placeholder="VD: table tennis" />
+                </div>
+              </div>
+
+              <!-- Media for question -->
+              <div class="field">
+                <label>Hình ảnh minh họa câu hỏi (tùy chọn)</label>
+                <div class="media-row">
+                  <img id="qImgPreview" class="media-preview-img" alt="Preview" />
+                  <input id="qImgInput" type="text" placeholder="Đường dẫn ảnh hoặc bấm Chọn ảnh" />
+                  <label class="file-label-btn" for="qImgFile">🖼️ Chọn ảnh</label>
+                  <input id="qImgFile" class="hidden-input" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,image/*" />
+                  <button type="button" class="btn btn-sm btn-outline" id="qImgClearBtn">Xóa</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Âm thanh câu hỏi (mp3, wav, ogg, m4a — tùy chọn)</label>
+                <div class="media-row">
+                  <input id="qAudioInput" type="text" placeholder="Đường dẫn audio hoặc bấm Chọn audio" />
+                  <label class="file-label-btn" for="qAudioFile">🔊 Chọn audio</label>
+                  <input id="qAudioFile" class="hidden-input" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" />
+                  <button type="button" class="btn btn-sm btn-success" id="qAudioPlayBtn">▶ Nghe thử</button>
+                  <button type="button" class="btn btn-sm btn-outline" id="qAudioClearBtn">Xóa</button>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-accent" id="addUpdateQBtn">+ Thêm câu hỏi</button>
+                <button type="button" class="btn btn-outline" id="cancelEditQBtn" style="display:none;">Hủy sửa</button>
+              </div>
+            </div>
+
+            <div class="item-list" id="questionList"></div>
+          </div>
+
+          <!-- TAB: VOCABULARY -->
+          <div class="tab-panel" id="tab-vocab">
+            <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:14px; margin-bottom:16px;">
+              <div class="form-grid-2 field">
+                <div><label for="vWordInput">Từ / Cụm từ tiếng Anh</label><input id="vWordInput" type="text" placeholder="VD: dolphin" /></div>
+                <div><label for="vMeaningInput">Nghĩa tiếng Việt</label><input id="vMeaningInput" type="text" placeholder="VD: cá heo" /></div>
+              </div>
+              <div class="field">
+                <label>Hình ảnh thẻ từ vựng (PNG/JPG/JPEG/GIF/WEBP)</label>
+                <div class="media-row">
+                  <img id="vImgPreview" class="media-preview-img" alt="Vocab Preview" />
+                  <input id="vImgInput" type="text" placeholder="Đường dẫn ảnh hoặc bấm Chọn ảnh" />
+                  <label class="file-label-btn" for="vImgFile">🖼️ Chọn ảnh</label>
+                  <input id="vImgFile" class="hidden-input" type="file" accept=".png,.jpg,.jpeg,.gif,.webp,image/*" />
+                  <button type="button" class="btn btn-sm btn-outline" id="vImgClearBtn">Xóa</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Âm thanh phát âm từ vựng (mp3, wav, ogg, m4a)</label>
+                <div class="media-row">
+                  <input id="vAudioInput" type="text" placeholder="Đường dẫn audio hoặc bấm Chọn audio" />
+                  <label class="file-label-btn" for="vAudioFile">🔊 Chọn audio</label>
+                  <input id="vAudioFile" class="hidden-input" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" />
+                  <button type="button" class="btn btn-sm btn-success" id="vAudioPlayBtn">▶ Nghe thử</button>
+                  <button type="button" class="btn btn-sm btn-outline" id="vAudioClearBtn">Xóa</button>
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-purple" id="addUpdateVBtn">+ Thêm thẻ từ vựng</button>
+                <button type="button" class="btn btn-outline" id="cancelEditVBtn" style="display:none;">Hủy sửa</button>
+              </div>
+            </div>
+
+            <div class="item-list" id="vocabList"></div>
+          </div>
+
+          <!-- TAB: IMPORT -->
+          <div class="tab-panel" id="tab-import">
+            <div class="field">
+              <label for="importFileInput">Chọn file (.json, .txt, .csv từ Excel)</label>
+              <input id="importFileInput" type="file" accept=".json,.txt,.csv,.tsv" />
+            </div>
+            <div class="field">
+              <label for="rawImportInput">Hoặc dán trực tiếp (mỗi dòng 1 câu, ngăn cách bằng dấu <code>|</code> hoặc Tab từ Excel):</label>
+              <textarea id="rawImportInput" placeholder="What do you do in the morning? | I brush my teeth. | I go to bed. | I ride a bike. | I cook dinner. | A&#10;TF | Dolphin is a sea animal. | True&#10;FILL | My favourite colour is ___. | pink&#10;REARRANGE | your / What's / colour / favourite / ? | What's your favourite colour ?"></textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="parseAppendBtn">+ Nhập &amp; Thêm vào danh sách</button>
+              <button type="button" class="btn btn-warn" id="parseReplaceBtn">↻ Nhập &amp; Thay thế danh sách</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: SAVED GAMES LIST -->
+      <aside class="stack">
+        <section class="card">
+          <h2>
+            <span>3. Game đã lưu (<span id="savedCount">0</span>)</span>
+          </h2>
+          <p style="font-size:0.86rem; color:var(--muted); font-weight:600; margin-bottom:12px;">
+            Mọi game lưu ở đây tự động xuất hiện trong mục <strong>Kho Mini-Game</strong> ở trang chủ <code>index.html</code>.
+          </p>
+          <div id="savedGamesList"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Fullscreen Preview Overlay -->
+  <div id="previewOverlay">
+    <div class="ov-bar">
+      <button type="button" class="btn btn-primary" id="closePreviewBtn">← Quay lại Game Studio</button>
+    </div>
+    <iframe id="previewFrame" src="about:blank" allowfullscreen></iframe>
+  </div>
+
+  <!-- Load Unit bank so teacher can clone any Grade 5 Unit 1–20 directly -->
+  <script src="js/data/game-registry.js"></script>
+  <script src="js/data/grade5/unit1.js"></script>
+  <script src="js/data/grade5/unit2.js"></script>
+  <script src="js/data/grade5/unit3.js"></script>
+  <script src="js/data/grade5/unit4.js"></script>
+  <script src="js/data/grade5/unit5.js"></script>
+  <script src="js/data/grade5/unit6.js"></script>
+  <script src="js/data/grade5/unit7.js"></script>
+  <script src="js/data/grade5/unit8.js"></script>
+  <script src="js/data/grade5/unit9.js"></script>
+  <script src="js/data/grade5/unit10.js"></script>
+  <script src="js/data/grade5/unit11.js"></script>
+  <script src="js/data/grade5/unit12.js"></script>
+  <script src="js/data/grade5/unit13.js"></script>
+  <script src="js/data/grade5/unit14.js"></script>
+  <script src="js/data/grade5/unit15.js"></script>
+  <script src="js/data/grade5/unit16.js"></script>
+  <script src="js/data/grade5/unit17.js"></script>
+  <script src="js/data/grade5/unit18.js"></script>
+  <script src="js/data/grade5/unit19.js"></script>
+  <script src="js/data/grade5/unit20.js"></script>
+  <script src="js/core/game-bridge.js"></script>
+
+  <script>
+    const state = {
+      editingGameId: null,
+      template: "race-game",
+      thumbnail: "",
+      questions: [],
+      vocabulary: [],
+      editingQIndex: -1,
+      editingVIndex: -1,
+      previewAudio: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(v) {
+      return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function setBanner(msg, type = "") {
+      const el = $("statusBanner");
+      el.className = `banner ${type}`.trim();
+      el.textContent = msg;
+    }
+
+    function formatBytes(bytes) {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      return `${(bytes / 1024).toFixed(1)} KB`;
+    }
+
+    async function refreshStorageStats() {
+      const ls = GameBridge.getLocalStorageUsage();
+      const pct = Math.min(100, Math.round((ls.bytes / ls.limitBytes) * 100));
+      $("lsStatsText").textContent = `localStorage: ${formatBytes(ls.bytes)} / 5 MB (${pct}%)`;
+      const fill = $("lsStatsFill");
+      fill.style.width = `${pct}%`;
+      fill.style.background = pct > 80 ? "#dc2626" : "linear-gradient(90deg, #059669, #0284c7)";
+
+      const idb = await GameBridge.getMediaStorageStats();
+      $("idbStatsText").textContent = `Kho Media IndexedDB: ${idb.count} file (${formatBytes(idb.totalBytes)})`;
+    }
+
+    function playPreviewAudioRef(ref) {
+      if (!ref) { setBanner("Chưa có file/đường dẫn âm thanh để nghe thử.", "error"); return; }
+      if (state.previewAudio) { try { state.previewAudio.pause(); } catch (_) {} state.previewAudio = null; }
+      GameBridge.resolveMediaUrl(ref, false).then((url) => {
+        if (!url) { setBanner("Không tìm thấy file âm thanh.", "error"); return; }
+        state.previewAudio = new Audio(url);
+        state.previewAudio.play().catch(() => setBanner("Không phát được file âm thanh này (kiểm tra định dạng hoặc đường dẫn).", "error"));
+      });
+    }
+
+    function showImgPreview(imgEl, ref) {
+      if (!ref) { imgEl.style.display = "none"; imgEl.removeAttribute("src"); return; }
+      GameBridge.resolveMediaUrl(ref, false).then((url) => {
+        if (url) { imgEl.src = url; imgEl.style.display = "block"; }
+        else { imgEl.style.display = "none"; }
+      });
+    }
+
+    /* ================== INIT SELECTS & TEMPLATES ================== */
+
+    function renderTemplates() {
+      const wrap = $("templateGrid");
+      wrap.innerHTML = GameBridge.GAME_TEMPLATES.map((tpl) => `
+        <button type="button" class="tpl-card ${state.template === tpl.id ? "active" : ""}" data-tpl="${tpl.id}">
+          <span class="tpl-icon">${tpl.icon}</span>
+          <span>
+            <strong>${escapeHtml(tpl.shortTitle)}</strong>
+            <small>${escapeHtml(tpl.players)} • ${escapeHtml(tpl.skillLabel)}</small>
+          </span>
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll("[data-tpl]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.template = btn.dataset.tpl;
+          renderTemplates();
+          const meta = GameBridge.getTemplateMeta(state.template);
+          if (!$("playersInput").value.trim()) $("playersInput").value = meta.players;
+          $("categorySelect").value = meta.category;
+        });
+      });
+    }
+
+    function populateUnitSelects() {
+      const unitSel = $("unitSelect");
+      const cloneSel = $("cloneUnitSelect");
+      const opts = [];
+      for (let i = 1; i <= 20; i++) {
+        const raw = window.UNIT_CONTENT_BANK?.[`5_${i}`];
+        const title = raw ? raw.title : `Unit ${i}`;
+        opts.push(`<option value="${i}">${escapeHtml(title)}</option>`);
+      }
+      unitSel.innerHTML = opts.join("");
+      cloneSel.innerHTML = opts.join("");
+    }
+
+    /* ================== QUESTION FORM ================== */
+
+    function syncQTypeUI() {
+      const t = $("qTypeSelect").value;
+      $("mcqFields").style.display = t === "multiple" ? "block" : "none";
+      $("tfFields").style.display = t === "tf" ? "block" : "none";
+      $("textAnsFields").style.display = (t === "fill" || t === "rearrange") ? "block" : "none";
+      $("qAnswerLabel").textContent = t === "rearrange"
+        ? "Câu hoàn chỉnh đúng (ngăn cách bằng dấu cách)"
+        : "Từ / Cụm từ đáp án đúng";
+      $("qAnswerInput").placeholder = t === "rearrange"
+        ? "VD: What's your favourite colour ?"
+        : "VD: table tennis";
+    }
+
+    function resetQuestionForm() {
+      state.editingQIndex = -1;
+      $("qTypeSelect").value = "multiple";
+      $("qTextInput").value = "";
+      $("optA").value = ""; $("optB").value = ""; $("optC").value = ""; $("optD").value = "";
+      $("mcqCorrect").value = "A";
+      $("tfCorrect").value = "A";
+      $("qAnswerInput").value = "";
+      $("qImgInput").value = "";
+      $("qAudioInput").value = "";
+      showImgPreview($("qImgPreview"), "");
+      $("addUpdateQBtn").textContent = "+ Thêm câu hỏi";
+      $("cancelEditQBtn").style.display = "none";
+      syncQTypeUI();
+    }
+
+    function readQuestionFromForm() {
+      const type = $("qTypeSelect").value;
+      const text = $("qTextInput").value.trim();
+      if (!text) { setBanner("Vui lòng nhập nội dung câu hỏi.", "error"); return null; }
+
+      const base = {
+        id: state.editingQIndex >= 0 ? state.questions[state.editingQIndex].id : `q_${Date.now().toString(36)}`,
+        type,
+        text,
+        image: $("qImgInput").value.trim(),
+        audio: $("qAudioInput").value.trim(),
+        unit: $("qUnitInput").value.trim() || `Unit ${$("unitSelect").value}`
+      };
+
+      if (type === "multiple") {
+        const options = [$("optA").value.trim(), $("optB").value.trim(), $("optC").value.trim(), $("optD").value.trim()].filter(Boolean);
+        if (options.length < 2) { setBanner("Câu trắc nghiệm cần ít nhất 2 đáp án.", "error"); return null; }
+        base.options = options;
+        base.correct = $("mcqCorrect").value;
+        const idx = ["A", "B", "C", "D"].indexOf(base.correct);
+        base.answer = options[idx] || options[0];
+      } else if (type === "tf") {
+        base.options = ["True", "False"];
+        base.correct = $("tfCorrect").value;
+        base.answer = base.correct === "A" ? "True" : "False";
+      } else {
+        const ans = $("qAnswerInput").value.trim();
+        if (!ans) { setBanner("Vui lòng nhập đáp án đúng.", "error"); return null; }
+        base.answer = ans;
+        base.correct = ans;
+        base.options = type === "rearrange" ? ans.split(/\s+/) : [];
+      }
+      return GameBridge.normalizeQuestion(base, state.questions.length, base.unit);
+    }
+
+    function renderQuestions() {
+      $("qCountTab").textContent = String(state.questions.length);
+      const wrap = $("questionList");
+      if (!state.questions.length) {
+        wrap.innerHTML = `<div class="empty-state">Chưa có câu hỏi nào. Hãy thêm ở biểu mẫu trên hoặc dùng tab "Nhập nhanh".</div>`;
+        return;
+      }
+      const typeLabels = { multiple: "Trắc nghiệm", fill: "Điền từ", rearrange: "Sắp xếp câu", tf: "Đúng/Sai", mistake: "Sửa lỗi" };
+      wrap.innerHTML = state.questions.map((q, idx) => `
+        <article class="q-card">
+          <div class="q-card-top">
+            <div>
+              <strong>Câu ${idx + 1}: ${escapeHtml(q.text)}</strong>
+              <div class="q-badges">
+                <span class="chip type">${typeLabels[q.type] || q.type}</span>
+                ${q.type === "multiple" || q.type === "tf"
+                  ? (q.options || []).map((o, i) => {
+                      const lt = String.fromCharCode(65 + i);
+                      return `<span class="chip ${lt === q.correct ? "ok" : ""}">${lt}. ${escapeHtml(o)}${lt === q.correct ? " ✓" : ""}</span>`;
+                    }).join("")
+                  : `<span class="chip ok">Đáp án: ${escapeHtml(q.answer)}</span>`}
+                ${q.image ? `<span class="chip media">🖼️ Có ảnh</span>` : ""}
+                ${q.audio ? `<span class="chip media">🔊 Có audio</span>` : ""}
+              </div>
+              ${q.image ? `<img class="q-thumb" data-lazy-img="${escapeHtml(q.image)}" alt="" style="display:none;" />` : ""}
+            </div>
+            <div class="q-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-q-up="${idx}" title="Lên">↑</button>
+              <button type="button" class="btn btn-sm btn-outline" data-q-dn="${idx}" title="Xuống">↓</button>
+              <button type="button" class="btn btn-sm btn-primary" data-q-ed="${idx}" title="Sửa">Sửa</button>
+              <button type="button" class="btn btn-sm btn-danger" data-q-del="${idx}" title="Xóa">✕</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      wrap.querySelectorAll("img[data-lazy-img]").forEach((img) => {
+        showImgPreview(img, img.dataset.lazyImg);
+      });
+      wrap.querySelectorAll("[data-q-up]").forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.qUp);
+        if (i > 0) { [state.questions[i - 1], state.questions[i]] = [state.questions[i], state.questions[i - 1]]; renderQuestions(); }
+      });
+      wrap.querySelectorAll("[data-q-dn]").forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.qDn);
+        if (i < state.questions.length - 1) { [state.questions[i], state.questions[i + 1]] = [state.questions[i + 1], state.questions[i]]; renderQuestions(); }
+      });
+      wrap.querySelectorAll("[data-q-del]").forEach((b) => b.onclick = () => {
+        state.questions.splice(Number(b.dataset.qDel), 1);
+        renderQuestions();
+      });
+      wrap.querySelectorAll("[data-q-ed]").forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.qEd);
+        const q = state.questions[i];
+        state.editingQIndex = i;
+        $("qTypeSelect").value = q.type === "mistake" ? "fill" : q.type;
+        syncQTypeUI();
+        $("qTextInput").value = q.text;
+        $("qUnitInput").value = q.unit || "";
+        $("qImgInput").value = q.image || "";
+        $("qAudioInput").value = q.audio || "";
+        showImgPreview($("qImgPreview"), q.image || "");
+        if (q.type === "multiple") {
+          $("optA").value = q.options[0] || "";
+          $("optB").value = q.options[1] || "";
+          $("optC").value = q.options[2] || "";
+          $("optD").value = q.options[3] || "";
+          $("mcqCorrect").value = q.correct || "A";
+        } else if (q.type === "tf") {
+          $("tfCorrect").value = q.correct || "A";
+        } else {
+          $("qAnswerInput").value = q.answer || "";
+        }
+        $("addUpdateQBtn").textContent = "✓ Cập nhật câu hỏi";
+        $("cancelEditQBtn").style.display = "inline-flex";
+        $("qTextInput").focus();
+      });
+    }
+
+    /* ================== VOCABULARY FORM ================== */
+
+    function resetVocabForm() {
+      state.editingVIndex = -1;
+      $("vWordInput").value = "";
+      $("vMeaningInput").value = "";
+      $("vImgInput").value = "";
+      $("vAudioInput").value = "";
+      showImgPreview($("vImgPreview"), "");
+      $("addUpdateVBtn").textContent = "+ Thêm thẻ từ vựng";
+      $("cancelEditVBtn").style.display = "none";
+    }
+
+    function renderVocab() {
+      $("vCountTab").textContent = String(state.vocabulary.length);
+      const wrap = $("vocabList");
+      if (!state.vocabulary.length) {
+        wrap.innerHTML = `<div class="empty-state">Chưa có thẻ từ vựng nào. (Dành cho Memory Match và câu hỏi tự động.)</div>`;
+        return;
+      }
+      wrap.innerHTML = state.vocabulary.map((v, idx) => `
+        <article class="q-card">
+          <div class="q-card-top">
+            <div>
+              <strong>${idx + 1}. ${escapeHtml(v.word)} — <span style="color:#0284c7">${escapeHtml(v.meaning)}</span></strong>
+              <div class="q-badges">
+                ${v.image ? `<span class="chip media">🖼️ Có ảnh</span>` : ""}
+                ${v.audio ? `<span class="chip media">🔊 Có audio</span>` : ""}
+              </div>
+              ${v.image ? `<img class="q-thumb" data-lazy-img="${escapeHtml(v.image)}" alt="" style="display:none;" />` : ""}
+            </div>
+            <div class="q-actions">
+              <button type="button" class="btn btn-sm btn-outline" data-v-up="${idx}">↑</button>
+              <button type="button" class="btn btn-sm btn-outline" data-v-dn="${idx}">↓</button>
+              <button type="button" class="btn btn-sm btn-primary" data-v-ed="${idx}">Sửa</button>
+              <button type="button" class="btn btn-sm btn-danger" data-v-del="${idx}">✕</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      wrap.querySelectorAll("img[data-lazy-img]").forEach((img) => showImgPreview(img, img.dataset.lazyImg));
+      wrap.querySelectorAll("[data-v-up]").forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.vUp);
+        if (i > 0) { [state.vocabulary[i - 1], state.vocabulary[i]] = [state.vocabulary[i], state.vocabulary[i - 1]]; renderVocab(); }
+      });
+      wrap.querySelectorAll("[data-v-dn]").forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.vDn);
+        if (i < state.vocabulary.length - 1) { [state.vocabulary[i], state.vocabulary[i + 1]] = [state.vocabulary[i + 1], state.vocabulary[i]]; renderVocab(); }
+      });
+      wrap.querySelectorAll("[data-v-del]").forEach((b) => b.onclick = () => {
+        state.vocabulary.splice(Number(b.dataset.vDel), 1);
+        renderVocab();
+      });
+      wrap.querySelectorAll("[data-v-ed]").forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.vEd);
+        const v = state.vocabulary[i];
+        state.editingVIndex = i;
+        $("vWordInput").value = v.word;
+        $("vMeaningInput").value = v.meaning || "";
+        $("vImgInput").value = v.image || "";
+        $("vAudioInput").value = v.audio || "";
+        showImgPreview($("vImgPreview"), v.image || "");
+        $("addUpdateVBtn").textContent = "✓ Cập nhật thẻ";
+        $("cancelEditVBtn").style.display = "inline-flex";
+      });
+    }
+
+    /* ================== IMPORT PARSER ================== */
+
+    function parseBulkText(rawText) {
+      const text = String(rawText || "").trim();
+      if (!text) return { questions: [], vocabulary: [] };
+
+      if (text.startsWith("{") || text.startsWith("[")) {
+        const json = JSON.parse(text);
+        if (Array.isArray(json)) {
+          return {
+            questions: json.map((q, i) => GameBridge.normalizeQuestion(q, i, `Unit ${$("unitSelect").value}`)).filter(Boolean),
+            vocabulary: []
+          };
+        }
+        return {
+          questions: (json.questions || []).map((q, i) => GameBridge.normalizeQuestion(q, i, json.unit ? `Unit ${json.unit}` : "")).filter(Boolean),
+          vocabulary: (json.vocabulary || []).map((v) => GameBridge.normalizeVocabulary(v, json.unit ? `Unit ${json.unit}` : "")).filter(Boolean)
+        };
+      }
+
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const questions = [];
+      const unitLabel = `Unit ${$("unitSelect").value}`;
+
+      lines.forEach((line, idx) => {
+        const sep = line.includes("|") ? "|" : (line.includes("\t") ? "\t" : ",");
+        const parts = line.split(sep).map((p) => p.trim());
+        if (parts.length < 3) return;
+        const head = parts[0].toUpperCase();
+        if (head === "TF") {
+          questions.push(GameBridge.normalizeQuestion({ type: "tf", text: parts[1], correct: parts[2] }, idx, unitLabel));
+        } else if (head === "FILL") {
+          questions.push(GameBridge.normalizeQuestion({ type: "fill", text: parts[1], answer: parts[2] }, idx, unitLabel));
+        } else if (head === "REARRANGE") {
+          questions.push(GameBridge.normalizeQuestion({ type: "rearrange", text: parts[1], answer: parts[2] }, idx, unitLabel));
+        } else {
+          questions.push(GameBridge.normalizeQuestion({
+            type: "multiple",
+            text: parts[0],
+            options: parts.slice(1, -1),
+            correct: parts[parts.length - 1]
+          }, idx, unitLabel));
+        }
+      });
+
+      return { questions: questions.filter(Boolean), vocabulary: [] };
+    }
+
+    /* ================== BUILD / SAVE / EXPORT / PREVIEW ================== */
+
+    function buildCurrentRecord() {
+      const tpl = GameBridge.getTemplateMeta(state.template);
+      const grade = Number($("gradeSelect").value);
+      const unit = Number($("unitSelect").value);
+      return {
+        id: state.editingGameId || `cg_${Date.now().toString(36)}`,
+        title: $("gameTitle").value.trim() || `${tpl.shortTitle} — Lớp ${grade} Unit ${unit}`,
+        template: state.template,
+        grade,
+        unit,
+        category: $("categorySelect").value,
+        players: $("playersInput").value.trim() || tpl.players,
+        skillLabel: tpl.skillLabel,
+        description: $("descInput").value.trim(),
+        thumbnail: state.thumbnail || $("thumbPathInput").value.trim(),
+        icon: tpl.icon,
+        questions: state.questions.slice(),
+        vocabulary: state.vocabulary.slice()
+      };
+    }
+
+    function downloadJson(record) {
+      const blob = new Blob([JSON.stringify(record, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(record.title || "game").replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 40)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function openPreview(record) {
+      const tpl = GameBridge.getTemplateMeta(record.template);
+      GameBridge.setActivePayload({
+        ...record,
+        source: "custom",
+        unitTitle: record.title
+      });
+      const url = GameBridge.buildGameUrl(tpl.file, { title: record.title, preview: 1 });
+      $("previewFrame").src = url;
+      $("previewOverlay").classList.add("open");
+    }
+
+    function closePreview() {
+      try { $("previewFrame")?.contentWindow?.postMessage({ type: "GS_GAME_EXIT" }, "*"); } catch (_) {}
+      try { window.speechSynthesis?.cancel(); } catch (_) {}
+      $("previewFrame").src = "about:blank";
+      $("previewOverlay").classList.remove("open");
+    }
+
+    function renderSavedGames() {
+      const list = GameBridge.getCustomGames();
+      $("savedCount").textContent = String(list.length);
+      const wrap = $("savedGamesList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-state">Chưa có game tự tạo nào. Tạo game đầu tiên ở cột bên trái rồi bấm "Lưu game"!</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list.map((g) => {
+        const tpl = GameBridge.getTemplateMeta(g.template);
+        return `
+          <div class="saved-game">
+            ${g.thumbnail ? `<img class="saved-thumb" data-saved-thumb="${escapeHtml(g.thumbnail)}" alt="" />` : ""}
+            <div class="saved-meta">
+              <strong>${escapeHtml(g.icon)} ${escapeHtml(g.title)}</strong>
+              <small>${escapeHtml(tpl.shortTitle)} • Lớp ${g.grade} • Unit ${g.unit} • ${(g.questions || []).length} câu • ${(g.vocabulary || []).length} thẻ</small>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" data-sg-edit="${escapeHtml(g.id)}">Sửa</button>
+                <button type="button" class="btn btn-sm btn-success" data-sg-play="${escapeHtml(g.id)}">▶ Chơi thử</button>
+                <button type="button" class="btn btn-sm btn-outline" data-sg-json="${escapeHtml(g.id)}">JSON</button>
+                <button type="button" class="btn btn-sm btn-danger" data-sg-del="${escapeHtml(g.id)}">Xóa</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("img[data-saved-thumb]").forEach((img) => {
+        showImgPreview(img, img.dataset.savedThumb);
+      });
+
+      wrap.querySelectorAll("[data-sg-edit]").forEach((b) => b.onclick = () => {
+        const g = list.find((x) => x.id === b.dataset.sgEdit);
+        if (!g) return;
+        state.editingGameId = g.id;
+        state.template = g.template;
+        state.thumbnail = g.thumbnail || "";
+        state.questions = (g.questions || []).slice();
+        state.vocabulary = (g.vocabulary || []).slice();
+        $("gameTitle").value = g.title;
+        $("gradeSelect").value = String(g.grade || 5);
+        $("unitSelect").value = String(g.unit || 1);
+        $("categorySelect").value = g.category || "both";
+        $("playersInput").value = g.players || "";
+        $("descInput").value = g.description || "";
+        $("thumbPathInput").value = g.thumbnail || "";
+        showImgPreview($("thumbPreview"), state.thumbnail);
+        renderTemplates();
+        renderQuestions();
+        renderVocab();
+        setBanner(`Đang chỉnh sửa game "${g.title}".`, "ok");
+      });
+
+      wrap.querySelectorAll("[data-sg-play]").forEach((b) => b.onclick = () => {
+        const g = list.find((x) => x.id === b.dataset.sgPlay);
+        if (g) openPreview(g);
+      });
+
+      wrap.querySelectorAll("[data-sg-json]").forEach((b) => b.onclick = () => {
+        const g = list.find((x) => x.id === b.dataset.sgJson);
+        if (g) downloadJson(g);
+      });
+
+      wrap.querySelectorAll("[data-sg-del]").forEach((b) => b.onclick = async () => {
+        GameBridge.deleteCustomGame(b.dataset.sgDel);
+        renderSavedGames();
+        await refreshStorageStats();
+        setBanner("Đã xóa game khỏi Kho Mini-Game.", "");
+      });
+    }
+
+    function bindUpload(fileInputId, targetInputId, previewImgId, kind, onSaved) {
+      $(fileInputId).addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const res = await GameBridge.saveMediaFile(file, { kind, name: file.name });
+          $(targetInputId).value = res.ref;
+          if (previewImgId) showImgPreview($(previewImgId), res.ref);
+          if (onSaved) onSaved(res.ref);
+          await refreshStorageStats();
+          setBanner(`Đã lưu ${kind === "audio" ? "âm thanh" : "ảnh"} "${file.name}" (${formatBytes(res.size)}) vào ${res.storage === "indexeddb" ? "IndexedDB (không tốn localStorage)" : "Data URL"}.`, "ok");
+        } catch (err) {
+          setBanner(err?.message || "Lỗi lưu file media.", "error");
+        }
+        e.target.value = "";
+      });
+    }
+
+    function resetWholeGame() {
+      state.editingGameId = null;
+      state.thumbnail = "";
+      state.questions = [];
+      state.vocabulary = [];
+      $("gameTitle").value = "";
+      $("descInput").value = "";
+      $("thumbPathInput").value = "";
+      showImgPreview($("thumbPreview"), "");
+      resetQuestionForm();
+      resetVocabForm();
+      renderQuestions();
+      renderVocab();
+      setBanner("Đã tạo bản nháp game mới.", "");
+    }
+
+    function bindEvents() {
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          $(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      $("qTypeSelect").addEventListener("change", syncQTypeUI);
+      $("newGameBtn").addEventListener("click", resetWholeGame);
+
+      // Media uploads (IndexedDB)
+      bindUpload("thumbFileInput", "thumbPathInput", "thumbPreview", "image", (ref) => { state.thumbnail = ref; });
+      $("thumbPathInput").addEventListener("input", () => {
+        state.thumbnail = $("thumbPathInput").value.trim();
+        showImgPreview($("thumbPreview"), state.thumbnail);
+      });
+      $("clearThumbBtn").addEventListener("click", () => {
+        state.thumbnail = ""; $("thumbPathInput").value = ""; showImgPreview($("thumbPreview"), "");
+      });
+
+      bindUpload("qImgFile", "qImgInput", "qImgPreview", "image");
+      $("qImgInput").addEventListener("input", () => showImgPreview($("qImgPreview"), $("qImgInput").value.trim()));
+      $("qImgClearBtn").addEventListener("click", () => { $("qImgInput").value = ""; showImgPreview($("qImgPreview"), ""); });
+
+      bindUpload("qAudioFile", "qAudioInput", null, "audio");
+      $("qAudioPlayBtn").addEventListener("click", () => playPreviewAudioRef($("qAudioInput").value.trim()));
+      $("qAudioClearBtn").addEventListener("click", () => { $("qAudioInput").value = ""; });
+
+      bindUpload("vImgFile", "vImgInput", "vImgPreview", "image");
+      $("vImgInput").addEventListener("input", () => showImgPreview($("vImgPreview"), $("vImgInput").value.trim()));
+      $("vImgClearBtn").addEventListener("click", () => { $("vImgInput").value = ""; showImgPreview($("vImgPreview"), ""); });
+
+      bindUpload("vAudioFile", "vAudioInput", null, "audio");
+      $("vAudioPlayBtn").addEventListener("click", () => playPreviewAudioRef($("vAudioInput").value.trim()));
+      $("vAudioClearBtn").addEventListener("click", () => { $("vAudioInput").value = ""; });
+
+      // Clone from existing Grade 5 Unit
+      $("cloneUnitBtn").addEventListener("click", () => {
+        const u = Number($("cloneUnitSelect").value);
+        const unitData = GameBridge.getUnitData(5, u);
+        if (!unitData) { setBanner("Không tìm thấy dữ liệu Unit này.", "error"); return; }
+        $("unitSelect").value = String(u);
+        $("gameTitle").value = $("gameTitle").value.trim() || `Mini-Game — ${unitData.unitTitle}`;
+        state.questions = unitData.questions.slice();
+        state.vocabulary = unitData.vocabulary.slice();
+        renderQuestions();
+        renderVocab();
+        setBanner(`Đã nạp ${state.questions.length} câu hỏi & ${state.vocabulary.length} từ vựng từ ${unitData.unitTitle}!`, "ok");
+      });
+
+      // Add/Update question
+      $("addUpdateQBtn").addEventListener("click", () => {
+        const q = readQuestionFromForm();
+        if (!q) return;
+        if (state.editingQIndex >= 0) state.questions[state.editingQIndex] = q;
+        else state.questions.push(q);
+        resetQuestionForm();
+        renderQuestions();
+      });
+      $("cancelEditQBtn").addEventListener("click", resetQuestionForm);
+
+      // Add/Update vocab
+      $("addUpdateVBtn").addEventListener("click", () => {
+        const word = $("vWordInput").value.trim();
+        if (!word) { setBanner("Vui lòng nhập từ tiếng Anh.", "error"); return; }
+        const v = GameBridge.normalizeVocabulary({
+          word,
+          meaning: $("vMeaningInput").value.trim(),
+          image: $("vImgInput").value.trim(),
+          audio: $("vAudioInput").value.trim()
+        }, `Unit ${$("unitSelect").value}`);
+        if (state.editingVIndex >= 0) state.vocabulary[state.editingVIndex] = v;
+        else state.vocabulary.push(v);
+        resetVocabForm();
+        renderVocab();
+      });
+      $("cancelEditVBtn").addEventListener("click", resetVocabForm);
+
+      // Import
+      $("importFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        $("rawImportInput").value = await file.text();
+        setBanner(`Đã đọc file ${file.name}. Bấm "Nhập & Thêm" hoặc "Nhập & Thay thế".`, "ok");
+        e.target.value = "";
+      });
+      const doImport = (replace) => {
+        try {
+          const parsed = parseBulkText($("rawImportInput").value);
+          if (!parsed.questions.length && !parsed.vocabulary.length) {
+            setBanner("Không tìm thấy dữ liệu hợp lệ để nhập.", "error");
+            return;
+          }
+          if (replace) {
+            state.questions = parsed.questions;
+            if (parsed.vocabulary.length) state.vocabulary = parsed.vocabulary;
+          } else {
+            state.questions.push(...parsed.questions);
+            if (parsed.vocabulary.length) state.vocabulary.push(...parsed.vocabulary);
+          }
+          renderQuestions();
+          renderVocab();
+          setBanner(`Đã nhập ${parsed.questions.length} câu hỏi & ${parsed.vocabulary.length} thẻ từ vựng!`, "ok");
+        } catch (err) {
+          setBanner(`Lỗi định dạng JSON/CSV: ${err?.message || "kiểm tra lại nội dung"}`, "error");
+        }
+      };
+      $("parseAppendBtn").addEventListener("click", () => doImport(false));
+      $("parseReplaceBtn").addEventListener("click", () => doImport(true));
+
+      // Main Actions
+      $("saveGameBtn").addEventListener("click", async () => {
+        if (!state.questions.length && !state.vocabulary.length) {
+          setBanner("Cần ít nhất 1 câu hỏi hoặc 1 thẻ từ vựng trước khi lưu.", "error");
+          return;
+        }
+        try {
+          const record = buildCurrentRecord();
+          const saved = GameBridge.saveCustomGame(record);
+          state.editingGameId = saved.id;
+          renderSavedGames();
+          await refreshStorageStats();
+
+          if (typeof window.__studioPublishFirestore === "function") {
+            try {
+              await window.__studioPublishFirestore(saved);
+              setBanner(`✅ Đã lưu game "${saved.title}" lên Trang chủ (index.html) & đồng bộ Firestore!`, "ok");
+              return;
+            } catch (_) {}
+          }
+          setBanner(`✅ Đã lưu game "${saved.title}"! Game sẽ tự động hiển thị trong Kho Mini-Game ở trang chủ.`, "ok");
+        } catch (err) {
+          setBanner(`Lỗi lưu game (có thể localStorage đầy): ${err?.message || ""}`, "error");
+        }
+      });
+
+      $("exportJsonBtn").addEventListener("click", () => {
+        downloadJson(buildCurrentRecord());
+        setBanner("Đã xuất file JSON!", "ok");
+      });
+
+      $("previewGameBtn").addEventListener("click", () => {
+        if (!state.questions.length && !state.vocabulary.length) {
+          setBanner("Hãy thêm ít nhất 1 câu hỏi hoặc nạp 1 Unit trước khi xem thử.", "error");
+          return;
+        }
+        openPreview(buildCurrentRecord());
+      });
+
+      $("closePreviewBtn").addEventListener("click", closePreview);
+      window.addEventListener("message", (e) => {
+        if (e?.data?.type === "GS_CLOSE_OVERLAY") closePreview();
+      });
+    }
+
+    function init() {
+      populateUnitSelects();
+      renderTemplates();
+      syncQTypeUI();
+      renderQuestions();
+      renderVocab();
+      renderSavedGames();
+      bindEvents();
+      refreshStorageStats();
+
+      // Seed quick sample so first-time preview works immediately
+      const u1 = GameBridge.getUnitData(5, 1);
+      if (u1) {
+        $("gameTitle").value = "Unit 1 — All about me! (Bản mẫu)";
+        state.questions = u1.questions.slice(0, 4);
+        state.vocabulary = u1.vocabulary.slice(0, 6);
+        renderQuestions();
+        renderVocab();
+      }
+
+      if (location.protocol === "file:") {
+        setBanner("Đang mở qua file:// — vẫn soạn & lưu cục bộ được; nên chạy qua http://127.0.0.1:8765 để dùng đầy đủ IndexedDB & Firebase.", "");
+      } else {
+        setBanner("Sẵn sàng tạo game! Mọi game lưu sẽ hiển thị tự động trong Kho Mini-Game ở trang chủ.", "ok");
+      }
+    }
+
+    init();
+  </script>
+
+  <script type="module">
+    if (location.protocol !== "file:") {
+      try {
+        const { watchAuthUI, db } = await import("./js/core/firebase-auth.js");
+        const { collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+        watchAuthUI(({ user, role }) => {
+          if (user && (role === "teacher" || role === "admin")) {
+            window.__studioPublishFirestore = async (record) => {
+              await addDoc(collection(db, "game_sets"), {
+                ...record,
+                ownerUid: user.uid,
+                createdAt: serverTimestamp()
+              });
+            };
+          }
+        });
+      } catch (_) {}
+    }
+  </script>
+</body>
+</html>

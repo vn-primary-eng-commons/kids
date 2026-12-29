@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ocean Bingo – Săn Từ Vựng Đại Dương</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --border: rgba(186, 230, 253, 0.58);
+      --ink: #0f172a;
+      --ink-light: #f0f9ff;
+      --ok: #15803d;
+      --bad: #dc2626;
+      --shadow: 0 12px 30px rgba(2, 13, 36, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-light);
+      background: #021c34;
+    }
+
+    #oceanCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #burstLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .air-drop {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, rgba(186, 230, 253, 0.72) 60%, rgba(56, 189, 248, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transform: translate(-50%, -50%);
+      animation: airPop var(--dur, 680ms) cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+
+    @keyframes airPop {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.45); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -70px))) scale(1.15); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      padding: clamp(5px, 0.75vh, 10px) clamp(10px, 1.3vw, 20px);
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      gap: clamp(5px, 0.7vh, 9px);
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: rgba(4, 29, 58, 0.56);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 5px 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .title-area { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: radial-gradient(circle at 30% 30%, #bae6fd, #0284c7 70%, #0369a1);
+      border: 1.5px solid rgba(255,255,255,0.78);
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+    .title-area h1 { margin: 0; font-size: clamp(16px, 1.55vw, 22px); font-weight: 900; line-height: 1.05; }
+    .title-area p {
+      margin: 1px 0 0; font-size: clamp(10.5px, 0.9vw, 12.5px); color: #bae6fd; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw;
+    }
+
+    .top-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .team-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .team-pill {
+      padding: 3px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 900;
+      border: 1.5px solid rgba(186, 230, 253, 0.5); background: rgba(2, 20, 42, 0.45);
+      color: #e0f2fe; cursor: pointer;
+    }
+    .team-pill.active { background: #38bdf8; color: #082f49; border-color: #fff; }
+    .team-pill.winner { background: #22c55e; color: #052e16; border-color: #dcfce7; }
+
+    .menu-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff; font-weight: 900; font-size: 13px;
+      padding: 6px 12px; border-radius: 11px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .menu-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .caller-strip {
+      background: rgba(4, 29, 58, 0.58);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 13px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(195px, 1.3fr) 1fr auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .caller-now { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .caller-badge {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03; font-weight: 900; font-size: 12px;
+      padding: 4px 10px; border-radius: 10px; flex-shrink: 0;
+    }
+    .caller-text-wrap { min-width: 0; }
+    .caller-prompt {
+      font-size: clamp(18px, 2vw, 28px); font-weight: 900; color: #fff;
+      line-height: 1.06; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .caller-sub {
+      font-size: clamp(11px, 0.92vw, 13px); color: #bae6fd; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .caller-history {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 2px 0;
+      scrollbar-width: thin;
+    }
+    .hist-chip {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(186,230,253,0.45);
+      color: #f0f9ff; border-radius: 9px; padding: 2px 8px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .hist-chip.latest { background: #fef08a; color: #451a03; border-color: #fff; }
+
+    .caller-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .btn {
+      border: none; border-radius: 11px; padding: 8px 12px;
+      font-size: clamp(12px, 1vw, 14.5px); font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn-amber { background: linear-gradient(135deg, #fbbf24, #ea580c); color: #fff; }
+    .btn-auto { background: linear-gradient(135deg, #10b981, #0d9488); color: #fff; }
+    .btn-auto.running { background: linear-gradient(135deg, #f43f5e, #e11d48); animation: pulseAuto 1.1s infinite alternate; }
+    .btn-sky { background: #e2e8f0; color: #0f172a; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+
+    @keyframes pulseAuto {
+      from { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      to { box-shadow: 0 0 0 7px rgba(244, 63, 94, 0); }
+    }
+
+    .board-stage {
+      min-height: 0;
+      height: 100%;
+      background: rgba(224, 242, 254, 0.08);
+      backdrop-filter: blur(2px);
+      border: 1.5px solid rgba(186, 230, 253, 0.36);
+      border-radius: 24px;
+      padding: clamp(6px, 0.9vh, 12px) clamp(10px, 1.2vw, 16px);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: clamp(5px, 0.7vh, 9px);
+      overflow: hidden;
+    }
+
+    .status-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: clamp(11.5px, 0.95vw, 14px); font-weight: 800; color: #e0f2fe;
+      padding: 0 2px; min-height: 0;
+    }
+    .status-pill {
+      background: rgba(3, 25, 52, 0.56); border: 1px solid rgba(186,230,253,0.42);
+      border-radius: 10px; padding: 2px 11px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .status-pill.win { background: rgba(21, 128, 61, 0.85); color: #dcfce7; }
+    .status-pill.bad { background: rgba(185, 28, 28, 0.85); color: #fee2e2; }
+
+    .bingo-grid {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: grid;
+      gap: clamp(6px, 0.85vw, 12px);
+    }
+
+    .bubble-cell {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      border-radius: clamp(14px, 1.8vw, 24px);
+      border: 2px solid rgba(255, 255, 255, 0.68);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.58) 0%, rgba(186, 230, 253, 0.22) 34%, rgba(2, 132, 199, 0.26) 76%, rgba(3, 105, 161, 0.44) 100%);
+      backdrop-filter: blur(3px);
+      box-shadow:
+        inset 0 -6px 14px rgba(2, 132, 199, 0.35),
+        inset 0 4px 10px rgba(255, 255, 255, 0.55),
+        0 8px 18px rgba(2, 13, 36, 0.28);
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(2, 24, 52, 0.82);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 8px;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.2s ease;
+    }
+
+    .bubble-cell::before {
+      content: "";
+      position: absolute;
+      top: 8%;
+      left: 12%;
+      width: 34%;
+      height: 16%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.05));
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+
+    .bubble-cell:hover:not(.free) { transform: translateY(-2px) scale(1.015); border-color: #ffffff; }
+
+    .bingo-grid[data-grid-size="3"] .cell-word { font-size: clamp(20px, 2.7vw, 38px); line-height: 1.08; }
+    .bingo-grid[data-grid-size="3"] .cell-sub  { font-size: clamp(12px, 1.15vw, 17px); }
+    .bingo-grid[data-grid-size="4"] .cell-word { font-size: clamp(16px, 2.05vw, 29px); line-height: 1.08; }
+    .bingo-grid[data-grid-size="4"] .cell-sub  { font-size: clamp(10.5px, 0.92vw, 14px); }
+    .bingo-grid[data-grid-size="5"] .cell-word { font-size: clamp(13px, 1.52vw, 22px); line-height: 1.06; }
+    .bingo-grid[data-grid-size="5"] .cell-sub  { font-size: clamp(9.5px, 0.78vw, 12px); }
+
+    .cell-word { word-break: break-word; }
+    .cell-sub { font-weight: 700; color: #e0f2fe; margin-top: 2px; }
+
+    .bubble-cell.marked {
+      background: radial-gradient(circle at 24% 20%, rgba(220, 252, 231, 0.85) 0%, rgba(34, 197, 94, 0.52) 55%, rgba(21, 128, 61, 0.78) 100%);
+      border-color: #bbf7d0;
+    }
+    .bubble-cell.free {
+      background: radial-gradient(circle at 24% 20%, rgba(254, 249, 195, 0.92) 0%, rgba(245, 158, 11, 0.65) 58%, rgba(234, 88, 12, 0.82) 100%);
+      border-color: #fef08a;
+      cursor: default;
+    }
+    .bubble-cell.win-line {
+      animation: winGlow 0.75s ease-in-out infinite alternate;
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.85), 0 0 22px rgba(250, 204, 21, 0.6);
+    }
+    .bubble-cell.wrong-shake {
+      animation: errShake 0.34s ease;
+      background: radial-gradient(circle at 30% 25%, rgba(254, 202, 202, 0.85), rgba(220, 38, 38, 0.78));
+      border-color: #fecaca;
+    }
+
+    @keyframes winGlow { from { transform: scale(1); } to { transform: scale(1.035); } }
+    @keyframes errShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Drawer Menu */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60; display: none;
+      background: rgba(2, 13, 36, 0.56); backdrop-filter: blur(4px);
+    }
+    .drawer-backdrop.open { display: flex; justify-content: flex-end; }
+    .drawer {
+      width: min(375px, 92vw); height: 100%;
+      background: #082f49; border-left: 2px solid var(--border);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; }
+    .drawer-head h2 { margin: 0; font-size: 19px; font-weight: 900; }
+    .drawer-section {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(186,230,253,0.28);
+      border-radius: 15px; padding: 11px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .drawer-label { font-size: 11.5px; font-weight: 800; color: #7dd3fc; text-transform: uppercase; }
+    .seg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .seg-row.four { grid-template-columns: repeat(4, 1fr); }
+    .seg-btn {
+      border: 1.5px solid rgba(186,230,253,0.4); background: rgba(15,23,42,0.45);
+      color: #e0f2fe; border-radius: 10px; padding: 7px 6px; font-weight: 800; cursor: pointer;
+    }
+    .seg-btn.active { background: #38bdf8; color: #082f49; border-color: #fff; }
+    .drawer-action {
+      width: 100%; border: none; border-radius: 11px; padding: 10px 13px;
+      font-weight: 900; font-size: 14px; cursor: pointer; text-align: left;
+      background: rgba(255,255,255,0.14); color: #fff;
+    }
+    .drawer-action:hover { background: rgba(255,255,255,0.24); }
+    .drawer-select {
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      border: 1.5px solid rgba(186,230,253,0.45); background: rgba(2, 20, 42, 0.7);
+      color: #fff; font-weight: 800; font-size: 13.5px;
+    }
+
+    .library-list { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
+    .lib-item {
+      background: rgba(2, 20, 42, 0.52); border: 1px solid rgba(186,230,253,0.3);
+      border-radius: 10px; padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .lib-info { min-width: 0; cursor: pointer; flex: 1; }
+    .lib-title { font-size: 13px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lib-meta { font-size: 11px; color: #7dd3fc; font-weight: 700; }
+    .lib-del { border: none; background: rgba(239,68,68,0.25); color: #fecaca; border-radius: 7px; padding: 4px 7px; font-weight: 800; cursor: pointer; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(2, 13, 36, 0.72); backdrop-filter: blur(5px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: min(760px, 96vw); max-height: 90dvh; overflow: auto;
+      background: #f8fafc; color: #0f172a; border-radius: 22px; padding: 20px 24px;
+    }
+    .modal-card h2 { margin: 0 0 6px; font-size: 21px; }
+    .modal-card p { margin: 0 0 10px; color: #475569; font-size: 13.5px; }
+    .ai-prompt-box {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px;
+    }
+    .ai-prompt-box input {
+      padding: 10px 12px; border: 2px solid #0284c7; border-radius: 12px;
+      font-size: 14px; font-weight: 700; color: #0f172a; background: #fff;
+    }
+    .ai-status {
+      font-size: 12.5px; font-weight: 700; color: #0369a1; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .ai-key-link { font-size: 12px; color: #0284c7; background: none; border: none; text-decoration: underline; cursor: pointer; font-weight: 800; padding: 0; }
+    .modal-card textarea {
+      width: 100%; min-height: 190px; border: 2px solid #cbd5e1; border-radius: 13px;
+      padding: 11px; font-family: "Be Vietnam Pro", monospace; font-size: 14.5px; resize: vertical;
+    }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Form hỏi tên game, Khối lớp, Unit khi lưu */
+    .save-meta-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 10px; margin-top: 12px;
+      background: #e0f2fe; border: 1.5px solid #7dd3fc; border-radius: 14px; padding: 12px;
+    }
+    .field-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .field-wrap label { font-size: 12px; font-weight: 900; color: #0369a1; }
+    .field-wrap input, .field-wrap select {
+      padding: 8px 10px; border: 2px solid #0284c7; border-radius: 10px;
+      font-size: 14px; font-weight: 800; color: #0f172a; background: #fff;
+    }
+
+    /* Overlay BINGO */
+    .end-overlay {
+      position: fixed; inset: 0; z-index: 55; display: none; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at top, rgba(14, 165, 233, 0.55), rgba(3, 37, 76, 0.88));
+    }
+    .end-overlay.open { display: flex; }
+    .end-card {
+      width: min(580px, 95vw); background: rgba(240, 249, 255, 0.96); color: #0f172a;
+      border: 4px solid #38bdf8; border-radius: 26px; padding: 24px 28px; text-align: center;
+    }
+    .cup-title { font-family: "Cinzel", Georgia, serif; font-size: clamp(32px, 4.2vw, 52px); font-weight: 900; color: #0369a1; margin: 4px 0; }
+    .end-stats { font-size: clamp(18px, 2vw, 23px); font-weight: 900; margin: 8px 0 16px; }
+
+    /* In phiếu: 2 phiếu / 1 trang A4 */
+    #printArea { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; }
+      #oceanCanvas, #burstLayer, .app, .drawer-backdrop, .modal-backdrop, .end-overlay { display: none !important; }
+      #printArea { display: block !important; width: 100%; }
+      .print-page {
+        width: 100%; height: 278mm; display: grid; grid-template-rows: 1fr 1fr; gap: 6mm;
+        page-break-after: always;
+      }
+      .print-page:last-child { page-break-after: auto; }
+      .print-sheet {
+        border: 2px solid #000; border-radius: 8px; padding: 8px 10px;
+        display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      }
+      .print-head {
+        display: flex; justify-content: space-between; align-items: baseline;
+        border-bottom: 1.5px solid #000; padding-bottom: 4px; margin-bottom: 6px;
+      }
+      .print-head h2 { margin: 0; font-size: 13.5px; }
+      .print-meta { font-size: 11px; font-weight: 700; }
+      .print-grid {
+        flex: 1; display: grid; gap: 0;
+        border-top: 1.5px solid #000; border-left: 1.5px solid #000;
+      }
+      .print-cell {
+        border-right: 1.5px solid #000; border-bottom: 1.5px solid #000;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; padding: 2px; font-weight: 900; font-size: 13.5px; color: #000;
+      }
+      .print-cell.free { background: #e5e7eb; font-size: 14px; }
+      .print-cell small { font-size: 9.5px; font-weight: 600; margin-top: 1px; }
+    }
+
+    @media (max-width: 820px) {
+      html, body { overflow-y: auto; height: auto; min-height: 100dvh; }
+      .app { height: auto; max-height: none; min-height: 100dvh; display: flex; flex-direction: column; overflow: visible; }
+      .caller-strip { grid-template-columns: 1fr; }
+      .save-meta-grid { grid-template-columns: 1fr; }
+      .title-area p { max-width: 56vw; }
+      .bingo-grid { aspect-ratio: 1 / 1; height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="oceanCanvas"></canvas>
+  <div id="burstLayer"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="title-area">
+        <div class="logo">🐠</div>
+        <div>
+          <h1 id="appTitle">Ocean Bingo</h1>
+          <p id="topicSubtitle">Grade 5 • Unit 1 • Global Success</p>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <div class="team-pills" id="teamPills"></div>
+        <button class="menu-btn" id="btnMenu">☰ Menu</button>
+      </div>
+    </header>
+
+    <section class="caller-strip" aria-label="Caller Board">
+      <div class="caller-now">
+        <span class="caller-badge" id="callerCount">0 / 0</span>
+        <div class="caller-text-wrap">
+          <div class="caller-prompt" id="callerPrompt">?</div>
+          <div class="caller-sub" id="callerSub"></div>
+        </div>
+      </div>
+      <div class="caller-history" id="historyList" title="Lịch sử từ đã gọi"></div>
+      <div class="caller-actions">
+        <button class="btn btn-amber" id="btnCallNext">📣 Gọi từ</button>
+        <button class="btn btn-auto" id="btnAutoCall">⏱️ Tự động (3s)</button>
+        <button class="btn btn-sky" id="btnReplayAudio" disabled title="Nghe lại">🔊</button>
+      </div>
+    </section>
+
+    <main class="board-stage">
+      <div class="status-line">
+        <span class="status-pill" id="statusPill">Bấm "Gọi từ" hoặc "Tự động" để bắt đầu!</span>
+        <span class="status-pill" id="gridBadge">3×3 • FREE</span>
+      </div>
+      <div class="bingo-grid" id="bingoGrid" data-grid-size="3"></div>
+    </main>
+  </div>
+
+  <!-- Menu trượt -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>⚙️ Menu Bingo</h2>
+        <button class="menu-btn" id="btnCloseMenu">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Kho game của tổ / giáo viên</span>
+        <div style="display:flex;gap:6px;">
+          <select class="drawer-select" id="filterGrade">
+            <option value="all">Tất cả Khối</option>
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3">Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5">Lớp 5</option>
+          </select>
+          <select class="drawer-select" id="filterUnit">
+            <option value="all">Tất cả Unit</option>
+          </select>
+        </div>
+        <div class="library-list" id="libraryList"></div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Kích thước bảng</span>
+        <div class="seg-row">
+          <button class="seg-btn active" data-size="3">3×3</button>
+          <button class="seg-btn" data-size="4">4×4</button>
+          <button class="seg-btn" data-size="5">5×5</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Số đội chơi</span>
+        <div class="seg-row four">
+          <button class="seg-btn active" data-teams="1">1P</button>
+          <button class="seg-btn" data-teams="2">2P</button>
+          <button class="seg-btn" data-teams="3">3P</button>
+          <button class="seg-btn" data-teams="4">4P</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Chế độ gọi từ</span>
+        <div class="seg-row">
+          <button class="seg-btn active" data-caller="en">EN</button>
+          <button class="seg-btn" data-caller="vi">VI</button>
+          <button class="seg-btn" data-caller="audio">🔊</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Nhịp gọi tự động (giây / từ)</span>
+        <select class="drawer-select" id="autoIntervalSelect">
+          <option value="auto">Tự động theo bảng (3×3: 3s, 4×4: 4s, 5×5: 6s)</option>
+          <option value="3">3 giây / từ</option>
+          <option value="4">4 giây / từ</option>
+          <option value="5">5 giây / từ</option>
+          <option value="6">6 giây / từ (khuyến nghị 5×5)</option>
+          <option value="8">8 giây / từ</option>
+        </select>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Soạn &amp; In phiếu</span>
+        <button class="drawer-action" id="btnOpenStudio">🤖 Tạo game mới bằng AI / Nhập từ</button>
+        <button class="drawer-action" id="btnShuffleBoard">🔀 Xáo lại bảng đội hiện tại</button>
+        <button class="drawer-action" id="btnNewGame">🔄 Bắt đầu ván mới</button>
+        <button class="drawer-action" id="btnOpenPrint">🖨️ In phiếu (2 phiếu / 1 trang A4)</button>
+        <button class="drawer-action" id="btnToggleLang">🌐 Ngôn ngữ: VI / EN</button>
+        <button class="drawer-action" id="btnFullScreen">⛶ Toàn màn hình (Full Screen)</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Studio: Prompt AI thật (Gemini API) + Lưu vào Kho (Tên game, Khối, Unit) -->
+  <div class="modal-backdrop" id="studioModal">
+    <div class="modal-card">
+      <h2>🤖 Tạo &amp; Lưu Game Bingo vào Kho</h2>
+      <p>Gõ prompt (VD: <em>"Viết cho tôi 40 từ về trái cây"</em> hoặc <em>"25 từ về nghề nghiệp"</em>) rồi bấm <strong>AI Viết từ</strong>. Sau đó đặt tên game, chọn Khối lớp &amp; Unit để lưu vào kho.</p>
+
+      <div class="ai-prompt-box">
+        <input id="aiPromptInput" type="text" placeholder='VD: Viết cho tôi 40 từ về trái cây' />
+        <button class="btn btn-primary" id="btnGenerateAI">✨ AI Viết từ</button>
+      </div>
+
+      <div class="ai-status">
+        <span id="aiStatusText">Sẵn sàng tạo từ vựng (dùng Gemini API nếu có key, hoặc kho mẫu nội bộ).</span>
+        <button type="button" class="ai-key-link" id="btnSetApiKey">🔑 Cài Gemini API Key</button>
+      </div>
+
+      <textarea id="studioTextarea" placeholder="word | nghĩa tiếng Việt | /ipa/"></textarea>
+
+      <div class="save-meta-grid" style="grid-template-columns: 1.4fr 0.9fr 0.8fr 1.1fr;">
+        <div class="field-wrap">
+          <label for="gameTitleInput">Tên trò chơi (giáo viên tự đặt)</label>
+          <input id="gameTitleInput" type="text" placeholder="VD: Nghề nghiệp quanh em" />
+        </div>
+        <div class="field-wrap">
+          <label for="gradeSelect">Lưu vào Khối Lớp</label>
+          <select id="gradeSelect">
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3">Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5" selected>Lớp 5</option>
+          </select>
+        </div>
+        <div class="field-wrap">
+          <label for="unitSelect">Lưu vào Unit</label>
+          <select id="unitSelect"></select>
+        </div>
+        <div class="field-wrap">
+          <label for="seriesSelect">Bộ sách</label>
+          <select id="seriesSelect">
+            <option value="Global Success" selected>Global Success</option>
+            <option value="Family and Friends">Family and Friends</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-sky" id="btnStudioReset">Mặc định</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sky" id="btnStudioClose">Đóng</button>
+          <button class="btn btn-green" id="btnStudioSave">💾 Lưu vào Kho &amp; Chơi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal In phiếu (2 phiếu / trang A4) -->
+  <div class="modal-backdrop" id="printModal">
+    <div class="modal-card" style="max-width:480px;">
+      <h2>🖨️ In phiếu Bingo (2 phiếu / 1 trang A4)</h2>
+      <p>Tự động ghép 2 phiếu mỗi trang A4 để tiết kiệm giấy cho giáo viên:</p>
+      <div style="display:flex;gap:12px;align-items:center;margin:14px 0;">
+        <label for="printCount" style="font-weight:800;">Số phiếu:</label>
+        <input id="printCount" type="number" min="2" max="50" step="2" value="4" style="width:90px;padding:8px;font-size:18px;font-weight:900;border:2px solid #cbd5e1;border-radius:10px;" />
+        <label style="font-weight:700;display:flex;align-items:center;gap:6px;">
+          <input id="printWithMeaning" type="checkbox" checked /> Kèm nghĩa VI
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-sky" id="btnPrintClose">Đóng</button>
+        <button class="btn btn-primary" id="btnDoPrint">🖨️ In ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay BINGO -->
+  <div class="end-overlay" id="endOverlay">
+    <div class="end-card">
+      <div style="font-size:52px;">🫧🏆</div>
+      <div class="cup-title">BINGO!</div>
+      <div class="end-stats" id="endStats"></div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sky" id="btnContinuePlay">Tiếp tục chơi</button>
+        <button class="btn btn-green" id="btnPlayAgain">🔄 Ván mới</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const LIBRARY_KEY = "ocean_bingo_library_v1";
+      const API_KEY_STORAGE = "ocean_bingo_gemini_key_v1";
+
+      const I18N = {
+        vi: {
+          title: "Ocean Bingo",
+          callNext: "📣 Gọi từ",
+          ready: 'Bấm "Gọi từ" hoặc "Tự động" để bắt đầu!',
+          hit: (w) => `🫧 Đã chạm đúng bong bóng "${w}"!`,
+          wrong: (w) => `❌ "${w}" chưa được gọi!`,
+          allCalled: "Đã gọi hết danh mục từ!",
+          audioPrompt: "🔊 Hãy lắng nghe!",
+          audioSub: "Bấm loa để nghe lại",
+          team: "Đội",
+          bingoWin: (t) => `${t} đã đạt BINGO!`,
+          continue: "Tiếp tục chơi",
+          newGame: "🔄 Ván mới"
+        },
+        en: {
+          title: "Ocean Bingo",
+          callNext: "📣 Call Word",
+          ready: 'Press "Call Word" or "Auto" to start!',
+          hit: (w) => `🫧 Popped "${w}"!`,
+          wrong: (w) => `❌ "${w}" hasn't been called yet!`,
+          allCalled: "All words have been called!",
+          audioPrompt: "🔊 Listen!",
+          audioSub: "Tap speaker to replay",
+          team: "Team",
+          bingoWin: (t) => `${t} got BINGO!`,
+          continue: "Keep Playing",
+          newGame: "🔄 New Game"
+        }
+      };
+
+      const TOPIC_BANKS = {
+        fruit: [
+          ["apple", "táo"], ["banana", "chuối"], ["orange", "cam"], ["mango", "xoài"], ["grape", "nho"],
+          ["watermelon", "dưa hấu"], ["pineapple", "dứa"], ["strawberry", "dâu tây"], ["lemon", "chanh vàng"], ["lime", "chanh xanh"],
+          ["peach", "đào"], ["pear", "lê"], ["cherry", "anh đào"], ["plum", "mận"], ["kiwi", "kiwi"],
+          ["coconut", "dừa"], ["papaya", "đu đủ"], ["guava", "ổi"], ["avocado", "bơ"], ["fig", "sung"],
+          ["pomegranate", "lựu"], ["blueberry", "việt quất"], ["raspberry", "mâm xôi"], ["apricot", "mơ"], ["dragonfruit", "thanh long"],
+          ["lychee", "vải"], ["rambutan", "chôm chôm"], ["persimmon", "hồng"], ["melon", "dưa lưới"], ["passionfruit", "chanh dây"],
+          ["tangerine", "quýt"], ["grapefruit", "bưởi"], ["starfruit", "khế"], ["jackfruit", "mít"], ["durian", "sầu riêng"],
+          ["cranberry", "nam việt quất"], ["blackberry", "dâu đen"], ["cantaloupe", "dưa gang"], ["mulberry", "dâu tằm"], ["pomelo", "bưởi da xanh"]
+        ],
+        job: [
+          ["teacher", "giáo viên"], ["doctor", "bác sĩ"], ["nurse", "y tá"], ["engineer", "kỹ sư"], ["farmer", "nông dân"],
+          ["pilot", "phi công"], ["chef", "đầu bếp"], ["police officer", "cảnh sát"], ["firefighter", "lính cứu hỏa"], ["singer", "ca sĩ"],
+          ["artist", "họa sĩ"], ["architect", "kiến trúc sư"], ["driver", "tài xế"], ["dentist", "nha sĩ"], ["lawyer", "luật sư"],
+          ["baker", "thợ làm bánh"], ["tailor", "thợ may"], ["mechanic", "thợ cơ khí"], ["scientist", "nhà khoa học"], ["writer", "nhà văn"]
+        ],
+        animal: [
+          ["dog", "chó"], ["cat", "mèo"], ["bird", "chim"], ["fish", "cá"], ["elephant", "voi"],
+          ["tiger", "hổ"], ["lion", "sư tử"], ["bear", "gấu"], ["monkey", "khỉ"], ["rabbit", "thỏ"],
+          ["horse", "ngựa"], ["cow", "bò"], ["pig", "heo"], ["sheep", "cừu"], ["duck", "vịt"],
+          ["chicken", "gà"], ["deer", "nai"], ["fox", "cáo"], ["wolf", "sói"], ["zebra", "ngựa vằn"]
+        ],
+        ocean: [
+          ["ocean", "đại dương"], ["coral", "san hô"], ["dolphin", "cá heo"], ["whale", "cá voi"], ["turtle", "rùa biển"],
+          ["shark", "cá mập"], ["octopus", "bạch tuộc"], ["starfish", "sao biển"], ["island", "hòn đảo"], ["lighthouse", "hải đăng"],
+          ["submarine", "tàu ngầm"], ["jellyfish", "sứa biển"], ["seahorse", "cá ngựa"], ["pearl", "ngọc trai"], ["wave", "con sóng"],
+          ["harbor", "bến cảng"], ["beach", "bãi biển"], ["shell", "vỏ sò"], ["crab", "con cua"], ["anchor", "mỏ neo"],
+          ["ship", "con tàu"], ["reef", "rạn san hô"], ["tide", "thủy triều"], ["pelican", "bồ nông"], ["bay", "vịnh biển"]
+        ]
+      };
+
+      const DEFAULT_GAMES = [
+        {
+          id: "default-ocean-5-1",
+          title: "Săn Từ Vựng Đại Dương",
+          grade: "5",
+          unit: "1",
+          series: "Global Success",
+          words: TOPIC_BANKS.ocean.map(([word, meaning]) => ({ word, meaning, ipa: "" }))
+        },
+        {
+          id: "default-fruit-2-3",
+          title: "Trái Cây Vui Nhộn",
+          grade: "2",
+          unit: "3",
+          series: "Global Success",
+          words: TOPIC_BANKS.fruit.slice(0, 20).map(([word, meaning]) => ({ word, meaning, ipa: "" }))
+        },
+        {
+          id: "default-job-5-6",
+          title: "Nghề Nghiệp Quanh Em",
+          grade: "5",
+          unit: "6",
+          series: "Global Success",
+          words: TOPIC_BANKS.job.map(([word, meaning]) => ({ word, meaning, ipa: "" }))
+        }
+      ];
+
+      const state = {
+        lang: "vi",
+        size: 3,
+        teamsCount: 1,
+        activeTeam: 0,
+        callerMode: "en",
+        autoMode: "auto",
+        autoTimer: null,
+        autoCountdown: 0,
+        series: "Global Success",
+        currentGameId: DEFAULT_GAMES[0].id,
+        currentTitle: DEFAULT_GAMES[0].title,
+        grade: DEFAULT_GAMES[0].grade,
+        unit: DEFAULT_GAMES[0].unit,
+        words: [],
+        callQueue: [],
+        called: [],
+        calledSet: new Set(),
+        boards: [],
+        winLines: [],
+        library: []
+      };
+
+      const dom = {
+        canvas: document.getElementById("oceanCanvas"),
+        burstLayer: document.getElementById("burstLayer"),
+        appTitle: document.getElementById("appTitle"),
+        subtitle: document.getElementById("topicSubtitle"),
+        teamPills: document.getElementById("teamPills"),
+        callerCount: document.getElementById("callerCount"),
+        callerPrompt: document.getElementById("callerPrompt"),
+        callerSub: document.getElementById("callerSub"),
+        historyList: document.getElementById("historyList"),
+        btnCallNext: document.getElementById("btnCallNext"),
+        btnAutoCall: document.getElementById("btnAutoCall"),
+        btnReplayAudio: document.getElementById("btnReplayAudio"),
+        statusPill: document.getElementById("statusPill"),
+        gridBadge: document.getElementById("gridBadge"),
+        bingoGrid: document.getElementById("bingoGrid"),
+        filterGrade: document.getElementById("filterGrade"),
+        filterUnit: document.getElementById("filterUnit"),
+        libraryList: document.getElementById("libraryList"),
+        autoIntervalSelect: document.getElementById("autoIntervalSelect"),
+        btnMenu: document.getElementById("btnMenu"),
+        drawerBackdrop: document.getElementById("drawerBackdrop"),
+        btnCloseMenu: document.getElementById("btnCloseMenu"),
+        btnOpenStudio: document.getElementById("btnOpenStudio"),
+        btnShuffleBoard: document.getElementById("btnShuffleBoard"),
+        btnNewGame: document.getElementById("btnNewGame"),
+        btnOpenPrint: document.getElementById("btnOpenPrint"),
+        btnToggleLang: document.getElementById("btnToggleLang"),
+        btnFullScreen: document.getElementById("btnFullScreen"),
+        studioModal: document.getElementById("studioModal"),
+        aiPromptInput: document.getElementById("aiPromptInput"),
+        btnGenerateAI: document.getElementById("btnGenerateAI"),
+        aiStatusText: document.getElementById("aiStatusText"),
+        btnSetApiKey: document.getElementById("btnSetApiKey"),
+        studioTextarea: document.getElementById("studioTextarea"),
+        gameTitleInput: document.getElementById("gameTitleInput"),
+        gradeSelect: document.getElementById("gradeSelect"),
+        unitSelect: document.getElementById("unitSelect"),
+        seriesSelect: document.getElementById("seriesSelect"),
+        btnStudioReset: document.getElementById("btnStudioReset"),
+        btnStudioClose: document.getElementById("btnStudioClose"),
+        btnStudioSave: document.getElementById("btnStudioSave"),
+        printModal: document.getElementById("printModal"),
+        printCount: document.getElementById("printCount"),
+        printWithMeaning: document.getElementById("printWithMeaning"),
+        btnPrintClose: document.getElementById("btnPrintClose"),
+        btnDoPrint: document.getElementById("btnDoPrint"),
+        printArea: document.getElementById("printArea"),
+        endOverlay: document.getElementById("endOverlay"),
+        endStats: document.getElementById("endStats"),
+        btnContinuePlay: document.getElementById("btnContinuePlay"),
+        btnPlayAgain: document.getElementById("btnPlayAgain")
+      };
+
+      // Khởi tạo dropdown Unit 1..20
+      for (let u = 1; u <= 20; u++) {
+        const opt1 = document.createElement("option");
+        opt1.value = String(u); opt1.textContent = `Unit ${u}`;
+        dom.unitSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = String(u); opt2.textContent = `Unit ${u}`;
+        dom.filterUnit.appendChild(opt2);
+      }
+
+      const Sound = (() => {
+        let ctx = null;
+        function sfx(type) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!ctx) ctx = new Ctx();
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.connect(g); g.connect(ctx.destination);
+          if (type === "call") { osc.frequency.setValueAtTime(523, t); osc.frequency.exponentialRampToValueAtTime(659, t + 0.14); }
+          else if (type === "pop") { osc.frequency.setValueAtTime(680, t); osc.frequency.exponentialRampToValueAtTime(1240, t + 0.13); }
+          else if (type === "bingo") { osc.frequency.setValueAtTime(587, t); osc.frequency.exponentialRampToValueAtTime(1174, t + 0.36); }
+          else { osc.frequency.setValueAtTime(220, t); osc.frequency.exponentialRampToValueAtTime(135, t + 0.18); }
+          g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+          osc.start(t); osc.stop(t + 0.4);
+        }
+        function speak(item) {
+          if (!item) return;
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(item.word);
+            u.lang = "en-US"; u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+          }
+        }
+        return { sfx, speak };
+      })();
+
+      function spawnAirBurst(el, count = 12) {
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < count; i++) {
+          const drop = document.createElement("span");
+          drop.className = "air-drop";
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const dist = 34 + Math.random() * 68;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 28;
+          const size = 6 + Math.random() * 11;
+          drop.style.left = `${cx + (Math.random() - 0.5) * rect.width * 0.35}px`;
+          drop.style.top = `${cy + (Math.random() - 0.5) * rect.height * 0.35}px`;
+          drop.style.width = `${size}px`; drop.style.height = `${size}px`;
+          drop.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+          drop.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+          drop.style.setProperty("--dur", `${540 + Math.random() * 340}ms`);
+          dom.burstLayer.appendChild(drop);
+          setTimeout(() => drop.remove(), 950);
+        }
+      }
+
+      const OceanCanvas = (() => {
+        const ctx = dom.canvas.getContext("2d");
+        let w = 0, h = 0, tick = 0;
+        const fishList = Array.from({ length: 14 }, (_, i) => ({
+          x: Math.random() * 1900, y: 0.14 + (i % 7) * 0.095,
+          speed: (0.72 + (i % 4) * 0.34) * (i % 2 === 0 ? 1 : -1),
+          size: 10 + (i % 4) * 5, hue: [22, 38, 190, 335, 50][i % 5], phase: Math.random() * Math.PI * 2
+        }));
+        const bubbles = Array.from({ length: 40 }, (_, i) => ({
+          x: Math.random() * 1900, y: Math.random() * 1000,
+          r: 2.5 + (i % 5) * 2.1, v: 0.65 + (i % 4) * 0.36, drift: Math.random() * Math.PI * 2
+        }));
+        const kelpList = Array.from({ length: 20 }, (_, i) => ({
+          xRatio: (i + 0.4) / 20, segs: 6 + (i % 4), segLen: 20 + (i % 3) * 8,
+          width: 9 + (i % 3) * 4, color: i % 2 === 0 ? "#0d9488" : "#115e59", phase: i * 0.65
+        }));
+        const starfishList = [
+          { xRatio: 0.11, r: 22, color: "#fb7185", rot: 0.2 },
+          { xRatio: 0.34, r: 17, color: "#fb923c", rot: -0.5 },
+          { xRatio: 0.68, r: 24, color: "#f43f5e", rot: 0.7 },
+          { xRatio: 0.89, r: 19, color: "#f59e0b", rot: -0.2 }
+        ];
+        const seahorseList = [
+          { xRatio: 0.06, yRatio: 0.62, scale: 1.05, color: "#fbbf24", phase: 0.3 },
+          { xRatio: 0.94, yRatio: 0.46, scale: -0.95, color: "#fb7185", phase: 2.1 }
+        ];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth; h = window.innerHeight;
+          dom.canvas.width = Math.floor(w * dpr); dom.canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawWaterAndBroadRays() {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "#0284c7"); g.addColorStop(0.45, "#0369a1");
+          g.addColorStop(0.88, "#064e63"); g.addColorStop(1, "#2b2419");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+          ctx.save();
+          ctx.globalCompositeOperation = "screen";
+          for (let i = 0; i < 3; i++) {
+            const bx = w * (0.16 + i * 0.31) + Math.sin(tick * 0.008 + i * 1.9) * 60;
+            const spread = w * 0.14;
+            const grad = ctx.createLinearGradient(bx, 0, bx + spread * 0.7, h * 0.96);
+            grad.addColorStop(0, "rgba(186, 230, 253, 0.17)");
+            grad.addColorStop(0.6, "rgba(56, 189, 248, 0.05)");
+            grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(bx - spread * 0.35, 0); ctx.lineTo(bx + spread * 0.35, 0);
+            ctx.lineTo(bx + spread * 1.35, h * 0.98); ctx.lineTo(bx + spread * 0.15, h * 0.98);
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        function drawSeabed() {
+          const baseY = h - 42;
+          const sand = ctx.createLinearGradient(0, baseY - 18, 0, h);
+          sand.addColorStop(0, "#c2a878"); sand.addColorStop(1, "#7c633e");
+          ctx.fillStyle = sand;
+          ctx.beginPath(); ctx.moveTo(0, h);
+          for (let x = 0; x <= w + 40; x += 40) {
+            ctx.lineTo(x, baseY + Math.sin(x * 0.018 + tick * 0.015) * 6);
+          }
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+        }
+
+        function drawStarfish(s) {
+          const cx = s.xRatio * w, cy = h - 18;
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(s.rot + Math.sin(tick * 0.02 + cx) * 0.04);
+          ctx.fillStyle = s.color; ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? s.r : s.r * 0.44;
+            const a = (Math.PI * i) / 5 - Math.PI / 2;
+            if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath(); ctx.fill(); ctx.restore();
+        }
+
+        function drawSeahorse(sh) {
+          const x = sh.xRatio * w, y = sh.yRatio * h + Math.sin(tick * 0.03 + sh.phase) * 18;
+          ctx.save(); ctx.translate(x, y); ctx.scale(sh.scale, Math.abs(sh.scale));
+          ctx.strokeStyle = sh.color; ctx.fillStyle = sh.color; ctx.lineWidth = 7; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(0, -18); ctx.bezierCurveTo(14, -6, -12, 10, 4, 24);
+          ctx.bezierCurveTo(14, 32, 4, 42, -4, 36); ctx.stroke();
+          ctx.beginPath(); ctx.arc(4, -22, 7.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(8, -24, 10, 5); ctx.restore();
+        }
+
+        function drawKelp() {
+          for (const k of kelpList) {
+            let x = k.xRatio * w, y = h - 18;
+            ctx.strokeStyle = k.color; ctx.lineWidth = k.width; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(x, y);
+            for (let s = 1; s <= k.segs; s++) {
+              x = k.xRatio * w + Math.sin(tick * 0.032 + k.phase + s * 0.55) * (s * 2.5);
+              y -= k.segLen; ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        }
+
+        function drawFish() {
+          for (const f of fishList) {
+            f.x += f.speed;
+            if (f.speed > 0 && f.x - f.size * 3 > w) f.x = -f.size * 3;
+            if (f.speed < 0 && f.x + f.size * 3 < 0) f.x = w + f.size * 3;
+            const fy = f.y * h + Math.sin(tick * 0.04 + f.phase) * 14;
+            ctx.save(); ctx.translate(f.x, fy); ctx.scale(f.speed >= 0 ? 1 : -1, 1);
+            ctx.fillStyle = `hsla(${f.hue}, 88%, 62%, 0.78)`;
+            ctx.beginPath(); ctx.moveTo(-f.size, 0); ctx.lineTo(-f.size * 1.75, -f.size * 0.55); ctx.lineTo(-f.size * 1.75, f.size * 0.55); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = `hsla(${f.hue}, 92%, 66%, 0.88)`;
+            ctx.beginPath(); ctx.ellipse(0, 0, f.size * 1.15, f.size * 0.58, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(f.size * 0.55, -f.size * 0.12, Math.max(1.8, f.size * 0.12), 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        function drawBubbles() {
+          for (const b of bubbles) {
+            b.y -= b.v; b.x += Math.sin(tick * 0.03 + b.drift) * 0.45;
+            if (b.y + b.r < 0) { b.y = h + b.r + 10; b.x = Math.random() * w; }
+            ctx.strokeStyle = "rgba(224, 242, 254, 0.58)"; ctx.fillStyle = "rgba(186, 230, 253, 0.18)";
+            ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        }
+
+        function loop() {
+          tick += 1; drawWaterAndBroadRays(); drawKelp(); drawSeabed();
+          starfishList.forEach(drawStarfish); seahorseList.forEach(drawSeahorse); drawFish(); drawBubbles();
+          requestAnimationFrame(loop);
+        }
+
+        window.addEventListener("resize", resize); resize(); requestAnimationFrame(loop);
+      })();
+
+      const shuffle = (arr) => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+
+      const normalizeWords = (raw) => (raw || [])
+        .map((item) => typeof item === "string"
+          ? { word: item.trim(), meaning: "", ipa: "" }
+          : {
+              word: String(item.word || item.en || item.term || item.text || "").trim(),
+              meaning: String(item.meaning || item.vi || item.translation || "").trim(),
+              ipa: String(item.ipa || item.phonetic || "").trim()
+            })
+        .filter((x) => x.word.length > 0);
+
+      function loadLibrary() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(LIBRARY_KEY) || "null");
+          if (Array.isArray(parsed) && parsed.length) {
+            state.library = parsed;
+            return;
+          }
+        } catch (_) {}
+        state.library = DEFAULT_GAMES.slice();
+        saveLibrary();
+      }
+
+      function saveLibrary() {
+        try { localStorage.setItem(LIBRARY_KEY, JSON.stringify(state.library)); } catch (_) {}
+      }
+
+      function renderLibraryList() {
+        const gFilter = dom.filterGrade.value;
+        const uFilter = dom.filterUnit.value;
+        const items = state.library.filter((item) =>
+          (gFilter === "all" || String(item.grade) === gFilter) &&
+          (uFilter === "all" || String(item.unit) === uFilter)
+        );
+        dom.libraryList.innerHTML = "";
+        if (!items.length) {
+          dom.libraryList.innerHTML = '<div style="font-size:12px;color:#bae6fd;padding:6px;">Chưa có game nào khớp bộ lọc.</div>';
+          return;
+        }
+        items.forEach((game) => {
+          const row = document.createElement("div");
+          row.className = "lib-item";
+          const info = document.createElement("div");
+          info.className = "lib-info";
+          info.innerHTML = `<div class="lib-title">${game.id === state.currentGameId ? "▶ " : ""}${game.title}</div><div class="lib-meta">${game.series || "Global Success"} • Lớp ${game.grade} • Unit ${game.unit} • ${game.words.length} từ</div>`;
+          info.addEventListener("click", () => {
+            loadGameFromLibrary(game);
+            closeDrawer();
+          });
+
+          const del = document.createElement("button");
+          del.className = "lib-del";
+          del.textContent = "✕";
+          del.title = "Xóa game khỏi kho";
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (state.library.length <= 1) return;
+            state.library = state.library.filter((x) => x.id !== game.id);
+            saveLibrary();
+            renderLibraryList();
+          });
+
+          row.appendChild(info);
+          row.appendChild(del);
+          dom.libraryList.appendChild(row);
+        });
+      }
+
+      function loadGameFromLibrary(game) {
+        state.currentGameId = game.id;
+        state.currentTitle = game.title;
+        state.grade = String(game.grade || "5");
+        state.unit = String(game.unit || "1");
+        state.series = game.series || "Global Success";
+        state.words = normalizeWords(game.words);
+        startNewGame();
+      }
+
+      function getRecommendedSeconds(size) {
+        if (state.autoMode !== "auto") return Number(state.autoMode) || 4;
+        if (size === 3) return 3;
+        if (size === 4) return 4;
+        return 6;
+      }
+
+      function stopAutoCall() {
+        if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
+        state.autoCountdown = 0;
+        dom.btnAutoCall.classList.remove("running");
+        dom.btnAutoCall.textContent = `⏱️ Tự động (${getRecommendedSeconds(state.size)}s)`;
+      }
+
+      function toggleAutoCall() {
+        if (state.autoTimer) { stopAutoCall(); return; }
+        if (!state.callQueue.length) return;
+        const intervalSec = getRecommendedSeconds(state.size);
+        callNextWord();
+        if (!state.callQueue.length) return;
+        state.autoCountdown = intervalSec;
+        dom.btnAutoCall.classList.add("running");
+        dom.btnAutoCall.textContent = `⏹ Dừng (${state.autoCountdown}s)`;
+        state.autoTimer = setInterval(() => {
+          state.autoCountdown -= 1;
+          if (state.autoCountdown <= 0) {
+            if (!state.callQueue.length) { stopAutoCall(); return; }
+            callNextWord();
+            state.autoCountdown = getRecommendedSeconds(state.size);
+          }
+          dom.btnAutoCall.textContent = `⏹ Dừng (${state.autoCountdown}s)`;
+        }, 1000);
+      }
+
+      function buildBoardCells(size) {
+        const total = size * size;
+        const hasFree = size % 2 === 1;
+        const need = hasFree ? total - 1 : total;
+        let pool = shuffle(state.words);
+        while (pool.length < need) pool = pool.concat(shuffle(state.words));
+        pool = pool.slice(0, need);
+
+        const cells = [];
+        let p = 0;
+        const center = Math.floor(total / 2);
+        for (let i = 0; i < total; i++) {
+          if (hasFree && i === center) cells.push({ isFree: true, marked: true, wordObj: { word: "FREE", meaning: "★", ipa: "" } });
+          else cells.push({ isFree: false, marked: false, wordObj: pool[p++] });
+        }
+        return cells;
+      }
+
+      function startNewGame() {
+        stopAutoCall();
+        dom.subtitle.textContent = `${state.series} • Lớp ${state.grade} • Unit ${state.unit} • ${state.currentTitle}`;
+        state.callQueue = shuffle(state.words);
+        state.called = [];
+        state.calledSet = new Set();
+        state.boards = Array.from({ length: state.teamsCount }, () => buildBoardCells(state.size));
+        state.winLines = Array.from({ length: state.teamsCount }, () => new Set());
+        state.activeTeam = 0;
+        dom.endOverlay.classList.remove("open");
+        dom.statusPill.className = "status-pill";
+        dom.statusPill.textContent = I18N[state.lang].ready;
+        renderAll();
+      }
+
+      function checkBingo(teamIdx) {
+        const s = state.size, cells = state.boards[teamIdx], lines = [];
+        for (let r = 0; r < s; r++) lines.push(Array.from({ length: s }, (_, c) => r * s + c));
+        for (let c = 0; c < s; c++) lines.push(Array.from({ length: s }, (_, r) => r * s + c));
+        lines.push(Array.from({ length: s }, (_, i) => i * s + i));
+        lines.push(Array.from({ length: s }, (_, i) => i * s + (s - 1 - i)));
+        const hitSet = new Set();
+        let count = 0;
+        for (const line of lines) {
+          if (line.every((idx) => cells[idx].marked)) { count += 1; line.forEach((idx) => hitSet.add(idx)); }
+        }
+        state.winLines[teamIdx] = hitSet;
+        return count;
+      }
+
+      function callNextWord() {
+        const t = I18N[state.lang];
+        if (!state.callQueue.length) { stopAutoCall(); dom.statusPill.textContent = t.allCalled; return; }
+        const next = state.callQueue.shift();
+        state.called.unshift(next);
+        state.calledSet.add(next.word.toLowerCase());
+        Sound.sfx("call");
+        if (state.callerMode === "audio" || state.callerMode === "en") Sound.speak(next);
+        renderCaller(); renderHistory();
+      }
+
+      function renderCaller() {
+        const t = I18N[state.lang];
+        dom.callerCount.textContent = `${state.called.length} / ${state.words.length}`;
+        dom.btnCallNext.disabled = state.callQueue.length === 0;
+        if (!state.autoTimer) dom.btnAutoCall.textContent = `⏱️ Tự động (${getRecommendedSeconds(state.size)}s)`;
+        if (!state.called.length) { dom.callerPrompt.textContent = "?"; dom.callerSub.textContent = ""; dom.btnReplayAudio.disabled = true; return; }
+        const cur = state.called[0];
+        dom.btnReplayAudio.disabled = false;
+        if (state.callerMode === "en") { dom.callerPrompt.textContent = cur.word; dom.callerSub.textContent = cur.ipa || cur.meaning || ""; }
+        else if (state.callerMode === "vi") { dom.callerPrompt.textContent = cur.meaning || cur.word; dom.callerSub.textContent = state.lang === "vi" ? "Tìm từ tiếng Anh tương ứng" : "Find the English word"; }
+        else { dom.callerPrompt.textContent = t.audioPrompt; dom.callerSub.textContent = t.audioSub; }
+      }
+
+      function renderHistory() {
+        dom.historyList.innerHTML = "";
+        state.called.forEach((item, i) => {
+          const chip = document.createElement("button");
+          chip.className = "hist-chip" + (i === 0 ? " latest" : "");
+          chip.textContent = state.callerMode === "audio" && i === 0 ? `#${state.called.length} 🔊` : item.word;
+          chip.addEventListener("click", () => Sound.speak(item));
+          dom.historyList.appendChild(chip);
+        });
+      }
+
+      function renderTeamPills() {
+        const t = I18N[state.lang];
+        dom.teamPills.innerHTML = "";
+        for (let i = 0; i < state.teamsCount; i++) {
+          const btn = document.createElement("button");
+          const hasWin = state.winLines[i]?.size > 0;
+          btn.className = "team-pill" + (i === state.activeTeam ? " active" : "") + (hasWin ? " winner" : "");
+          btn.textContent = `${t.team} ${i + 1}${hasWin ? " 🏆" : ""}`;
+          btn.addEventListener("click", () => { state.activeTeam = i; renderTeamPills(); renderBoard(); });
+          dom.teamPills.appendChild(btn);
+        }
+      }
+
+      function renderBoard() {
+        const t = I18N[state.lang];
+        dom.gridBadge.textContent = `${state.size}×${state.size}${state.size % 2 === 1 ? " • FREE" : ""} • ${getRecommendedSeconds(state.size)}s`;
+        dom.bingoGrid.dataset.gridSize = String(state.size);
+        dom.bingoGrid.style.gridTemplateColumns = `repeat(${state.size}, minmax(0, 1fr))`;
+        dom.bingoGrid.style.gridTemplateRows = `repeat(${state.size}, minmax(0, 1fr))`;
+        dom.bingoGrid.innerHTML = "";
+
+        const cells = state.boards[state.activeTeam] || [];
+        const winSet = state.winLines[state.activeTeam] || new Set();
+
+        cells.forEach((cell, idx) => {
+          const btn = document.createElement("button");
+          const cls = ["bubble-cell"];
+          if (cell.isFree) cls.push("free", "marked");
+          else if (cell.marked) cls.push("marked");
+          if (winSet.has(idx)) cls.push("win-line");
+          btn.className = cls.join(" ");
+
+          const showSub = !cell.isFree && state.callerMode === "en" && cell.wordObj.meaning && state.size <= 4;
+          btn.innerHTML = `<div class="cell-word">${cell.wordObj.word}</div>${cell.isFree ? '<div class="cell-sub">★ FREE ★</div>' : (showSub ? `<div class="cell-sub">${cell.wordObj.meaning}</div>` : "")}`;
+
+          if (!cell.isFree) {
+            btn.addEventListener("click", () => {
+              spawnAirBurst(btn, 10);
+              if (cell.marked) return;
+              if (state.calledSet.has(cell.wordObj.word.toLowerCase())) {
+                cell.marked = true; spawnAirBurst(btn, 16); Sound.sfx("pop");
+                dom.statusPill.className = "status-pill win"; dom.statusPill.textContent = t.hit(cell.wordObj.word);
+                const prevWin = state.winLines[state.activeTeam].size > 0;
+                const linesCount = checkBingo(state.activeTeam);
+                renderTeamPills(); renderBoard();
+                if (linesCount > 0 && !prevWin) {
+                  stopAutoCall(); Sound.sfx("bingo");
+                  dom.endStats.textContent = t.bingoWin(`${t.team} ${state.activeTeam + 1}`);
+                  dom.endOverlay.classList.add("open");
+                }
+              } else {
+                Sound.sfx("bad"); dom.statusPill.className = "status-pill bad"; dom.statusPill.textContent = t.wrong(cell.wordObj.word);
+                btn.classList.add("wrong-shake"); setTimeout(() => btn.classList.remove("wrong-shake"), 350);
+              }
+            });
+          }
+          dom.bingoGrid.appendChild(btn);
+        });
+      }
+
+      // Gọi Gemini API thật nếu có API key, tự fallback về kho mẫu nội bộ nếu lỗi/chưa cài key
+      async function generateWordsWithAI(promptText) {
+        const prompt = (promptText || "").trim() || "Viết cho tôi 25 từ vựng tiếng Anh tiểu học";
+        const numMatch = prompt.match(/(\d{1,3})/);
+        const count = Math.max(9, Math.min(60, numMatch ? Number(numMatch[1]) : 25));
+        const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+
+        if (!dom.gameTitleInput.value.trim()) {
+          dom.gameTitleInput.value = prompt.replace(/^(viết|tạo|cho tôi)\s*/i, "").slice(0, 45);
+        }
+
+        if (apiKey) {
+          dom.aiStatusText.textContent = "⏳ Đang gọi Gemini AI viết từ vựng...";
+          dom.btnGenerateAI.disabled = true;
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const sysPrompt = `Tạo danh sách ${count} từ vựng tiếng Anh cho học sinh tiểu học theo yêu cầu: "${prompt}". Chỉ trả về thuần túy các dòng theo định dạng: word | nghĩa tiếng Việt (không đánh số, không markdown).`;
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            const lines = text.split(/\r?\n/).map((l) => l.replace(/^[-*\d.)\s]+/, "").trim()).filter((l) => l.includes("|") || /^[a-zA-Z\s-]+$/.test(l));
+            if (lines.length >= 9) {
+              dom.studioTextarea.value = lines.slice(0, count).join("\n");
+              dom.aiStatusText.textContent = `✅ AI đã tạo ${Math.min(lines.length, count)} từ.`;
+              dom.btnGenerateAI.disabled = false;
+              return;
+            }
+            throw new Error("Định dạng trả về ít từ");
+          } catch (err) {
+            dom.aiStatusText.textContent = `⚠️ Không gọi được API (${err.message}) — chuyển sang kho mẫu nội bộ.`;
+          } finally {
+            dom.btnGenerateAI.disabled = false;
+          }
+        }
+
+        // Fallback nội bộ cho trái cây, nghề nghiệp, động vật, đại dương
+        const q = prompt.toLowerCase();
+        let bank = TOPIC_BANKS.ocean;
+        if (q.includes("trái cây") || q.includes("hoa quả") || q.includes("fruit")) bank = TOPIC_BANKS.fruit;
+        else if (q.includes("nghề") || q.includes("job") || q.includes("career")) bank = TOPIC_BANKS.job;
+        else if (q.includes("động vật") || q.includes("con vật") || q.includes("animal")) bank = TOPIC_BANKS.animal;
+
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          const [word, meaning] = bank[i % bank.length];
+          out.push(`${word} | ${meaning}`);
+        }
+        dom.studioTextarea.value = out.join("\n");
+        dom.aiStatusText.textContent = apiKey
+          ? "Đã dùng kho mẫu nội bộ."
+          : "Chưa có Gemini API Key — đã tạo từ kho mẫu nội bộ (bấm 'Cài Gemini API Key' để AI sinh mọi chủ đề).";
+      }
+
+      function applyLangUI() {
+        const t = I18N[state.lang];
+        dom.appTitle.textContent = t.title; dom.btnCallNext.textContent = t.callNext;
+        dom.btnContinuePlay.textContent = t.continue; dom.btnPlayAgain.textContent = t.newGame;
+      }
+
+      function renderAll() {
+        applyLangUI(); renderCaller(); renderHistory(); renderTeamPills(); renderBoard(); renderLibraryList();
+      }
+
+      const closeDrawer = () => dom.drawerBackdrop.classList.remove("open");
+      dom.btnMenu.addEventListener("click", () => { renderLibraryList(); dom.drawerBackdrop.classList.add("open"); });
+      dom.btnCloseMenu.addEventListener("click", closeDrawer);
+      dom.drawerBackdrop.addEventListener("click", (e) => { if (e.target === dom.drawerBackdrop) closeDrawer(); });
+      dom.filterGrade.addEventListener("change", renderLibraryList);
+      dom.filterUnit.addEventListener("change", renderLibraryList);
+
+      document.querySelectorAll("[data-size]").forEach((b) => b.addEventListener("click", () => {
+        state.size = Number(b.dataset.size);
+        document.querySelectorAll("[data-size]").forEach((x) => x.classList.toggle("active", x === b));
+        closeDrawer(); startNewGame();
+      }));
+      document.querySelectorAll("[data-teams]").forEach((b) => b.addEventListener("click", () => {
+        state.teamsCount = Number(b.dataset.teams);
+        document.querySelectorAll("[data-teams]").forEach((x) => x.classList.toggle("active", x === b));
+        closeDrawer(); startNewGame();
+      }));
+      document.querySelectorAll("[data-caller]").forEach((b) => b.addEventListener("click", () => {
+        state.callerMode = b.dataset.caller;
+        document.querySelectorAll("[data-caller]").forEach((x) => x.classList.toggle("active", x === b));
+        renderCaller(); renderHistory(); renderBoard();
+      }));
+
+      dom.autoIntervalSelect.addEventListener("change", () => {
+        state.autoMode = dom.autoIntervalSelect.value;
+        if (state.autoTimer) { stopAutoCall(); toggleAutoCall(); } else { renderCaller(); renderBoard(); }
+      });
+
+      dom.btnCallNext.addEventListener("click", callNextWord);
+      dom.btnAutoCall.addEventListener("click", toggleAutoCall);
+      dom.btnReplayAudio.addEventListener("click", () => { if (state.called.length) Sound.speak(state.called[0]); });
+
+      dom.btnShuffleBoard.addEventListener("click", () => {
+        state.boards[state.activeTeam] = buildBoardCells(state.size);
+        state.winLines[state.activeTeam] = new Set();
+        closeDrawer(); renderTeamPills(); renderBoard();
+      });
+      dom.btnNewGame.addEventListener("click", () => { closeDrawer(); startNewGame(); });
+      dom.btnContinuePlay.addEventListener("click", () => dom.endOverlay.classList.remove("open"));
+      dom.btnPlayAgain.addEventListener("click", startNewGame);
+      dom.btnToggleLang.addEventListener("click", () => { state.lang = state.lang === "vi" ? "en" : "vi"; renderAll(); });
+      dom.btnFullScreen.addEventListener("click", () => {
+        closeDrawer();
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      });
+
+      dom.btnOpenStudio.addEventListener("click", () => {
+        stopAutoCall(); closeDrawer();
+        dom.studioTextarea.value = state.words.map((w) => [w.word, w.meaning, w.ipa].filter(Boolean).join(" | ")).join("\n");
+        dom.gameTitleInput.value = state.currentTitle;
+        dom.gradeSelect.value = String(state.grade);
+        dom.unitSelect.value = String(state.unit);
+        dom.seriesSelect.value = state.series || "Global Success";
+        dom.studioModal.classList.add("open");
+      });
+
+      dom.btnSetApiKey.addEventListener("click", () => {
+        const cur = localStorage.getItem(API_KEY_STORAGE) || "";
+        const val = prompt("Nhập Gemini API Key (lưu cục bộ trên trình duyệt này):", cur);
+        if (val !== null) {
+          localStorage.setItem(API_KEY_STORAGE, val.trim());
+          dom.aiStatusText.textContent = val.trim() ? "🔑 Đã lưu Gemini API Key." : "Đã xóa API Key.";
+        }
+      });
+
+      dom.btnGenerateAI.addEventListener("click", () => generateWordsWithAI(dom.aiPromptInput.value));
+      dom.btnStudioClose.addEventListener("click", () => dom.studioModal.classList.remove("open"));
+      dom.btnStudioReset.addEventListener("click", () => {
+        state.library = DEFAULT_GAMES.slice();
+        saveLibrary();
+        loadGameFromLibrary(DEFAULT_GAMES[0]);
+        dom.studioModal.classList.remove("open");
+      });
+
+      dom.btnStudioSave.addEventListener("click", () => {
+        const rows = dom.studioTextarea.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+          const [word, meaning, ipa] = l.split("|").map((s) => (s || "").trim());
+          return { word, meaning, ipa };
+        });
+        const cleaned = normalizeWords(rows);
+        if (!cleaned.length) return;
+
+        const title = (dom.gameTitleInput.value || "").trim() || "Bingo Tùy Chỉnh";
+        const grade = dom.gradeSelect.value;
+        const unit = dom.unitSelect.value;
+        const series = dom.seriesSelect.value || "Global Success";
+        const newGame = {
+          id: `game-${grade}-${unit}-${Date.now()}`,
+          title,
+          grade,
+          unit,
+          series,
+          words: cleaned
+        };
+        state.library.unshift(newGame);
+        saveLibrary();
+        loadGameFromLibrary(newGame);
+        dom.studioModal.classList.remove("open");
+      });
+
+      dom.btnOpenPrint.addEventListener("click", () => { stopAutoCall(); closeDrawer(); dom.printModal.classList.add("open"); });
+      dom.btnPrintClose.addEventListener("click", () => dom.printModal.classList.remove("open"));
+      dom.btnDoPrint.addEventListener("click", () => {
+        const count = Math.max(2, Math.min(50, Number(dom.printCount.value) || 4));
+        const withMeaning = dom.printWithMeaning.checked;
+        const title = `${state.series} • Lớp ${state.grade} • Unit ${state.unit} • ${state.currentTitle}`;
+        dom.printArea.innerHTML = "";
+
+        for (let k = 1; k <= count; k += 2) {
+          const page = document.createElement("div");
+          page.className = "print-page";
+          const pair = [k, k + 1].filter((n) => n <= count);
+          for (const sheetNum of pair) {
+            const cells = buildBoardCells(state.size);
+            const sheet = document.createElement("div");
+            sheet.className = "print-sheet";
+            sheet.innerHTML = `
+              <div class="print-head">
+                <h2>BINGO #${sheetNum} — ${title} (${state.size}×${state.size})</h2>
+                <div class="print-meta">Họ tên: ___________________ Lớp: ____</div>
+              </div>
+              <div class="print-grid" style="grid-template-columns: repeat(${state.size}, 1fr);">
+                ${cells.map((c) => c.isFree
+                  ? `<div class="print-cell free">★ FREE ★</div>`
+                  : `<div class="print-cell">${c.wordObj.word}${withMeaning && c.wordObj.meaning ? `<small>${c.wordObj.meaning}</small>` : ""}</div>`
+                ).join("")}
+              </div>
+            `;
+            page.appendChild(sheet);
+          }
+          dom.printArea.appendChild(page);
+        }
+        dom.printModal.classList.remove("open");
+        setTimeout(() => window.print(), 120);
+      });
+
+      loadLibrary();
+      loadGameFromLibrary(state.library[0]);
+    })();
+  </script>
+</body>
+</html>

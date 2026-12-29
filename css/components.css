@@ -1,0 +1,172 @@
+/* Thẻ bài học Unit & Review */
+.unit-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 1.15rem 1.15rem 1rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-bottom: 4px solid var(--card-border-unit);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.unit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* Thẻ Review học kỳ có viền đáy vàng cam nổi bật như ảnh mẫu */
+.unit-card.is-review {
+  border-bottom-color: var(--card-border-review);
+}
+
+.unit-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.unit-title-wrap {
+  min-width: 0;
+}
+
+.unit-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.unit-topic {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background-color: var(--status-unlocked-bg);
+  color: var(--status-unlocked-text);
+}
+
+.status-pill.is-locked {
+  background-color: var(--status-locked-bg);
+  color: var(--status-locked-text);
+}
+
+/* Danh sách 3 nhánh nội dung trong mỗi thẻ */
+.unit-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  margin-bottom: 0.95rem;
+  flex: 1;
+}
+
+.branch-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.52rem 0.75rem;
+  border-radius: var(--radius-row);
+  border: 1px solid var(--row-border);
+  background-color: var(--row-bg);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+.branch-btn:hover {
+  background-color: var(--row-bg-hover);
+  border-color: #93c5fd;
+  transform: translateX(2px);
+}
+
+.branch-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.branch-icon {
+  font-size: 0.95rem;
+}
+
+.branch-arrow {
+  font-size: 0.68rem;
+  color: #334155;
+}
+
+/* Hàng 2 nút hành động dưới đáy thẻ: Ôn tập & Thử thách */
+.unit-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.action-btn {
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 0.52rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: background-color 0.15s ease, transform 0.06s ease;
+}
+
+.action-btn:active {
+  transform: translateY(1px);
+}
+
+.btn-review {
+  background-color: var(--btn-review-bg);
+  color: #ffffff;
+}
+
+.btn-review:hover {
+  background-color: var(--btn-review-hover);
+}
+
+/* Nút Ôn tập màu vàng trên thẻ Review như ảnh chụp màn hình */
+.unit-card.is-review .btn-review {
+  background-color: var(--btn-review-gold-bg);
+  color: var(--btn-review-gold-text);
+}
+
+.unit-card.is-review .btn-review:hover {
+  background-color: var(--btn-review-gold-hover);
+}
+
+.btn-challenge {
+  background-color: var(--btn-challenge-bg);
+  color: #ffffff;
+}
+
+.btn-challenge:hover {
+  background-color: var(--btn-challenge-hover);
+}
