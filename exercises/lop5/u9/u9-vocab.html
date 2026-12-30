@@ -301,35 +301,47 @@
   </div>
 
   <!-- SHARED_AUDIO_START -->
-  <script>
-    (function () {
-      const m = location.pathname.match(/u(\d+)/i);
-      const defaultUnit = m ? Number(m[1]) : 9;
-      function slugifyAudio(text) {
-        return String(text || "")
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "_")
-          .replace(/^_+|_+$/g, "")
-          .slice(0, 64);
+<script src="../../../js/core/game-bridge.js"></script>
+<script src="../../../js/core/shared-audio.js"></script>
+<script>
+(function () {
+  const unitNum = 9;
+  if (window.SharedAudio) {
+    window.SharedAudio.ttsEnabled = true;
+    window.SharedAudio.allowTts = true;
+    if (typeof window.SharedAudio.loadManifest === 'function') {
+      try { window.SharedAudio.loadManifest(unitNum); } catch (_) {}
+    }
+  }
+  function slugifyAudio(text) {
+    return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 64);
+  }
+  window.playSmartAudio = function (text, fallbackText) {
+    const clean = String(fallbackText || text || '').replace(/[’‘`]/g, '').trim();
+    if (!clean) return;
+    try {
+      if (window.SharedAudio && typeof window.SharedAudio.playUnitAudio === 'function') {
+        const hasMp3 = window.SharedAudio.hasAudio ? window.SharedAudio.hasAudio(unitNum, clean, clean) : false;
+        if (hasMp3) { window.SharedAudio.playUnitAudio(unitNum, clean, clean); return; }
       }
-      window.playSmartAudio = function (text, fallbackText) {
-        const msg = fallbackText || text || "";
-        const file = `audio/u${defaultUnit}/${slugifyAudio(text)}.mp3`;
-        const audio = new Audio(file);
-        audio.play().catch(() => {
-          try {
-            if (!("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(msg);
-            u.lang = "en-US";
-            u.rate = 0.92;
-            window.speechSynthesis.speak(u);
-          } catch (_) {}
-        });
-      };
-    })();
-  </script>
-  <!-- SHARED_AUDIO_END -->
+    } catch (_) {}
+    const file = '../../../audio/lop5/u' + unitNum + '/' + slugifyAudio(clean) + '.mp3';
+    const audio = new Audio(file);
+    audio.play().catch(() => {
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'en-US';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+    });
+  };
+})();
+</script>
+<!-- SHARED_AUDIO_END -->
 
   <script>
     (function () {
