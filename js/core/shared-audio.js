@@ -23,14 +23,9 @@
   }
 
   function detectDepth() {
-    if (global.GameBridge && typeof global.GameBridge.getExerciseDepth === "function") {
-      const p = String(global.location.pathname || "").replace(/\\/g, "/");
-      if (/\/exercises\/lop\d+\/u\d+\//.test(p)) return 3;
-      if (/\/games\//.test(p)) return 2;
-      return 0;
-    }
     const p = String(global.location.pathname || "").replace(/\\/g, "/");
-    if (/\/exercises\/lop\d+\/u\d+\//.test(p)) return 3;
+    if (/\/exercises\/lop\d+\/reviews\/review-\d+\//.test(p)) return 4;
+    if (/\/exercises\/lop\d+\/(?:u\d+|reviews)\//.test(p)) return 3;
     if (/\/games\//.test(p)) return 2;
     return 0;
   }
