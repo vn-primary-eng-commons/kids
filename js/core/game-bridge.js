@@ -1,8 +1,8 @@
 /**
  * GameBridge - Cầu nối chuẩn hóa dữ liệu Unit / Studio <-> Mini-Games Iframe
- * Hỗ trợ:
+ * Hỗ trợ đầy đủ tất cả các khối Lớp 1–5 và tất cả các Unit
  *  - Schema câu hỏi thống nhất: { id, type, text, options, correct, answer, audio, image, unit }
- *  - Adapter tự động cho dữ liệu cũ (unit1.js..unit20.js, Studio, game mẫu cũ)
+ *  - Adapter tự động cho dữ liệu unit1.js..unit20.js, Studio, game mẫu cũ
  *  - Quản lý game tự tạo từ Game Studio (localStorage)
  *  - Kho media cục bộ IndexedDB (ảnh/audio dung lượng lớn không làm tràn localStorage)
  */
@@ -404,7 +404,7 @@
     };
   }
 
-  /* ================== UNIT & SEMESTER LOOKUP ================== */
+  /* ================== UNIT & SEMESTER LOOKUP (Lớp 1–5) ================== */
 
   function getUnitData(grade, unit) {
     const bank = global.UNIT_CONTENT_BANK || {};
@@ -419,8 +419,12 @@
   }
 
   function getSemesterData(grade, semester) {
-    const start = semester === 2 ? 11 : 1;
-    const end = semester === 2 ? 20 : 10;
+    const g = Number(grade || 5);
+    const isLowGrade = (g === 1 || g === 2);
+    const mid = isLowGrade ? 8 : 10;
+    const maxUnit = isLowGrade ? 16 : 20;
+    const start = semester === 2 ? mid + 1 : 1;
+    const end = semester === 2 ? maxUnit : mid;
     const bank = global.UNIT_CONTENT_BANK || {};
     const vocabulary = [];
     const questions = [];
@@ -428,10 +432,10 @@
     let countUnits = 0;
 
     for (let u = start; u <= end; u++) {
-      const raw = bank[`${grade}_${u}`];
+      const raw = bank[`${g}_${u}`];
       if (!raw) continue;
       countUnits++;
-      const norm = normalizeUnitPayload(raw, { grade, unit: u, enrichFromVocab: false });
+      const norm = normalizeUnitPayload(raw, { grade: g, unit: u, enrichFromVocab: false });
       if (!norm) continue;
       vocabulary.push(...norm.vocabulary);
       questions.push(...norm.questions);
@@ -439,13 +443,15 @@
     }
 
     if (!countUnits) return null;
-    const label = semester === 2 ? "Second Semester Review (Unit 11–20)" : "First Semester Review (Unit 1–10)";
+    const label = semester === 2
+      ? `Second Semester Review (Unit ${start}–${end})`
+      : `First Semester Review (Unit ${start}–${end})`;
     return {
       source: "semester",
-      grade,
+      grade: g,
       semester,
-      unit: semester === 2 ? "11-20" : "1-10",
-      unitTitle: `Lớp ${grade} — ${label}`,
+      unit: `${start}-${end}`,
+      unitTitle: `Lớp ${g} — ${label}`,
       vocabulary,
       sentences,
       questions,
@@ -458,7 +464,8 @@
   function buildExerciseUrl(grade, unit, moduleName = "vocab") {
     const g = Number(grade || 5);
     const u = Number(unit || 1);
-    return `exercises/lop${g}/u${u}/u${u}-${moduleName}.html`;
+    const safeMod = String(moduleName || "vocab").trim().toLowerCase();
+    return `exercises/lop${g}/u${u}/u${u}-${safeMod}.html`;
   }
 
   function buildGameUrl(gameFile, params = {}) {

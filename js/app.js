@@ -1,11 +1,28 @@
-/* Global Success Online - App Logic (Không heartbeat/online counter) */
+/* Global Success Online - App Logic (Universal Grade 1-5 & Unit Routing) */
 const REVIEW_GAME_FILE = "Global%20Success%205%20First%20Semester%20Review.html";
 
 const state = {
     grade: 5,
+    unit: 1,
     filter: "all",
     semester: "all"
 };
+
+window.getActiveGrade = () => state.grade;
+window.getActiveUnit = () => state.unit;
+
+/* Cấu hình số lượng Unit chuẩn cho từng khối Lớp 1-5 */
+const GRADE_UNIT_CONFIG = {
+    1: { totalUnits: 16, reviewAnchors: [4, 8, 12, 16] },
+    2: { totalUnits: 16, reviewAnchors: [4, 8, 12, 16] },
+    3: { totalUnits: 20, reviewAnchors: [5, 10, 15, 20] },
+    4: { totalUnits: 20, reviewAnchors: [5, 10, 15, 20] },
+    5: { totalUnits: 20, reviewAnchors: [5, 10, 15, 20] }
+};
+
+function getGradeConfig(grade) {
+    return GRADE_UNIT_CONFIG[Number(grade)] || { totalUnits: 20, reviewAnchors: [5, 10, 15, 20] };
+}
 
 function escapeHtml(value) {
     return String(value ?? "")
@@ -94,13 +111,16 @@ function buildUnitTopicTitle(grade, unitNum) {
     return String(raw.title).replace(/^Unit\s+\d+\s*:\s*/i, "");
 }
 
+function buildExerciseUrlSafe(grade, unit, moduleName) {
+    if (window.GameBridge && typeof window.GameBridge.buildExerciseUrl === "function") {
+        return window.GameBridge.buildExerciseUrl(grade, unit, moduleName);
+    }
+    return `exercises/lop${grade}/u${unit}/u${unit}-${moduleName}.html`;
+}
+
 function buildUnitCardHtml(grade, i) {
-    const folder = `exercises/lop${grade}/u${i}`;
-    const hasStandaloneExercises = (grade === 5 && i >= 1 && i <= 20);
     const subtitle = buildUnitTopicTitle(grade, i);
-    const attrFor = (suffix) => hasStandaloneExercises
-        ? `data-url="${folder}/u${i}-${suffix}.html"`
-        : `data-open-unit-picker="1" data-grade="${grade}" data-unit="${i}"`;
+    const attrFor = (suffix) => `data-url="${buildExerciseUrlSafe(grade, i, suffix)}" data-grade="${grade}" data-unit="${i}"`;
 
     return `
         <div class="unit-card">
@@ -136,36 +156,38 @@ function buildReviewCardHtml(grade, num) {
                 <h3><span>📘 Review ${num}</span><span class="free-tag">✅ Đã mở khóa</span></h3>
                 <div class="unit-topic-title">📌 Ôn tập tổng hợp (${subtitle})</div>
                 <div class="topic-list">
-                    <div class="topic-btn" data-url="${reviewUrl}#vocab"><span>📖 Từ vựng</span><span>▶</span></div>
-                    <div class="topic-btn" data-url="${reviewUrl}#grammar"><span>💡 Ngữ pháp</span><span>▶</span></div>
-                    <div class="topic-btn" data-url="${reviewUrl}#lesson"><span>📝 Bài học</span><span>▶</span></div>
+                    <div class="topic-btn" data-url="${reviewUrl}#vocab" data-grade="${grade}"><span>📖 Từ vựng</span><span>▶</span></div>
+                    <div class="topic-btn" data-url="${reviewUrl}#grammar" data-grade="${grade}"><span>💡 Ngữ pháp</span><span>▶</span></div>
+                    <div class="topic-btn" data-url="${reviewUrl}#lesson" data-grade="${grade}"><span>📝 Bài học</span><span>▶</span></div>
                 </div>
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
-                <button type="button" class="card-btn" data-url="${reviewUrl}#quiz" style="background:#10b981;">Ôn tập</button>
-                <button type="button" class="card-btn" data-url="${reviewUrl}#summary" style="background:#1e293b;">Thử thách</button>
+                <button type="button" class="card-btn" data-url="${reviewUrl}#quiz" data-grade="${grade}" style="background:#10b981;">Ôn tập</button>
+                <button type="button" class="card-btn" data-url="${reviewUrl}#summary" data-grade="${grade}" style="background:#1e293b;">Thử thách</button>
             </div>
-            <button type="button" class="unit-game-btn" data-url="${reviewUrl}">🎮 Mini-Game Review ${num}</button>
+            <button type="button" class="unit-game-btn" data-url="${reviewUrl}" data-grade="${grade}">🎮 Mini-Game Review ${num}</button>
         </div>
     `;
 }
 
-function buildSemesterReviewCard(semester) {
+function buildSemesterReviewCard(grade, semester) {
+    const cfg = getGradeConfig(grade);
+    const midUnit = Math.floor(cfg.totalUnits / 2);
     if (semester === 1) {
         return `
             <div class="unit-card semester-card" id="first-semester-card">
                 <div>
                     <h3><span>🏆 First Semester Review</span><span class="free-tag">✅ Đã mở khóa</span></h3>
-                    <div class="unit-topic-title">📌 Ôn tập Học kỳ 1 (Unit 1–10)</div>
+                    <div class="unit-topic-title">📌 Ôn tập Học kỳ 1 (Unit 1–${midUnit})</div>
                     <div class="topic-list">
-                        <div class="topic-btn" data-url="${REVIEW_GAME_FILE}?mode=vocab"><span>📖 Từ vựng Học kỳ 1</span><span>▶</span></div>
-                        <div class="topic-btn" data-url="${REVIEW_GAME_FILE}?mode=grammar"><span>💡 Ngữ pháp Học kỳ 1</span><span>▶</span></div>
-                        <div class="topic-btn" data-url="${REVIEW_GAME_FILE}?mode=lesson"><span>📝 Tổ hợp kiến thức</span><span>▶</span></div>
+                        <div class="topic-btn" data-semester-launch="1" data-game-id="memory-match"><span>📖 Từ vựng Học kỳ 1</span><span>▶</span></div>
+                        <div class="topic-btn" data-semester-launch="1" data-game-id="race-game"><span>💡 Ngữ pháp Học kỳ 1</span><span>▶</span></div>
+                        <div class="topic-btn" data-semester-launch="1" data-game-id="supermarket-quiz"><span>📝 Tổ hợp kiến thức</span><span>▶</span></div>
                     </div>
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
                     <button type="button" class="card-btn" id="semesterReviewBtn" style="background:#f59e0b; color:#0f172a;">▶ Ôn tập</button>
-                    <button type="button" class="card-btn" data-url="${REVIEW_GAME_FILE}?mode=challenge" style="background:#1e293b;">▶ Thử thách</button>
+                    <button type="button" class="card-btn" data-url="${REVIEW_GAME_FILE}?mode=challenge&grade=${grade}" style="background:#1e293b;">▶ Thử thách</button>
                 </div>
                 <button type="button" class="unit-game-btn" data-semester-picker="1">🎮 Mini-Game Tổng hợp HK1</button>
             </div>
@@ -175,7 +197,7 @@ function buildSemesterReviewCard(semester) {
         <div class="unit-card second-semester-card" id="second-semester-card">
             <div>
                 <h3><span>🌟 Second Semester Review</span><span class="free-tag">✅ Đã mở khóa</span></h3>
-                <div class="unit-topic-title">📌 Ôn tập Học kỳ 2 (Unit 11–20)</div>
+                <div class="unit-topic-title">📌 Ôn tập Học kỳ 2 (Unit ${midUnit + 1}–${cfg.totalUnits})</div>
                 <div class="topic-list">
                     <div class="topic-btn" data-semester-launch="2" data-game-id="memory-match"><span>📖 Từ vựng Học kỳ 2</span><span>▶</span></div>
                     <div class="topic-btn" data-semester-launch="2" data-game-id="race-game"><span>💡 Ngữ pháp Học kỳ 2</span><span>▶</span></div>
@@ -195,43 +217,36 @@ function loadGradeContent(grade) {
     const app = document.getElementById("app-content");
     if (!app) return;
 
-    const unitCards = [];
-    const isGrade5 = grade === 5;
+    const cfg = getGradeConfig(grade);
+    const midUnit = Math.floor(cfg.totalUnits / 2);
     let startUnit = 1;
-    let endUnit = isGrade5 ? 20 : 10;
+    let endUnit = cfg.totalUnits;
 
-    if (isGrade5) {
-        if (state.semester === "1") { startUnit = 1; endUnit = 10; }
-        else if (state.semester === "2") { startUnit = 11; endUnit = 20; }
-    }
+    if (state.semester === "1") { startUnit = 1; endUnit = midUnit; }
+    else if (state.semester === "2") { startUnit = midUnit + 1; endUnit = cfg.totalUnits; }
 
-    const reviewAnchors = (grade === 1 || grade === 2) ? [4, 8, 12, 16] : [5, 10, 15, 20];
-
+    const unitCards = [];
     for (let i = startUnit; i <= endUnit; i++) {
         unitCards.push(buildUnitCardHtml(grade, i));
-        const reviewIdx = reviewAnchors.indexOf(i);
+        const reviewIdx = cfg.reviewAnchors.indexOf(i);
         if (reviewIdx !== -1) {
             unitCards.push(buildReviewCardHtml(grade, reviewIdx + 1));
         }
-        if (isGrade5 && i === 10 && (state.semester === "all" || state.semester === "1")) {
-            unitCards.push(buildSemesterReviewCard(1));
+        if (i === midUnit && (state.semester === "all" || state.semester === "1")) {
+            unitCards.push(buildSemesterReviewCard(grade, 1));
         }
-        if (isGrade5 && i === 20 && (state.semester === "all" || state.semester === "2")) {
-            unitCards.push(buildSemesterReviewCard(2));
+        if (i === cfg.totalUnits && (state.semester === "all" || state.semester === "2")) {
+            unitCards.push(buildSemesterReviewCard(grade, 2));
         }
     }
 
-    if (!isGrade5) {
-        unitCards.push(buildSemesterReviewCard(1));
-    }
-
-    const semesterTabsHtml = isGrade5 ? `
-        <div class="semester-tabs" role="tablist" aria-label="Chọn học kỳ Lớp 5">
-            <button type="button" class="semester-tab-btn ${state.semester === "all" ? "active" : ""}" data-semester="all">📚 Tất cả (Unit 1–20)</button>
-            <button type="button" class="semester-tab-btn ${state.semester === "1" ? "active" : ""}" data-semester="1">🌱 Học kỳ 1 (Unit 1–10)</button>
-            <button type="button" class="semester-tab-btn ${state.semester === "2" ? "active" : ""}" data-semester="2">🚀 Học kỳ 2 (Unit 11–20)</button>
+    const semesterTabsHtml = `
+        <div class="semester-tabs" role="tablist" aria-label="Chọn học kỳ Lớp ${grade}">
+            <button type="button" class="semester-tab-btn ${state.semester === "all" ? "active" : ""}" data-semester="all">📚 Tất cả (Unit 1–${cfg.totalUnits})</button>
+            <button type="button" class="semester-tab-btn ${state.semester === "1" ? "active" : ""}" data-semester="1">🌱 Học kỳ 1 (Unit 1–${midUnit})</button>
+            <button type="button" class="semester-tab-btn ${state.semester === "2" ? "active" : ""}" data-semester="2">🚀 Học kỳ 2 (Unit ${midUnit + 1}–${cfg.totalUnits})</button>
         </div>
-    ` : "";
+    `;
 
     const allGames = getAllRegisteredGames();
     const totalGames = allGames.length;
@@ -259,7 +274,7 @@ function loadGradeContent(grade) {
 
         <div class="section-heading">
             <h2>Chương trình Lớp ${grade}</h2>
-            <p>${isGrade5 ? "Đầy đủ 20 Unit (Học kỳ 1 & Học kỳ 2) — chọn chủ đề để luyện tập & chơi Mini-Game" : "Chọn chủ đề bên dưới để mở giao diện luyện tập toàn màn hình"}</p>
+            <p>Đầy đủ ${cfg.totalUnits} Unit (Học kỳ 1 &amp; Học kỳ 2) — chọn chủ đề để luyện tập &amp; chơi Mini-Game</p>
         </div>
 
         ${semesterTabsHtml}
@@ -287,7 +302,11 @@ function loadGradeContent(grade) {
     `;
 
     app.querySelectorAll("[data-url]").forEach((el) => {
-        el.addEventListener("click", () => openExercise(el.dataset.url));
+        el.addEventListener("click", () => {
+            if (el.dataset.grade) state.grade = Number(el.dataset.grade);
+            if (el.dataset.unit) state.unit = Number(el.dataset.unit);
+            openExercise(el.dataset.url);
+        });
     });
     app.querySelectorAll("[data-open-unit-picker]").forEach((el) => {
         el.addEventListener("click", () => openUnitGamePicker(Number(el.dataset.grade), Number(el.dataset.unit)));
@@ -314,7 +333,9 @@ function loadGradeContent(grade) {
         });
     });
 
-    document.getElementById("heroStartBtn")?.addEventListener("click", () => openExercise(`${REVIEW_GAME_FILE}?mode=challenge`));
+    document.getElementById("heroStartBtn")?.addEventListener("click", () => {
+        openExercise(buildExerciseUrlSafe(grade, 1, "vocab"));
+    });
     document.getElementById("heroMarathonBtn")?.addEventListener("click", openMarathonSelector);
     document.getElementById("heroHubBtn")?.addEventListener("click", () => {
         document.getElementById("classroom-game-hub")?.scrollIntoView({ behavior: "smooth" });
@@ -410,6 +431,8 @@ function renderGameHub(filter = "all", targetGridId = "game-hub-grid", unitConte
 }
 
 function openUnitGamePicker(grade, unit) {
+    state.grade = Number(grade);
+    state.unit = Number(unit);
     const unitData = window.GameBridge ? window.GameBridge.getUnitData(grade, unit) : null;
     const context = unitData || {
         source: "unit",
@@ -434,7 +457,9 @@ function openUnitGamePicker(grade, unit) {
 function openSemesterGamePicker(grade, semester) {
     const semData = window.GameBridge ? window.GameBridge.getSemesterData(grade, semester) : null;
     if (!semData) {
-        openUnitGamePicker(grade, semester === 2 ? 11 : 1);
+        const cfg = getGradeConfig(grade);
+        const midUnit = Math.floor(cfg.totalUnits / 2);
+        openUnitGamePicker(grade, semester === 2 ? midUnit + 1 : 1);
         return;
     }
     const titleEl = document.getElementById("game-picker-title");
@@ -456,6 +481,9 @@ function launchRegisteredGame(gameId, context) {
     const game = games.find((g) => g.id === gameId);
     if (!game) return;
 
+    const targetGrade = context?.grade || state.grade || 5;
+    const targetUnit = context?.unit || state.unit || 1;
+
     if (window.GameBridge) {
         if (game.isCustom && !context) {
             window.GameBridge.setActivePayload({
@@ -470,8 +498,11 @@ function launchRegisteredGame(gameId, context) {
                 questions: game.questions || []
             });
         } else {
-            const fallbackUnit = window.GameBridge.getUnitData(5, 1) || {
-                unitTitle: "Kho Luyện Tập Tổng Hợp",
+            const fallbackUnit = window.GameBridge.getUnitData(targetGrade, targetUnit) || {
+                source: "unit",
+                grade: targetGrade,
+                unit: targetUnit,
+                unitTitle: `Lớp ${targetGrade} - Unit ${targetUnit}`,
                 vocabulary: [],
                 questions: []
             };
@@ -481,7 +512,7 @@ function launchRegisteredGame(gameId, context) {
 
     closeGamePicker();
     const targetUrl = window.GameBridge
-        ? window.GameBridge.buildGameUrl(game.file, { title: game.title, skill: game.skillLabel })
+        ? window.GameBridge.buildGameUrl(game.file, { title: game.title, skill: game.skillLabel, grade: targetGrade, unit: targetUnit })
         : game.file;
     openExercise(targetUrl);
 }
@@ -493,10 +524,6 @@ function openMarathonSelector() {
         return;
     }
     document.getElementById("classroom-game-hub")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function closeMarathonSelector() {
-    closeGamePicker();
 }
 
 function openExercise(url) {
@@ -583,6 +610,12 @@ function bindStaticEvents() {
 }
 
 function initApp() {
+    const params = new URLSearchParams(window.location.search);
+    const gParam = Number(params.get("grade"));
+    if (gParam >= 1 && gParam <= 5) state.grade = gParam;
+    const uParam = Number(params.get("unit"));
+    if (uParam >= 1) state.unit = uParam;
+
     initCalendarAndTheme();
     bindStaticEvents();
     renderNav();

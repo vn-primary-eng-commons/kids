@@ -277,15 +277,17 @@
                 }
                 const params = new URLSearchParams(window.location.search);
                 const url = new URL(src, window.location.href);
-                if (params.get("grade")) url.searchParams.set("grade", params.get("grade"));
-                if (params.get("unit")) url.searchParams.set("unit", params.get("unit"));
+                const activeGrade = (typeof window.getActiveGrade === "function" ? window.getActiveGrade() : null) || params.get("grade") || "5";
+                const activeUnit = (typeof window.getActiveUnit === "function" ? window.getActiveUnit() : null) || params.get("unit") || "";
+                if (activeGrade) url.searchParams.set("grade", String(activeGrade));
+                if (activeUnit) url.searchParams.set("unit", String(activeUnit));
                 frame.src = url.toString();
                 overlay.classList.add("open");
                 overlay.style.display = "flex";
                 document.title = title ? `${title} - Global Success Online` : "Global Success Online";
             }
 
-                        function hydrateGamePicker() {
+            function hydrateGamePicker() {
                 const grid = document.getElementById("game-picker-grid");
                 if (!grid) return;
                 grid.innerHTML = GAMES_CATALOG.map((g) => `
