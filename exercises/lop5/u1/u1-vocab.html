@@ -92,7 +92,7 @@
       display: inline-flex; align-items: center; justify-content: center;
     }
     .letter-slot.blank { border-style: dashed; border-color: var(--primary); background: #eff6ff; color: var(--primary); }
-    .letter-slot.filled { border-style: solid; border-color: var(--teal); background: #ccfbf1; color: var(--teal); }
+    .letter-slot.filled { border-style: solid; border-color: var(--teal); background: #ccfbf1; color: var(--teal); cursor: pointer; }
     .letter-bank { display: flex; flex-wrap: wrap; gap: 10px; }
     .letter-btn {
       min-width: 52px; height: 52px; border-radius: 12px; border: 2px solid var(--border);
@@ -367,7 +367,7 @@
         const slotsHtml = task.word.split("").map((ch, idx) => {
           const bPos = task.blanks.indexOf(idx);
           if (bPos === -1) return `<span class="letter-slot">${ch}</span>`;
-          const filled = state.pickedLetters[bPos];
+          const filled = state.pickedLetters[bPos]?.ch;
           return `<span class="letter-slot ${filled ? "filled" : "blank"}">${filled || "_"}</span>`;
         }).join("");
 
@@ -406,6 +406,12 @@
           if (state.answered || state.pickedLetters.length >= needed) return;
           playTone("click");
           state.pickedLetters.push({ idx: Number(b.dataset.lidx), ch: b.dataset.ch });
+          render();
+        }));
+        stage.querySelectorAll(".letter-slot.filled").forEach((s) => s.addEventListener("click", () => {
+          if (state.answered || state.pickedLetters.length === 0) return;
+          playTone("click");
+          state.pickedLetters.pop();
           render();
         }));
         document.getElementById("clearWordBtn").addEventListener("click", () => { playTone("click"); state.pickedLetters = []; render(); });
