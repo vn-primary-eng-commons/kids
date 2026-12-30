@@ -307,44 +307,12 @@
                 btn.addEventListener("click", () => openGameInOverlay(btn.dataset.gameSrc, btn.dataset.gameTitle));
             });
 
-            const closePickerBtn = document.getElementById("closeGamePickerBtn");
-            if (closePickerBtn) {
-                closePickerBtn.addEventListener("click", () => {
-                    const modal = document.getElementById("game-picker-modal");
-                    if (modal) modal.classList.remove("open");
-                });
-            }
-
-            const closeOverlay = () => {
-                const overlay = document.getElementById("exercise-overlay");
-                const frame = document.getElementById("exercise-frame");
-                if (frame) frame.src = "";
-                if (overlay) {
-                    overlay.classList.remove("open");
-                    overlay.style.display = "none";
-                }
-                document.title = "Global Success Online - Tiếng Anh Tiểu Học";
-            };
-            ["backExerciseBtn", "closeExerciseBtn"].forEach((id) => {
-                const b = document.getElementById(id);
-                if (b) b.addEventListener("click", closeOverlay);
-            });
-
-            const fsBtn = document.getElementById("fs-btn");
-            if (fsBtn) {
-                fsBtn.addEventListener("click", () => {
-                    const frame = document.getElementById("exercise-frame");
-                    const target = frame || document.documentElement;
-                    if (!document.fullscreenElement) target.requestFullscreen?.().catch(() => {});
-                    else document.exitFullscreen?.().catch(() => {});
-                });
-            }
-
             window.addEventListener("DOMContentLoaded", () => {
-                
-                hydrateGamePicker();
+                if (!document.getElementById("game-picker-grid")?.children.length) {
+                    hydrateGamePicker();
+                }
             });
-            })();
+        })();
     </script>
 </body>
 </html>
