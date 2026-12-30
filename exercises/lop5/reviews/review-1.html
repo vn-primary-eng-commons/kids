@@ -21,7 +21,7 @@
       background: linear-gradient(135deg, #dbeafe, var(--bg) 55%, #ccfbf1);
       color: var(--text); font-size: clamp(18px, 1.25vw, 23px); touch-action: manipulation;
     }
-    .app-shell { width: 100%; max-width: 1680px; margin: 0 auto; padding: 18px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+    .app-shell { width: 100%; max-width: min(1760px, 98vw); margin: 0 auto; padding: 18px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
     .topbar {
       background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
       padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
@@ -82,6 +82,7 @@
       .top-actions, .step-tabs, .bottom-actions, .btn { display: none; }
       .stage, .grammar-card, .vocab-card { box-shadow: none; border-color: #000; background: #fff; }
     }
+      body.tv-mode .app-shell, :fullscreen .app-shell { max-width: none; }
   </style>
 </head>
 <body>

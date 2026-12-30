@@ -32,7 +32,8 @@
       padding: 16px;
     }
     .app-shell {
-      max-width: 1280px;
+      width: 100%;
+      max-width: min(1760px, 98vw);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -263,6 +264,7 @@
     @media (max-width: 640px) {
       .match-board { grid-template-columns: 1fr; }
     }
+      body.tv-mode .app-shell, :fullscreen .app-shell { max-width: none; }
   </style>
 </head>
 <body>

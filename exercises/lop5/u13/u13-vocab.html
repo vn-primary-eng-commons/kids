@@ -77,6 +77,7 @@
     .score-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 1.05rem; background: #e0f2fe; color: #0369a1; border: 2px solid #38bdf8; }
     .bottom-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 16px; border-top: 2px solid #e2e8f0; }
     @media print { .top-actions, .step-tabs, .bottom-actions, .mini-speak-btn { display: none !important; } body { background: #fff; } }
+      body.tv-mode .app-shell, :fullscreen .app-shell { max-width: none; }
   </style>
 </head>
 <body>
