@@ -1,484 +1,2389 @@
 {
-  "u1": {
-    "city": "audio/lop5/u1/city.mp3",
-    "class": "audio/lop5/u1/class.mp3",
-    "countryside": "audio/lop5/u1/countryside.mp3",
-    "dolphin": "audio/lop5/u1/dolphin.mp3",
-    "pink": "audio/lop5/u1/pink.mp3",
-    "sandwich": "audio/lop5/u1/sandwich.mp3",
-    "table_tennis": "audio/lop5/u1/table_tennis.mp3",
-    "ex_1": "audio/lop5/u1/ex_1.mp3",
-    "ex_2": "audio/lop5/u1/ex_2.mp3",
-    "ex_3": "audio/lop5/u1/ex_3.mp3",
-    "ex_4": "audio/lop5/u1/ex_4.mp3",
-    "ex_5": "audio/lop5/u1/ex_5.mp3",
-    "ex_6": "audio/lop5/u1/ex_6.mp3",
-    "ex_7": "audio/lop5/u1/ex_7.mp3",
-    "q_1": "audio/lop5/u1/q_1.mp3",
-    "q_2": "audio/lop5/u1/q_2.mp3",
-    "q_3": "audio/lop5/u1/q_3.mp3",
-    "q_4": "audio/lop5/u1/q_4.mp3",
-    "q_5": "audio/lop5/u1/q_5.mp3",
-    "q_6": "audio/lop5/u1/q_6.mp3"
+  "version": 2,
+  "curriculum": "Global Success 5",
+  "audio_root": "audio/lop5",
+  "updated_at": "2026-12-30",
+  "presets": {
+    "natural-kids": {
+      "voices": [
+        "en-US-AnaNeural",
+        "en-GB-MaisieNeural",
+        "en-US-JennyNeural"
+      ],
+      "rate": "-4%",
+      "pitch": "+2Hz"
+    },
+    "clear-teacher": {
+      "voices": [
+        "en-GB-SoniaNeural",
+        "en-US-AriaNeural"
+      ],
+      "rate": "-8%",
+      "pitch": "+0Hz"
+    },
+    "expressive-mix": {
+      "voices": [
+        "en-US-AnaNeural",
+        "en-GB-MaisieNeural",
+        "en-US-JennyNeural",
+        "en-GB-RyanNeural"
+      ],
+      "rate": "-5%",
+      "pitch": "+1Hz"
+    }
   },
-  "u2": {
-    "building": "audio/lop5/u2/building.mp3",
-    "flat": "audio/lop5/u2/flat.mp3",
-    "house": "audio/lop5/u2/house.mp3",
-    "tower": "audio/lop5/u2/tower.mp3",
-    "address": "audio/lop5/u2/address.mp3",
-    "fifteen": "audio/lop5/u2/fifteen.mp3",
-    "sixteen": "audio/lop5/u2/sixteen.mp3",
-    "twenty_three": "audio/lop5/u2/twenty_three.mp3",
-    "thirty_eight": "audio/lop5/u2/thirty_eight.mp3",
-    "ninety_three": "audio/lop5/u2/ninety_three.mp3",
-    "one_hundred_and_sixteen": "audio/lop5/u2/one_hundred_and_sixteen.mp3",
-    "ex_1": "audio/lop5/u2/ex_1.mp3",
-    "ex_2": "audio/lop5/u2/ex_2.mp3",
-    "ex_3": "audio/lop5/u2/ex_3.mp3",
-    "ex_4": "audio/lop5/u2/ex_4.mp3",
-    "ex_5": "audio/lop5/u2/ex_5.mp3",
-    "ex_6": "audio/lop5/u2/ex_6.mp3",
-    "ex_7": "audio/lop5/u2/ex_7.mp3",
-    "ex_8": "audio/lop5/u2/ex_8.mp3",
-    "ex_9": "audio/lop5/u2/ex_9.mp3",
-    "ex_10": "audio/lop5/u2/ex_10.mp3",
-    "ex_11": "audio/lop5/u2/ex_11.mp3",
-    "q_1": "audio/lop5/u2/q_1.mp3",
-    "q_2": "audio/lop5/u2/q_2.mp3",
-    "q_3": "audio/lop5/u2/q_3.mp3",
-    "q_4": "audio/lop5/u2/q_4.mp3"
+  "units": {
+    "u1": {
+      "dir": "u1",
+      "manifest": "u1/manifest.json",
+      "entries": {
+        "city": {
+          "file": "city.mp3",
+          "path": "audio/lop5/u1/city.mp3",
+          "size": 11232
+        },
+        "class": {
+          "file": "class.mp3",
+          "path": "audio/lop5/u1/class.mp3",
+          "size": 11232
+        },
+        "countryside": {
+          "file": "countryside.mp3",
+          "path": "audio/lop5/u1/countryside.mp3",
+          "size": 11664
+        },
+        "dolphin": {
+          "file": "dolphin.mp3",
+          "path": "audio/lop5/u1/dolphin.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u1/ex_1.mp3",
+          "size": 15408
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u1/ex_2.mp3",
+          "size": 11232
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u1/ex_3.mp3",
+          "size": 31824
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u1/ex_4.mp3",
+          "size": 20304
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u1/ex_5.mp3",
+          "size": 18144
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u1/ex_6.mp3",
+          "size": 11232
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u1/ex_7.mp3",
+          "size": 22176
+        },
+        "pink": {
+          "file": "pink.mp3",
+          "path": "audio/lop5/u1/pink.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u1/q_1.mp3",
+          "size": 24336
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u1/q_2.mp3",
+          "size": 11232
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u1/q_3.mp3",
+          "size": 11232
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u1/q_4.mp3",
+          "size": 24336
+        },
+        "q 5": {
+          "file": "q_5.mp3",
+          "path": "audio/lop5/u1/q_5.mp3",
+          "size": 11232
+        },
+        "q 6": {
+          "file": "q_6.mp3",
+          "path": "audio/lop5/u1/q_6.mp3",
+          "size": 11232
+        },
+        "sandwich": {
+          "file": "sandwich.mp3",
+          "path": "audio/lop5/u1/sandwich.mp3",
+          "size": 11664
+        },
+        "table tennis": {
+          "file": "table_tennis.mp3",
+          "path": "audio/lop5/u1/table_tennis.mp3",
+          "size": 12816
+        }
+      }
+    },
+    "u2": {
+      "dir": "u2",
+      "manifest": "u2/manifest.json",
+      "entries": {
+        "address": {
+          "file": "address.mp3",
+          "path": "audio/lop5/u2/address.mp3",
+          "size": 11232
+        },
+        "building": {
+          "file": "building.mp3",
+          "path": "audio/lop5/u2/building.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u2/ex_1.mp3",
+          "size": 15120
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u2/ex_10.mp3",
+          "size": 11232
+        },
+        "ex 11": {
+          "file": "ex_11.mp3",
+          "path": "audio/lop5/u2/ex_11.mp3",
+          "size": 11232
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u2/ex_2.mp3",
+          "size": 14832
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u2/ex_3.mp3",
+          "size": 16848
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u2/ex_4.mp3",
+          "size": 20880
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u2/ex_5.mp3",
+          "size": 11232
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u2/ex_6.mp3",
+          "size": 21168
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u2/ex_7.mp3",
+          "size": 18864
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u2/ex_8.mp3",
+          "size": 11232
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u2/ex_9.mp3",
+          "size": 11232
+        },
+        "fifteen": {
+          "file": "fifteen.mp3",
+          "path": "audio/lop5/u2/fifteen.mp3",
+          "size": 11232
+        },
+        "flat": {
+          "file": "flat.mp3",
+          "path": "audio/lop5/u2/flat.mp3",
+          "size": 11232
+        },
+        "house": {
+          "file": "house.mp3",
+          "path": "audio/lop5/u2/house.mp3",
+          "size": 11232
+        },
+        "ninety three": {
+          "file": "ninety_three.mp3",
+          "path": "audio/lop5/u2/ninety_three.mp3",
+          "size": 11376
+        },
+        "one hundred and sixteen": {
+          "file": "one_hundred_and_sixteen.mp3",
+          "path": "audio/lop5/u2/one_hundred_and_sixteen.mp3",
+          "size": 17136
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u2/q_1.mp3",
+          "size": 11232
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u2/q_2.mp3",
+          "size": 59328
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u2/q_3.mp3",
+          "size": 11232
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u2/q_4.mp3",
+          "size": 59328
+        },
+        "sixteen": {
+          "file": "sixteen.mp3",
+          "path": "audio/lop5/u2/sixteen.mp3",
+          "size": 11520
+        },
+        "thirty eight": {
+          "file": "thirty_eight.mp3",
+          "path": "audio/lop5/u2/thirty_eight.mp3",
+          "size": 11232
+        },
+        "tower": {
+          "file": "tower.mp3",
+          "path": "audio/lop5/u2/tower.mp3",
+          "size": 11232
+        },
+        "twenty three": {
+          "file": "twenty_three.mp3",
+          "path": "audio/lop5/u2/twenty_three.mp3",
+          "size": 11376
+        }
+      }
+    },
+    "u3": {
+      "dir": "u3",
+      "manifest": "u3/manifest.json",
+      "entries": {
+        "active": {
+          "file": "active.mp3",
+          "path": "audio/lop5/u3/active.mp3",
+          "size": 11232
+        },
+        "american": {
+          "file": "american.mp3",
+          "path": "audio/lop5/u3/american.mp3",
+          "size": 11376
+        },
+        "australian": {
+          "file": "australian.mp3",
+          "path": "audio/lop5/u3/australian.mp3",
+          "size": 11664
+        },
+        "clever": {
+          "file": "clever.mp3",
+          "path": "audio/lop5/u3/clever.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u3/ex_1.mp3",
+          "size": 14112
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u3/ex_2.mp3",
+          "size": 32832
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u3/ex_3.mp3",
+          "size": 11232
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u3/ex_4.mp3",
+          "size": 17712
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u3/ex_5.mp3",
+          "size": 36144
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u3/ex_6.mp3",
+          "size": 20016
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u3/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u3/ex_8.mp3",
+          "size": 21168
+        },
+        "friendly": {
+          "file": "friendly.mp3",
+          "path": "audio/lop5/u3/friendly.mp3",
+          "size": 11232
+        },
+        "helpful": {
+          "file": "helpful.mp3",
+          "path": "audio/lop5/u3/helpful.mp3",
+          "size": 11232
+        },
+        "japanese": {
+          "file": "japanese.mp3",
+          "path": "audio/lop5/u3/japanese.mp3",
+          "size": 11520
+        },
+        "malaysian": {
+          "file": "malaysian.mp3",
+          "path": "audio/lop5/u3/malaysian.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u3/q_1.mp3",
+          "size": 51552
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u3/q_2.mp3",
+          "size": 54864
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u3/q_3.mp3",
+          "size": 51552
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u3/q_4.mp3",
+          "size": 54864
+        }
+      }
+    },
+    "u4": {
+      "dir": "u4",
+      "manifest": "u4/manifest.json",
+      "entries": {
+        "always": {
+          "file": "always.mp3",
+          "path": "audio/lop5/u4/always.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u4/ex_1.mp3",
+          "size": 22752
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u4/ex_10.mp3",
+          "size": 15984
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u4/ex_2.mp3",
+          "size": 24336
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u4/ex_3.mp3",
+          "size": 25200
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u4/ex_4.mp3",
+          "size": 23472
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u4/ex_5.mp3",
+          "size": 21312
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u4/ex_6.mp3",
+          "size": 21744
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u4/ex_7.mp3",
+          "size": 21312
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u4/ex_8.mp3",
+          "size": 23616
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u4/ex_9.mp3",
+          "size": 26064
+        },
+        "go for a walk": {
+          "file": "go_for_a_walk.mp3",
+          "path": "audio/lop5/u4/go_for_a_walk.mp3",
+          "size": 13104
+        },
+        "never": {
+          "file": "never.mp3",
+          "path": "audio/lop5/u4/never.mp3",
+          "size": 11232
+        },
+        "often": {
+          "file": "often.mp3",
+          "path": "audio/lop5/u4/often.mp3",
+          "size": 11232
+        },
+        "play the violin": {
+          "file": "play_the_violin.mp3",
+          "path": "audio/lop5/u4/play_the_violin.mp3",
+          "size": 13536
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u4/q_1.mp3",
+          "size": 54144
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u4/q_2.mp3",
+          "size": 49536
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u4/q_3.mp3",
+          "size": 54144
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u4/q_4.mp3",
+          "size": 49536
+        },
+        "rarely": {
+          "file": "rarely.mp3",
+          "path": "audio/lop5/u4/rarely.mp3",
+          "size": 11232
+        },
+        "sometimes": {
+          "file": "sometimes.mp3",
+          "path": "audio/lop5/u4/sometimes.mp3",
+          "size": 12096
+        },
+        "surf the internet": {
+          "file": "surf_the_internet.mp3",
+          "path": "audio/lop5/u4/surf_the_internet.mp3",
+          "size": 13968
+        },
+        "usually": {
+          "file": "usually.mp3",
+          "path": "audio/lop5/u4/usually.mp3",
+          "size": 11232
+        },
+        "water the flowers": {
+          "file": "water_the_flowers.mp3",
+          "path": "audio/lop5/u4/water_the_flowers.mp3",
+          "size": 14688
+        }
+      }
+    },
+    "u5": {
+      "dir": "u5",
+      "manifest": "u5/manifest.json",
+      "entries": {
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u5/ex_1.mp3",
+          "size": 21456
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u5/ex_2.mp3",
+          "size": 11232
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u5/ex_3.mp3",
+          "size": 20592
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u5/ex_4.mp3",
+          "size": 11232
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u5/ex_5.mp3",
+          "size": 11232
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u5/ex_6.mp3",
+          "size": 11232
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u5/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u5/ex_8.mp3",
+          "size": 11232
+        },
+        "firefighter": {
+          "file": "firefighter.mp3",
+          "path": "audio/lop5/u5/firefighter.mp3",
+          "size": 11952
+        },
+        "gardener": {
+          "file": "gardener.mp3",
+          "path": "audio/lop5/u5/gardener.mp3",
+          "size": 11232
+        },
+        "grow flowers": {
+          "file": "grow_flowers.mp3",
+          "path": "audio/lop5/u5/grow_flowers.mp3",
+          "size": 13248
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u5/q_1.mp3",
+          "size": 48528
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u5/q_2.mp3",
+          "size": 56592
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u5/q_3.mp3",
+          "size": 48528
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u5/q_4.mp3",
+          "size": 56592
+        },
+        "report the news": {
+          "file": "report_the_news.mp3",
+          "path": "audio/lop5/u5/report_the_news.mp3",
+          "size": 13536
+        },
+        "reporter": {
+          "file": "reporter.mp3",
+          "path": "audio/lop5/u5/reporter.mp3",
+          "size": 11232
+        },
+        "teach children": {
+          "file": "teach_children.mp3",
+          "path": "audio/lop5/u5/teach_children.mp3",
+          "size": 12672
+        },
+        "write stories": {
+          "file": "write_stories.mp3",
+          "path": "audio/lop5/u5/write_stories.mp3",
+          "size": 13104
+        },
+        "writer": {
+          "file": "writer.mp3",
+          "path": "audio/lop5/u5/writer.mp3",
+          "size": 11232
+        }
+      }
+    },
+    "u6": {
+      "dir": "u6",
+      "manifest": "u6/manifest.json",
+      "entries": {
+        "corridor": {
+          "file": "corridor.mp3",
+          "path": "audio/lop5/u6/corridor.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u6/ex_1.mp3",
+          "size": 20880
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u6/ex_2.mp3",
+          "size": 20304
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u6/ex_3.mp3",
+          "size": 21744
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u6/ex_4.mp3",
+          "size": 19584
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u6/ex_5.mp3",
+          "size": 21744
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u6/ex_6.mp3",
+          "size": 22176
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u6/ex_7.mp3",
+          "size": 20448
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u6/ex_8.mp3",
+          "size": 31680
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u6/ex_9.mp3",
+          "size": 21744
+        },
+        "first floor": {
+          "file": "first_floor.mp3",
+          "path": "audio/lop5/u6/first_floor.mp3",
+          "size": 12240
+        },
+        "go along": {
+          "file": "go_along.mp3",
+          "path": "audio/lop5/u6/go_along.mp3",
+          "size": 11232
+        },
+        "go downstairs": {
+          "file": "go_downstairs.mp3",
+          "path": "audio/lop5/u6/go_downstairs.mp3",
+          "size": 13968
+        },
+        "go past": {
+          "file": "go_past.mp3",
+          "path": "audio/lop5/u6/go_past.mp3",
+          "size": 11520
+        },
+        "go upstairs": {
+          "file": "go_upstairs.mp3",
+          "path": "audio/lop5/u6/go_upstairs.mp3",
+          "size": 12960
+        },
+        "ground floor": {
+          "file": "ground_floor.mp3",
+          "path": "audio/lop5/u6/ground_floor.mp3",
+          "size": 12384
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u6/q_1.mp3",
+          "size": 50112
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u6/q_2.mp3",
+          "size": 52128
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u6/q_3.mp3",
+          "size": 50112
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u6/q_4.mp3",
+          "size": 52128
+        },
+        "second floor": {
+          "file": "second_floor.mp3",
+          "path": "audio/lop5/u6/second_floor.mp3",
+          "size": 12672
+        },
+        "third floor": {
+          "file": "third_floor.mp3",
+          "path": "audio/lop5/u6/third_floor.mp3",
+          "size": 11952
+        }
+      }
+    },
+    "u7": {
+      "dir": "u7",
+      "manifest": "u7/manifest.json",
+      "entries": {
+        "difficult": {
+          "file": "difficult.mp3",
+          "path": "audio/lop5/u7/difficult.mp3",
+          "size": 11232
+        },
+        "do projects": {
+          "file": "do_projects.mp3",
+          "path": "audio/lop5/u7/do_projects.mp3",
+          "size": 12528
+        },
+        "easy": {
+          "file": "easy.mp3",
+          "path": "audio/lop5/u7/easy.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u7/ex_1.mp3",
+          "size": 17712
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u7/ex_10.mp3",
+          "size": 21168
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u7/ex_2.mp3",
+          "size": 16416
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u7/ex_3.mp3",
+          "size": 19584
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u7/ex_4.mp3",
+          "size": 21312
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u7/ex_5.mp3",
+          "size": 19584
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u7/ex_6.mp3",
+          "size": 21312
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u7/ex_7.mp3",
+          "size": 19584
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u7/ex_8.mp3",
+          "size": 26784
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u7/ex_9.mp3",
+          "size": 19152
+        },
+        "fun": {
+          "file": "fun.mp3",
+          "path": "audio/lop5/u7/fun.mp3",
+          "size": 11232
+        },
+        "good for group work": {
+          "file": "good_for_group_work.mp3",
+          "path": "audio/lop5/u7/good_for_group_work.mp3",
+          "size": 14112
+        },
+        "interesting": {
+          "file": "interesting.mp3",
+          "path": "audio/lop5/u7/interesting.mp3",
+          "size": 11520
+        },
+        "play games": {
+          "file": "play_games.mp3",
+          "path": "audio/lop5/u7/play_games.mp3",
+          "size": 11952
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u7/q_1.mp3",
+          "size": 52416
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u7/q_2.mp3",
+          "size": 52560
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u7/q_3.mp3",
+          "size": 52416
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u7/q_4.mp3",
+          "size": 52560
+        },
+        "read books": {
+          "file": "read_books.mp3",
+          "path": "audio/lop5/u7/read_books.mp3",
+          "size": 11952
+        },
+        "solve maths problems": {
+          "file": "solve_maths_problems.mp3",
+          "path": "audio/lop5/u7/solve_maths_problems.mp3",
+          "size": 16992
+        },
+        "useful": {
+          "file": "useful.mp3",
+          "path": "audio/lop5/u7/useful.mp3",
+          "size": 11232
+        }
+      }
+    },
+    "u8": {
+      "dir": "u8",
+      "manifest": "u8/manifest.json",
+      "entries": {
+        "above": {
+          "file": "above.mp3",
+          "path": "audio/lop5/u8/above.mp3",
+          "size": 11232
+        },
+        "beside": {
+          "file": "beside.mp3",
+          "path": "audio/lop5/u8/beside.mp3",
+          "size": 11232
+        },
+        "crayon": {
+          "file": "crayon.mp3",
+          "path": "audio/lop5/u8/crayon.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u8/ex_1.mp3",
+          "size": 23040
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u8/ex_2.mp3",
+          "size": 20304
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u8/ex_3.mp3",
+          "size": 11232
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u8/ex_4.mp3",
+          "size": 16416
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u8/ex_5.mp3",
+          "size": 16992
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u8/ex_6.mp3",
+          "size": 17136
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u8/ex_7.mp3",
+          "size": 19152
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u8/ex_8.mp3",
+          "size": 20160
+        },
+        "glue stick": {
+          "file": "glue_stick.mp3",
+          "path": "audio/lop5/u8/glue_stick.mp3",
+          "size": 11520
+        },
+        "in front of": {
+          "file": "in_front_of.mp3",
+          "path": "audio/lop5/u8/in_front_of.mp3",
+          "size": 12096
+        },
+        "pencil sharpener": {
+          "file": "pencil_sharpener.mp3",
+          "path": "audio/lop5/u8/pencil_sharpener.mp3",
+          "size": 13824
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u8/q_1.mp3",
+          "size": 52560
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u8/q_2.mp3",
+          "size": 12240
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u8/q_3.mp3",
+          "size": 52560
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u8/q_4.mp3",
+          "size": 12240
+        },
+        "set square": {
+          "file": "set_square.mp3",
+          "path": "audio/lop5/u8/set_square.mp3",
+          "size": 12096
+        },
+        "under": {
+          "file": "under.mp3",
+          "path": "audio/lop5/u8/under.mp3",
+          "size": 11232
+        }
+      }
+    },
+    "u9": {
+      "dir": "u9",
+      "manifest": "u9/manifest.json",
+      "entries": {
+        "aquarium": {
+          "file": "aquarium.mp3",
+          "path": "audio/lop5/u9/aquarium.mp3",
+          "size": 11376
+        },
+        "campsite": {
+          "file": "campsite.mp3",
+          "path": "audio/lop5/u9/campsite.mp3",
+          "size": 11232
+        },
+        "dance around the campfire": {
+          "file": "dance_around_the_campfire.mp3",
+          "path": "audio/lop5/u9/dance_around_the_campfire.mp3",
+          "size": 16992
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u9/ex_1.mp3",
+          "size": 24336
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u9/ex_2.mp3",
+          "size": 18720
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u9/ex_3.mp3",
+          "size": 18000
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u9/ex_4.mp3",
+          "size": 18000
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u9/ex_5.mp3",
+          "size": 22320
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u9/ex_6.mp3",
+          "size": 18000
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u9/ex_7.mp3",
+          "size": 18720
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u9/ex_8.mp3",
+          "size": 20448
+        },
+        "funfair": {
+          "file": "funfair.mp3",
+          "path": "audio/lop5/u9/funfair.mp3",
+          "size": 11232
+        },
+        "listen to music": {
+          "file": "listen_to_music.mp3",
+          "path": "audio/lop5/u9/listen_to_music.mp3",
+          "size": 14256
+        },
+        "play chess": {
+          "file": "play_chess.mp3",
+          "path": "audio/lop5/u9/play_chess.mp3",
+          "size": 11520
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u9/q_1.mp3",
+          "size": 52416
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u9/q_2.mp3",
+          "size": 62640
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u9/q_3.mp3",
+          "size": 52416
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u9/q_4.mp3",
+          "size": 62640
+        },
+        "theatre": {
+          "file": "theatre.mp3",
+          "path": "audio/lop5/u9/theatre.mp3",
+          "size": 11232
+        },
+        "watch the fish": {
+          "file": "watch_the_fish.mp3",
+          "path": "audio/lop5/u9/watch_the_fish.mp3",
+          "size": 12528
+        }
+      }
+    },
+    "u10": {
+      "dir": "u10",
+      "manifest": "u10/manifest.json",
+      "entries": {
+        "ba na hills": {
+          "file": "ba_na_hills.mp3",
+          "path": "audio/lop5/u10/ba_na_hills.mp3",
+          "size": 13680
+        },
+        "bai dinh pagoda": {
+          "file": "bai_dinh_pagoda.mp3",
+          "path": "audio/lop5/u10/bai_dinh_pagoda.mp3",
+          "size": 13392
+        },
+        "december": {
+          "file": "december.mp3",
+          "path": "audio/lop5/u10/december.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u10/ex_1.mp3",
+          "size": 22320
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u10/ex_10.mp3",
+          "size": 20592
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u10/ex_2.mp3",
+          "size": 22608
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u10/ex_3.mp3",
+          "size": 19728
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u10/ex_4.mp3",
+          "size": 20736
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u10/ex_5.mp3",
+          "size": 24480
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u10/ex_6.mp3",
+          "size": 22608
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u10/ex_7.mp3",
+          "size": 19152
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u10/ex_8.mp3",
+          "size": 20304
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u10/ex_9.mp3",
+          "size": 18720
+        },
+        "hoan kiem lake": {
+          "file": "hoan_kiem_lake.mp3",
+          "path": "audio/lop5/u10/hoan_kiem_lake.mp3",
+          "size": 13392
+        },
+        "november": {
+          "file": "november.mp3",
+          "path": "audio/lop5/u10/november.mp3",
+          "size": 11232
+        },
+        "old buildings": {
+          "file": "old_buildings.mp3",
+          "path": "audio/lop5/u10/old_buildings.mp3",
+          "size": 13104
+        },
+        "plant trees": {
+          "file": "plant_trees.mp3",
+          "path": "audio/lop5/u10/plant_trees.mp3",
+          "size": 12816
+        },
+        "play games": {
+          "file": "play_games.mp3",
+          "path": "audio/lop5/u10/play_games.mp3",
+          "size": 11952
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u10/q_1.mp3",
+          "size": 52704
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u10/q_2.mp3",
+          "size": 62208
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u10/q_3.mp3",
+          "size": 52704
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u10/q_4.mp3",
+          "size": 62208
+        },
+        "suoi tien theme park": {
+          "file": "suoi_tien_theme_park.mp3",
+          "path": "audio/lop5/u10/suoi_tien_theme_park.mp3",
+          "size": 17280
+        },
+        "walk around the lake": {
+          "file": "walk_around_the_lake.mp3",
+          "path": "audio/lop5/u10/walk_around_the_lake.mp3",
+          "size": 14400
+        }
+      }
+    },
+    "u11": {
+      "dir": "u11",
+      "manifest": "u11/manifest.json",
+      "entries": {
+        "buy souvenirs": {
+          "file": "buy_souvenirs.mp3",
+          "path": "audio/lop5/u11/buy_souvenirs.mp3",
+          "size": 13536
+        },
+        "collect seashells": {
+          "file": "collect_seashells.mp3",
+          "path": "audio/lop5/u11/collect_seashells.mp3",
+          "size": 14688
+        },
+        "eat seafood": {
+          "file": "eat_seafood.mp3",
+          "path": "audio/lop5/u11/eat_seafood.mp3",
+          "size": 11952
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u11/ex_1.mp3",
+          "size": 22032
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u11/ex_2.mp3",
+          "size": 20736
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u11/ex_3.mp3",
+          "size": 18720
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u11/ex_4.mp3",
+          "size": 23328
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u11/ex_5.mp3",
+          "size": 23616
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u11/ex_6.mp3",
+          "size": 19728
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u11/ex_7.mp3",
+          "size": 29088
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u11/ex_8.mp3",
+          "size": 18288
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u11/q_1.mp3",
+          "size": 72432
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u11/q_2.mp3",
+          "size": 62352
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u11/q_3.mp3",
+          "size": 72432
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u11/q_4.mp3",
+          "size": 62352
+        },
+        "see some interesting places": {
+          "file": "see_some_interesting_places.mp3",
+          "path": "audio/lop5/u11/see_some_interesting_places.mp3",
+          "size": 18720
+        },
+        "swim": {
+          "file": "swim.mp3",
+          "path": "audio/lop5/u11/swim.mp3",
+          "size": 11232
+        },
+        "take a boat trip around the bay": {
+          "file": "take_a_boat_trip_around_the_bay.mp3",
+          "path": "audio/lop5/u11/take_a_boat_trip_around_the_bay.mp3",
+          "size": 18000
+        },
+        "take photos": {
+          "file": "take_photos.mp3",
+          "path": "audio/lop5/u11/take_photos.mp3",
+          "size": 12672
+        },
+        "walk on the beach": {
+          "file": "walk_on_the_beach.mp3",
+          "path": "audio/lop5/u11/walk_on_the_beach.mp3",
+          "size": 13248
+        }
+      }
+    },
+    "u12": {
+      "dir": "u12",
+      "manifest": "u12/manifest.json",
+      "entries": {
+        "buy a branch of peach blossoms": {
+          "file": "buy_a_branch_of_peach_blossoms.mp3",
+          "path": "audio/lop5/u12/buy_a_branch_of_peach_blossoms.mp3",
+          "size": 19584
+        },
+        "buy roses": {
+          "file": "buy_roses.mp3",
+          "path": "audio/lop5/u12/buy_roses.mp3",
+          "size": 12384
+        },
+        "decorate the house": {
+          "file": "decorate_the_house.mp3",
+          "path": "audio/lop5/u12/decorate_the_house.mp3",
+          "size": 13968
+        },
+        "do the shopping": {
+          "file": "do_the_shopping.mp3",
+          "path": "audio/lop5/u12/do_the_shopping.mp3",
+          "size": 12384
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u12/ex_1.mp3",
+          "size": 18432
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u12/ex_2.mp3",
+          "size": 23760
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u12/ex_3.mp3",
+          "size": 11232
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u12/ex_4.mp3",
+          "size": 11232
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u12/ex_5.mp3",
+          "size": 17712
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u12/ex_6.mp3",
+          "size": 19872
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u12/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u12/ex_8.mp3",
+          "size": 11232
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u12/ex_9.mp3",
+          "size": 11232
+        },
+        "fireworks show": {
+          "file": "fireworks_show.mp3",
+          "path": "audio/lop5/u12/fireworks_show.mp3",
+          "size": 13680
+        },
+        "flower festival": {
+          "file": "flower_festival.mp3",
+          "path": "audio/lop5/u12/flower_festival.mp3",
+          "size": 14400
+        },
+        "make banh chung": {
+          "file": "make_banh_chung.mp3",
+          "path": "audio/lop5/u12/make_banh_chung.mp3",
+          "size": 13392
+        },
+        "make spring rolls": {
+          "file": "make_spring_rolls.mp3",
+          "path": "audio/lop5/u12/make_spring_rolls.mp3",
+          "size": 14832
+        },
+        "new year party": {
+          "file": "new_year_party.mp3",
+          "path": "audio/lop5/u12/new_year_party.mp3",
+          "size": 12960
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u12/q_1.mp3",
+          "size": 61488
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u12/q_2.mp3",
+          "size": 52560
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u12/q_3.mp3",
+          "size": 61488
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u12/q_4.mp3",
+          "size": 52560
+        }
+      }
+    },
+    "u13": {
+      "dir": "u13",
+      "manifest": "u13/manifest.json",
+      "entries": {
+        "apple juice": {
+          "file": "apple_juice.mp3",
+          "path": "audio/lop5/u13/apple_juice.mp3",
+          "size": 11952
+        },
+        "at mid autumn festival": {
+          "file": "at_mid_autumn_festival.mp3",
+          "path": "audio/lop5/u13/at_mid_autumn_festival.mp3",
+          "size": 15984
+        },
+        "burgers": {
+          "file": "burgers.mp3",
+          "path": "audio/lop5/u13/burgers.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u13/ex_1.mp3",
+          "size": 11232
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u13/ex_2.mp3",
+          "size": 11232
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u13/ex_3.mp3",
+          "size": 11232
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u13/ex_4.mp3",
+          "size": 11232
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u13/ex_5.mp3",
+          "size": 11232
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u13/ex_6.mp3",
+          "size": 11232
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u13/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u13/ex_8.mp3",
+          "size": 11232
+        },
+        "milk tea": {
+          "file": "milk_tea.mp3",
+          "path": "audio/lop5/u13/milk_tea.mp3",
+          "size": 11232
+        },
+        "on children": {
+          "file": "on_children.mp3",
+          "path": "audio/lop5/u13/on_children.mp3",
+          "size": 11952
+        },
+        "on sports day": {
+          "file": "on_sports_day.mp3",
+          "path": "audio/lop5/u13/on_sports_day.mp3",
+          "size": 13680
+        },
+        "on teachers": {
+          "file": "on_teachers.mp3",
+          "path": "audio/lop5/u13/on_teachers.mp3",
+          "size": 12240
+        },
+        "pizza": {
+          "file": "pizza.mp3",
+          "path": "audio/lop5/u13/pizza.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u13/q_1.mp3",
+          "size": 47808
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u13/q_2.mp3",
+          "size": 55296
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u13/q_3.mp3",
+          "size": 47808
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u13/q_4.mp3",
+          "size": 55296
+        }
+      }
+    },
+    "u14": {
+      "dir": "u14",
+      "manifest": "u14/manifest.json",
+      "entries": {
+        "do morning exercise": {
+          "file": "do_morning_exercise.mp3",
+          "path": "audio/lop5/u14/do_morning_exercise.mp3",
+          "size": 15984
+        },
+        "do yoga": {
+          "file": "do_yoga.mp3",
+          "path": "audio/lop5/u14/do_yoga.mp3",
+          "size": 11232
+        },
+        "drink fresh juice": {
+          "file": "drink_fresh_juice.mp3",
+          "path": "audio/lop5/u14/drink_fresh_juice.mp3",
+          "size": 14688
+        },
+        "eat healthy food": {
+          "file": "eat_healthy_food.mp3",
+          "path": "audio/lop5/u14/eat_healthy_food.mp3",
+          "size": 13536
+        },
+        "eat vegetables": {
+          "file": "eat_vegetables.mp3",
+          "path": "audio/lop5/u14/eat_vegetables.mp3",
+          "size": 13248
+        },
+        "every day": {
+          "file": "every_day.mp3",
+          "path": "audio/lop5/u14/every_day.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u14/ex_1.mp3",
+          "size": 21456
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u14/ex_10.mp3",
+          "size": 23616
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u14/ex_2.mp3",
+          "size": 18000
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u14/ex_3.mp3",
+          "size": 19872
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u14/ex_4.mp3",
+          "size": 19296
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u14/ex_5.mp3",
+          "size": 19440
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u14/ex_6.mp3",
+          "size": 18288
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u14/ex_7.mp3",
+          "size": 15552
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u14/ex_8.mp3",
+          "size": 18000
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u14/ex_9.mp3",
+          "size": 20448
+        },
+        "once a week": {
+          "file": "once_a_week.mp3",
+          "path": "audio/lop5/u14/once_a_week.mp3",
+          "size": 11808
+        },
+        "play sports": {
+          "file": "play_sports.mp3",
+          "path": "audio/lop5/u14/play_sports.mp3",
+          "size": 12672
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u14/q_1.mp3",
+          "size": 57456
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u14/q_2.mp3",
+          "size": 60768
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u14/q_3.mp3",
+          "size": 57456
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u14/q_4.mp3",
+          "size": 60768
+        },
+        "three times a week": {
+          "file": "three_times_a_week.mp3",
+          "path": "audio/lop5/u14/three_times_a_week.mp3",
+          "size": 14400
+        },
+        "twice a week": {
+          "file": "twice_a_week.mp3",
+          "path": "audio/lop5/u14/twice_a_week.mp3",
+          "size": 11808
+        }
+      }
+    },
+    "u15": {
+      "dir": "u15",
+      "manifest": "u15/manifest.json",
+      "entries": {
+        "drink warm water": {
+          "file": "drink_warm_water.mp3",
+          "path": "audio/lop5/u15/drink_warm_water.mp3",
+          "size": 14400
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u15/ex_1.mp3",
+          "size": 22032
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u15/ex_2.mp3",
+          "size": 14688
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u15/ex_3.mp3",
+          "size": 15120
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u15/ex_4.mp3",
+          "size": 13536
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u15/ex_5.mp3",
+          "size": 17136
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u15/ex_6.mp3",
+          "size": 16992
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u15/ex_7.mp3",
+          "size": 14544
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u15/ex_8.mp3",
+          "size": 16560
+        },
+        "go to the dentist": {
+          "file": "go_to_the_dentist.mp3",
+          "path": "audio/lop5/u15/go_to_the_dentist.mp3",
+          "size": 14400
+        },
+        "have a rest": {
+          "file": "have_a_rest.mp3",
+          "path": "audio/lop5/u15/have_a_rest.mp3",
+          "size": 11664
+        },
+        "headache": {
+          "file": "headache.mp3",
+          "path": "audio/lop5/u15/headache.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u15/q_1.mp3",
+          "size": 60480
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u15/q_2.mp3",
+          "size": 11232
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u15/q_3.mp3",
+          "size": 60480
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u15/q_4.mp3",
+          "size": 11232
+        },
+        "sore throat": {
+          "file": "sore_throat.mp3",
+          "path": "audio/lop5/u15/sore_throat.mp3",
+          "size": 11664
+        },
+        "stomach ache": {
+          "file": "stomach_ache.mp3",
+          "path": "audio/lop5/u15/stomach_ache.mp3",
+          "size": 12240
+        },
+        "take some medicine": {
+          "file": "take_some_medicine.mp3",
+          "path": "audio/lop5/u15/take_some_medicine.mp3",
+          "size": 13968
+        },
+        "toothache": {
+          "file": "toothache.mp3",
+          "path": "audio/lop5/u15/toothache.mp3",
+          "size": 11232
+        }
+      }
+    },
+    "u16": {
+      "dir": "u16",
+      "manifest": "u16/manifest.json",
+      "entries": {
+        "autumn": {
+          "file": "autumn.mp3",
+          "path": "audio/lop5/u16/autumn.mp3",
+          "size": 11232
+        },
+        "blouse": {
+          "file": "blouse.mp3",
+          "path": "audio/lop5/u16/blouse.mp3",
+          "size": 11232
+        },
+        "cold": {
+          "file": "cold.mp3",
+          "path": "audio/lop5/u16/cold.mp3",
+          "size": 11232
+        },
+        "cool": {
+          "file": "cool.mp3",
+          "path": "audio/lop5/u16/cool.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u16/ex_1.mp3",
+          "size": 11232
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u16/ex_10.mp3",
+          "size": 17424
+        },
+        "ex 11": {
+          "file": "ex_11.mp3",
+          "path": "audio/lop5/u16/ex_11.mp3",
+          "size": 16416
+        },
+        "ex 12": {
+          "file": "ex_12.mp3",
+          "path": "audio/lop5/u16/ex_12.mp3",
+          "size": 17280
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u16/ex_2.mp3",
+          "size": 11232
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u16/ex_3.mp3",
+          "size": 11232
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u16/ex_4.mp3",
+          "size": 11232
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u16/ex_5.mp3",
+          "size": 11232
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u16/ex_6.mp3",
+          "size": 11232
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u16/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u16/ex_8.mp3",
+          "size": 11232
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u16/ex_9.mp3",
+          "size": 16848
+        },
+        "hot": {
+          "file": "hot.mp3",
+          "path": "audio/lop5/u16/hot.mp3",
+          "size": 11232
+        },
+        "jeans": {
+          "file": "jeans.mp3",
+          "path": "audio/lop5/u16/jeans.mp3",
+          "size": 11232
+        },
+        "jumper": {
+          "file": "jumper.mp3",
+          "path": "audio/lop5/u16/jumper.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u16/q_1.mp3",
+          "size": 57600
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u16/q_2.mp3",
+          "size": 61344
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u16/q_3.mp3",
+          "size": 57600
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u16/q_4.mp3",
+          "size": 61344
+        },
+        "spring": {
+          "file": "spring.mp3",
+          "path": "audio/lop5/u16/spring.mp3",
+          "size": 11232
+        },
+        "summer": {
+          "file": "summer.mp3",
+          "path": "audio/lop5/u16/summer.mp3",
+          "size": 11232
+        },
+        "trousers": {
+          "file": "trousers.mp3",
+          "path": "audio/lop5/u16/trousers.mp3",
+          "size": 11376
+        },
+        "warm": {
+          "file": "warm.mp3",
+          "path": "audio/lop5/u16/warm.mp3",
+          "size": 11232
+        },
+        "winter": {
+          "file": "winter.mp3",
+          "path": "audio/lop5/u16/winter.mp3",
+          "size": 11232
+        }
+      }
+    },
+    "u17": {
+      "dir": "u17",
+      "manifest": "u17/manifest.json",
+      "entries": {
+        "ant": {
+          "file": "ant.mp3",
+          "path": "audio/lop5/u17/ant.mp3",
+          "size": 11232
+        },
+        "cook well": {
+          "file": "cook_well.mp3",
+          "path": "audio/lop5/u17/cook_well.mp3",
+          "size": 11232
+        },
+        "crow": {
+          "file": "crow.mp3",
+          "path": "audio/lop5/u17/crow.mp3",
+          "size": 11232
+        },
+        "dwarf": {
+          "file": "dwarf.mp3",
+          "path": "audio/lop5/u17/dwarf.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u17/ex_1.mp3",
+          "size": 11232
+        },
+        "ex 10": {
+          "file": "ex_10.mp3",
+          "path": "audio/lop5/u17/ex_10.mp3",
+          "size": 13104
+        },
+        "ex 11": {
+          "file": "ex_11.mp3",
+          "path": "audio/lop5/u17/ex_11.mp3",
+          "size": 13680
+        },
+        "ex 12": {
+          "file": "ex_12.mp3",
+          "path": "audio/lop5/u17/ex_12.mp3",
+          "size": 15120
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u17/ex_2.mp3",
+          "size": 26208
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u17/ex_3.mp3",
+          "size": 20160
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u17/ex_4.mp3",
+          "size": 26064
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u17/ex_5.mp3",
+          "size": 16704
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u17/ex_6.mp3",
+          "size": 15408
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u17/ex_7.mp3",
+          "size": 24192
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u17/ex_8.mp3",
+          "size": 16704
+        },
+        "ex 9": {
+          "file": "ex_9.mp3",
+          "path": "audio/lop5/u17/ex_9.mp3",
+          "size": 15264
+        },
+        "fox": {
+          "file": "fox.mp3",
+          "path": "audio/lop5/u17/fox.mp3",
+          "size": 11232
+        },
+        "grasshopper": {
+          "file": "grasshopper.mp3",
+          "path": "audio/lop5/u17/grasshopper.mp3",
+          "size": 11664
+        },
+        "hare": {
+          "file": "hare.mp3",
+          "path": "audio/lop5/u17/hare.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u17/q_1.mp3",
+          "size": 58752
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u17/q_2.mp3",
+          "size": 56448
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u17/q_3.mp3",
+          "size": 58752
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u17/q_4.mp3",
+          "size": 56448
+        },
+        "run fast": {
+          "file": "run_fast.mp3",
+          "path": "audio/lop5/u17/run_fast.mp3",
+          "size": 12096
+        },
+        "sing beautifully": {
+          "file": "sing_beautifully.mp3",
+          "path": "audio/lop5/u17/sing_beautifully.mp3",
+          "size": 13248
+        },
+        "snow white": {
+          "file": "snow_white.mp3",
+          "path": "audio/lop5/u17/snow_white.mp3",
+          "size": 11520
+        },
+        "tortoise": {
+          "file": "tortoise.mp3",
+          "path": "audio/lop5/u17/tortoise.mp3",
+          "size": 11232
+        },
+        "work hard": {
+          "file": "work_hard.mp3",
+          "path": "audio/lop5/u17/work_hard.mp3",
+          "size": 11376
+        }
+      }
+    },
+    "u18": {
+      "dir": "u18",
+      "manifest": "u18/manifest.json",
+      "entries": {
+        "by bicycle": {
+          "file": "by_bicycle.mp3",
+          "path": "audio/lop5/u18/by_bicycle.mp3",
+          "size": 12240
+        },
+        "by bus": {
+          "file": "by_bus.mp3",
+          "path": "audio/lop5/u18/by_bus.mp3",
+          "size": 11232
+        },
+        "by taxi": {
+          "file": "by_taxi.mp3",
+          "path": "audio/lop5/u18/by_taxi.mp3",
+          "size": 11952
+        },
+        "dragon bridge": {
+          "file": "dragon_bridge.mp3",
+          "path": "audio/lop5/u18/dragon_bridge.mp3",
+          "size": 12960
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u18/ex_1.mp3",
+          "size": 19296
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u18/ex_2.mp3",
+          "size": 21168
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u18/ex_3.mp3",
+          "size": 23760
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u18/ex_4.mp3",
+          "size": 19728
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u18/ex_5.mp3",
+          "size": 17712
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u18/ex_6.mp3",
+          "size": 16416
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u18/ex_7.mp3",
+          "size": 16992
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u18/ex_8.mp3",
+          "size": 15840
+        },
+        "ha noi opera house": {
+          "file": "ha_noi_opera_house.mp3",
+          "path": "audio/lop5/u18/ha_noi_opera_house.mp3",
+          "size": 14976
+        },
+        "ho chi minh city museum": {
+          "file": "ho_chi_minh_city_museum.mp3",
+          "path": "audio/lop5/u18/ho_chi_minh_city_museum.mp3",
+          "size": 18000
+        },
+        "ngo mon square": {
+          "file": "ngo_mon_square.mp3",
+          "path": "audio/lop5/u18/ngo_mon_square.mp3",
+          "size": 13680
+        },
+        "on foot": {
+          "file": "on_foot.mp3",
+          "path": "audio/lop5/u18/on_foot.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u18/q_1.mp3",
+          "size": 64512
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u18/q_2.mp3",
+          "size": 62928
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u18/q_3.mp3",
+          "size": 64512
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u18/q_4.mp3",
+          "size": 62928
+        }
+      }
+    },
+    "u19": {
+      "dir": "u19",
+      "manifest": "u19/manifest.json",
+      "entries": {
+        "beautiful": {
+          "file": "beautiful.mp3",
+          "path": "audio/lop5/u19/beautiful.mp3",
+          "size": 11232
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u19/ex_1.mp3",
+          "size": 24768
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u19/ex_2.mp3",
+          "size": 22176
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u19/ex_3.mp3",
+          "size": 26928
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u19/ex_4.mp3",
+          "size": 24336
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u19/ex_5.mp3",
+          "size": 11232
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u19/ex_6.mp3",
+          "size": 11232
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u19/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u19/ex_8.mp3",
+          "size": 11232
+        },
+        "exciting": {
+          "file": "exciting.mp3",
+          "path": "audio/lop5/u19/exciting.mp3",
+          "size": 11232
+        },
+        "fantastic": {
+          "file": "fantastic.mp3",
+          "path": "audio/lop5/u19/fantastic.mp3",
+          "size": 12384
+        },
+        "forty": {
+          "file": "forty.mp3",
+          "path": "audio/lop5/u19/forty.mp3",
+          "size": 11232
+        },
+        "one hundred": {
+          "file": "one_hundred.mp3",
+          "path": "audio/lop5/u19/one_hundred.mp3",
+          "size": 11664
+        },
+        "one hundred and twenty nine": {
+          "file": "one_hundred_and_twenty_nine.mp3",
+          "path": "audio/lop5/u19/one_hundred_and_twenty_nine.mp3",
+          "size": 17712
+        },
+        "peaceful": {
+          "file": "peaceful.mp3",
+          "path": "audio/lop5/u19/peaceful.mp3",
+          "size": 11232
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u19/q_1.mp3",
+          "size": 57168
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u19/q_2.mp3",
+          "size": 59472
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u19/q_3.mp3",
+          "size": 57168
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u19/q_4.mp3",
+          "size": 59472
+        },
+        "twenty nine": {
+          "file": "twenty_nine.mp3",
+          "path": "audio/lop5/u19/twenty_nine.mp3",
+          "size": 11664
+        }
+      }
+    },
+    "u20": {
+      "dir": "u20",
+      "manifest": "u20/manifest.json",
+      "entries": {
+        "dam sen aquarium": {
+          "file": "dam_sen_aquarium.mp3",
+          "path": "audio/lop5/u20/dam_sen_aquarium.mp3",
+          "size": 15120
+        },
+        "ex 1": {
+          "file": "ex_1.mp3",
+          "path": "audio/lop5/u20/ex_1.mp3",
+          "size": 11232
+        },
+        "ex 2": {
+          "file": "ex_2.mp3",
+          "path": "audio/lop5/u20/ex_2.mp3",
+          "size": 11232
+        },
+        "ex 3": {
+          "file": "ex_3.mp3",
+          "path": "audio/lop5/u20/ex_3.mp3",
+          "size": 11232
+        },
+        "ex 4": {
+          "file": "ex_4.mp3",
+          "path": "audio/lop5/u20/ex_4.mp3",
+          "size": 11232
+        },
+        "ex 5": {
+          "file": "ex_5.mp3",
+          "path": "audio/lop5/u20/ex_5.mp3",
+          "size": 11232
+        },
+        "ex 6": {
+          "file": "ex_6.mp3",
+          "path": "audio/lop5/u20/ex_6.mp3",
+          "size": 11232
+        },
+        "ex 7": {
+          "file": "ex_7.mp3",
+          "path": "audio/lop5/u20/ex_7.mp3",
+          "size": 11232
+        },
+        "ex 8": {
+          "file": "ex_8.mp3",
+          "path": "audio/lop5/u20/ex_8.mp3",
+          "size": 11232
+        },
+        "go camping": {
+          "file": "go_camping.mp3",
+          "path": "audio/lop5/u20/go_camping.mp3",
+          "size": 11664
+        },
+        "huong river": {
+          "file": "huong_river.mp3",
+          "path": "audio/lop5/u20/huong_river.mp3",
+          "size": 11232
+        },
+        "join a music club": {
+          "file": "join_a_music_club.mp3",
+          "path": "audio/lop5/u20/join_a_music_club.mp3",
+          "size": 14688
+        },
+        "phong nha cave": {
+          "file": "phong_nha_cave.mp3",
+          "path": "audio/lop5/u20/phong_nha_cave.mp3",
+          "size": 13680
+        },
+        "phu quoc island": {
+          "file": "phu_quoc_island.mp3",
+          "path": "audio/lop5/u20/phu_quoc_island.mp3",
+          "size": 14832
+        },
+        "practise swimming": {
+          "file": "practise_swimming.mp3",
+          "path": "audio/lop5/u20/practise_swimming.mp3",
+          "size": 13536
+        },
+        "q 1": {
+          "file": "q_1.mp3",
+          "path": "audio/lop5/u20/q_1.mp3",
+          "size": 54432
+        },
+        "q 2": {
+          "file": "q_2.mp3",
+          "path": "audio/lop5/u20/q_2.mp3",
+          "size": 24624
+        },
+        "q 3": {
+          "file": "q_3.mp3",
+          "path": "audio/lop5/u20/q_3.mp3",
+          "size": 54432
+        },
+        "q 4": {
+          "file": "q_4.mp3",
+          "path": "audio/lop5/u20/q_4.mp3",
+          "size": 24624
+        },
+        "visit an eco farm": {
+          "file": "visit_an_eco_farm.mp3",
+          "path": "audio/lop5/u20/visit_an_eco_farm.mp3",
+          "size": 15264
+        }
+      }
+    }
   },
-  "u3": {
-    "american": "audio/lop5/u3/american.mp3",
-    "australian": "audio/lop5/u3/australian.mp3",
-    "japanese": "audio/lop5/u3/japanese.mp3",
-    "malaysian": "audio/lop5/u3/malaysian.mp3",
-    "active": "audio/lop5/u3/active.mp3",
-    "clever": "audio/lop5/u3/clever.mp3",
-    "friendly": "audio/lop5/u3/friendly.mp3",
-    "helpful": "audio/lop5/u3/helpful.mp3",
-    "ex_1": "audio/lop5/u3/ex_1.mp3",
-    "ex_2": "audio/lop5/u3/ex_2.mp3",
-    "ex_3": "audio/lop5/u3/ex_3.mp3",
-    "ex_4": "audio/lop5/u3/ex_4.mp3",
-    "ex_5": "audio/lop5/u3/ex_5.mp3",
-    "ex_6": "audio/lop5/u3/ex_6.mp3",
-    "ex_7": "audio/lop5/u3/ex_7.mp3",
-    "ex_8": "audio/lop5/u3/ex_8.mp3",
-    "q_1": "audio/lop5/u3/q_1.mp3",
-    "q_2": "audio/lop5/u3/q_2.mp3",
-    "q_3": "audio/lop5/u3/q_3.mp3",
-    "q_4": "audio/lop5/u3/q_4.mp3"
-  },
-  "u4": {
-    "go_for_a_walk": "audio/lop5/u4/go_for_a_walk.mp3",
-    "play_the_violin": "audio/lop5/u4/play_the_violin.mp3",
-    "surf_the_internet": "audio/lop5/u4/surf_the_internet.mp3",
-    "water_the_flowers": "audio/lop5/u4/water_the_flowers.mp3",
-    "always": "audio/lop5/u4/always.mp3",
-    "usually": "audio/lop5/u4/usually.mp3",
-    "often": "audio/lop5/u4/often.mp3",
-    "sometimes": "audio/lop5/u4/sometimes.mp3",
-    "rarely": "audio/lop5/u4/rarely.mp3",
-    "never": "audio/lop5/u4/never.mp3",
-    "ex_1": "audio/lop5/u4/ex_1.mp3",
-    "ex_2": "audio/lop5/u4/ex_2.mp3",
-    "ex_3": "audio/lop5/u4/ex_3.mp3",
-    "ex_4": "audio/lop5/u4/ex_4.mp3",
-    "ex_5": "audio/lop5/u4/ex_5.mp3",
-    "ex_6": "audio/lop5/u4/ex_6.mp3",
-    "ex_7": "audio/lop5/u4/ex_7.mp3",
-    "ex_8": "audio/lop5/u4/ex_8.mp3",
-    "ex_9": "audio/lop5/u4/ex_9.mp3",
-    "ex_10": "audio/lop5/u4/ex_10.mp3",
-    "q_1": "audio/lop5/u4/q_1.mp3",
-    "q_2": "audio/lop5/u4/q_2.mp3",
-    "q_3": "audio/lop5/u4/q_3.mp3",
-    "q_4": "audio/lop5/u4/q_4.mp3"
-  },
-  "u5": {
-    "firefighter": "audio/lop5/u5/firefighter.mp3",
-    "gardener": "audio/lop5/u5/gardener.mp3",
-    "reporter": "audio/lop5/u5/reporter.mp3",
-    "writer": "audio/lop5/u5/writer.mp3",
-    "grow_flowers": "audio/lop5/u5/grow_flowers.mp3",
-    "report_the_news": "audio/lop5/u5/report_the_news.mp3",
-    "teach_children": "audio/lop5/u5/teach_children.mp3",
-    "write_stories": "audio/lop5/u5/write_stories.mp3",
-    "ex_1": "audio/lop5/u5/ex_1.mp3",
-    "ex_2": "audio/lop5/u5/ex_2.mp3",
-    "ex_3": "audio/lop5/u5/ex_3.mp3",
-    "ex_4": "audio/lop5/u5/ex_4.mp3",
-    "ex_5": "audio/lop5/u5/ex_5.mp3",
-    "ex_6": "audio/lop5/u5/ex_6.mp3",
-    "ex_7": "audio/lop5/u5/ex_7.mp3",
-    "ex_8": "audio/lop5/u5/ex_8.mp3",
-    "q_1": "audio/lop5/u5/q_1.mp3",
-    "q_2": "audio/lop5/u5/q_2.mp3",
-    "q_3": "audio/lop5/u5/q_3.mp3",
-    "q_4": "audio/lop5/u5/q_4.mp3"
-  },
-  "u6": {
-    "ground_floor": "audio/lop5/u6/ground_floor.mp3",
-    "first_floor": "audio/lop5/u6/first_floor.mp3",
-    "second_floor": "audio/lop5/u6/second_floor.mp3",
-    "third_floor": "audio/lop5/u6/third_floor.mp3",
-    "go_along": "audio/lop5/u6/go_along.mp3",
-    "go_past": "audio/lop5/u6/go_past.mp3",
-    "go_upstairs": "audio/lop5/u6/go_upstairs.mp3",
-    "go_downstairs": "audio/lop5/u6/go_downstairs.mp3",
-    "corridor": "audio/lop5/u6/corridor.mp3",
-    "ex_1": "audio/lop5/u6/ex_1.mp3",
-    "ex_2": "audio/lop5/u6/ex_2.mp3",
-    "ex_3": "audio/lop5/u6/ex_3.mp3",
-    "ex_4": "audio/lop5/u6/ex_4.mp3",
-    "ex_5": "audio/lop5/u6/ex_5.mp3",
-    "ex_6": "audio/lop5/u6/ex_6.mp3",
-    "ex_7": "audio/lop5/u6/ex_7.mp3",
-    "ex_8": "audio/lop5/u6/ex_8.mp3",
-    "ex_9": "audio/lop5/u6/ex_9.mp3",
-    "q_1": "audio/lop5/u6/q_1.mp3",
-    "q_2": "audio/lop5/u6/q_2.mp3",
-    "q_3": "audio/lop5/u6/q_3.mp3",
-    "q_4": "audio/lop5/u6/q_4.mp3"
-  },
-  "u7": {
-    "do_projects": "audio/lop5/u7/do_projects.mp3",
-    "play_games": "audio/lop5/u7/play_games.mp3",
-    "read_books": "audio/lop5/u7/read_books.mp3",
-    "solve_maths_problems": "audio/lop5/u7/solve_maths_problems.mp3",
-    "interesting": "audio/lop5/u7/interesting.mp3",
-    "useful": "audio/lop5/u7/useful.mp3",
-    "easy": "audio/lop5/u7/easy.mp3",
-    "difficult": "audio/lop5/u7/difficult.mp3",
-    "fun": "audio/lop5/u7/fun.mp3",
-    "good_for_group_work": "audio/lop5/u7/good_for_group_work.mp3",
-    "ex_1": "audio/lop5/u7/ex_1.mp3",
-    "ex_2": "audio/lop5/u7/ex_2.mp3",
-    "ex_3": "audio/lop5/u7/ex_3.mp3",
-    "ex_4": "audio/lop5/u7/ex_4.mp3",
-    "ex_5": "audio/lop5/u7/ex_5.mp3",
-    "ex_6": "audio/lop5/u7/ex_6.mp3",
-    "ex_7": "audio/lop5/u7/ex_7.mp3",
-    "ex_8": "audio/lop5/u7/ex_8.mp3",
-    "ex_9": "audio/lop5/u7/ex_9.mp3",
-    "ex_10": "audio/lop5/u7/ex_10.mp3",
-    "q_1": "audio/lop5/u7/q_1.mp3",
-    "q_2": "audio/lop5/u7/q_2.mp3",
-    "q_3": "audio/lop5/u7/q_3.mp3",
-    "q_4": "audio/lop5/u7/q_4.mp3"
-  },
-  "u8": {
-    "crayon": "audio/lop5/u8/crayon.mp3",
-    "glue_stick": "audio/lop5/u8/glue_stick.mp3",
-    "pencil_sharpener": "audio/lop5/u8/pencil_sharpener.mp3",
-    "set_square": "audio/lop5/u8/set_square.mp3",
-    "above": "audio/lop5/u8/above.mp3",
-    "beside": "audio/lop5/u8/beside.mp3",
-    "in_front_of": "audio/lop5/u8/in_front_of.mp3",
-    "under": "audio/lop5/u8/under.mp3",
-    "ex_1": "audio/lop5/u8/ex_1.mp3",
-    "ex_2": "audio/lop5/u8/ex_2.mp3",
-    "ex_3": "audio/lop5/u8/ex_3.mp3",
-    "ex_4": "audio/lop5/u8/ex_4.mp3",
-    "ex_5": "audio/lop5/u8/ex_5.mp3",
-    "ex_6": "audio/lop5/u8/ex_6.mp3",
-    "ex_7": "audio/lop5/u8/ex_7.mp3",
-    "ex_8": "audio/lop5/u8/ex_8.mp3",
-    "q_1": "audio/lop5/u8/q_1.mp3",
-    "q_2": "audio/lop5/u8/q_2.mp3",
-    "q_3": "audio/lop5/u8/q_3.mp3",
-    "q_4": "audio/lop5/u8/q_4.mp3"
-  },
-  "u9": {
-    "aquarium": "audio/lop5/u9/aquarium.mp3",
-    "campsite": "audio/lop5/u9/campsite.mp3",
-    "funfair": "audio/lop5/u9/funfair.mp3",
-    "theatre": "audio/lop5/u9/theatre.mp3",
-    "dance_around_the_campfire": "audio/lop5/u9/dance_around_the_campfire.mp3",
-    "listen_to_music": "audio/lop5/u9/listen_to_music.mp3",
-    "play_chess": "audio/lop5/u9/play_chess.mp3",
-    "watch_the_fish": "audio/lop5/u9/watch_the_fish.mp3",
-    "ex_1": "audio/lop5/u9/ex_1.mp3",
-    "ex_2": "audio/lop5/u9/ex_2.mp3",
-    "ex_3": "audio/lop5/u9/ex_3.mp3",
-    "ex_4": "audio/lop5/u9/ex_4.mp3",
-    "ex_5": "audio/lop5/u9/ex_5.mp3",
-    "ex_6": "audio/lop5/u9/ex_6.mp3",
-    "ex_7": "audio/lop5/u9/ex_7.mp3",
-    "ex_8": "audio/lop5/u9/ex_8.mp3",
-    "q_1": "audio/lop5/u9/q_1.mp3",
-    "q_2": "audio/lop5/u9/q_2.mp3",
-    "q_3": "audio/lop5/u9/q_3.mp3",
-    "q_4": "audio/lop5/u9/q_4.mp3"
-  },
-  "u10": {
-    "ba_na_hills": "audio/lop5/u10/ba_na_hills.mp3",
-    "bai_dinh_pagoda": "audio/lop5/u10/bai_dinh_pagoda.mp3",
-    "hoan_kiem_lake": "audio/lop5/u10/hoan_kiem_lake.mp3",
-    "suoi_tien_theme_park": "audio/lop5/u10/suoi_tien_theme_park.mp3",
-    "old_buildings": "audio/lop5/u10/old_buildings.mp3",
-    "plant_trees": "audio/lop5/u10/plant_trees.mp3",
-    "play_games": "audio/lop5/u10/play_games.mp3",
-    "walk_around_the_lake": "audio/lop5/u10/walk_around_the_lake.mp3",
-    "november": "audio/lop5/u10/november.mp3",
-    "december": "audio/lop5/u10/december.mp3",
-    "ex_1": "audio/lop5/u10/ex_1.mp3",
-    "ex_2": "audio/lop5/u10/ex_2.mp3",
-    "ex_3": "audio/lop5/u10/ex_3.mp3",
-    "ex_4": "audio/lop5/u10/ex_4.mp3",
-    "ex_5": "audio/lop5/u10/ex_5.mp3",
-    "ex_6": "audio/lop5/u10/ex_6.mp3",
-    "ex_7": "audio/lop5/u10/ex_7.mp3",
-    "ex_8": "audio/lop5/u10/ex_8.mp3",
-    "ex_9": "audio/lop5/u10/ex_9.mp3",
-    "ex_10": "audio/lop5/u10/ex_10.mp3",
-    "q_1": "audio/lop5/u10/q_1.mp3",
-    "q_2": "audio/lop5/u10/q_2.mp3",
-    "q_3": "audio/lop5/u10/q_3.mp3",
-    "q_4": "audio/lop5/u10/q_4.mp3"
-  },
-  "u11": {
-    "buy_souvenirs": "audio/lop5/u11/buy_souvenirs.mp3",
-    "collect_seashells": "audio/lop5/u11/collect_seashells.mp3",
-    "eat_seafood": "audio/lop5/u11/eat_seafood.mp3",
-    "see_some_interesting_places": "audio/lop5/u11/see_some_interesting_places.mp3",
-    "take_a_boat_trip_around_the_bay": "audio/lop5/u11/take_a_boat_trip_around_the_bay.mp3",
-    "walk_on_the_beach": "audio/lop5/u11/walk_on_the_beach.mp3",
-    "swim": "audio/lop5/u11/swim.mp3",
-    "take_photos": "audio/lop5/u11/take_photos.mp3",
-    "ex_1": "audio/lop5/u11/ex_1.mp3",
-    "ex_2": "audio/lop5/u11/ex_2.mp3",
-    "ex_3": "audio/lop5/u11/ex_3.mp3",
-    "ex_4": "audio/lop5/u11/ex_4.mp3",
-    "ex_5": "audio/lop5/u11/ex_5.mp3",
-    "ex_6": "audio/lop5/u11/ex_6.mp3",
-    "ex_7": "audio/lop5/u11/ex_7.mp3",
-    "ex_8": "audio/lop5/u11/ex_8.mp3",
-    "q_1": "audio/lop5/u11/q_1.mp3",
-    "q_2": "audio/lop5/u11/q_2.mp3",
-    "q_3": "audio/lop5/u11/q_3.mp3",
-    "q_4": "audio/lop5/u11/q_4.mp3"
-  },
-  "u12": {
-    "buy_roses": "audio/lop5/u12/buy_roses.mp3",
-    "buy_a_branch_of_peach_blossoms": "audio/lop5/u12/buy_a_branch_of_peach_blossoms.mp3",
-    "decorate_the_house": "audio/lop5/u12/decorate_the_house.mp3",
-    "do_the_shopping": "audio/lop5/u12/do_the_shopping.mp3",
-    "make_banh_chung": "audio/lop5/u12/make_banh_chung.mp3",
-    "make_spring_rolls": "audio/lop5/u12/make_spring_rolls.mp3",
-    "fireworks_show": "audio/lop5/u12/fireworks_show.mp3",
-    "flower_festival": "audio/lop5/u12/flower_festival.mp3",
-    "new_year_party": "audio/lop5/u12/new_year_party.mp3",
-    "ex_1": "audio/lop5/u12/ex_1.mp3",
-    "ex_2": "audio/lop5/u12/ex_2.mp3",
-    "ex_3": "audio/lop5/u12/ex_3.mp3",
-    "ex_4": "audio/lop5/u12/ex_4.mp3",
-    "ex_5": "audio/lop5/u12/ex_5.mp3",
-    "ex_6": "audio/lop5/u12/ex_6.mp3",
-    "ex_7": "audio/lop5/u12/ex_7.mp3",
-    "ex_8": "audio/lop5/u12/ex_8.mp3",
-    "ex_9": "audio/lop5/u12/ex_9.mp3",
-    "q_1": "audio/lop5/u12/q_1.mp3",
-    "q_2": "audio/lop5/u12/q_2.mp3",
-    "q_3": "audio/lop5/u12/q_3.mp3",
-    "q_4": "audio/lop5/u12/q_4.mp3"
-  },
-  "u13": {
-    "at_mid_autumn_festival": "audio/lop5/u13/at_mid_autumn_festival.mp3",
-    "on_children": "audio/lop5/u13/on_children.mp3",
-    "on_sports_day": "audio/lop5/u13/on_sports_day.mp3",
-    "on_teachers": "audio/lop5/u13/on_teachers.mp3",
-    "apple_juice": "audio/lop5/u13/apple_juice.mp3",
-    "burgers": "audio/lop5/u13/burgers.mp3",
-    "milk_tea": "audio/lop5/u13/milk_tea.mp3",
-    "pizza": "audio/lop5/u13/pizza.mp3",
-    "ex_1": "audio/lop5/u13/ex_1.mp3",
-    "ex_2": "audio/lop5/u13/ex_2.mp3",
-    "ex_3": "audio/lop5/u13/ex_3.mp3",
-    "ex_4": "audio/lop5/u13/ex_4.mp3",
-    "ex_5": "audio/lop5/u13/ex_5.mp3",
-    "ex_6": "audio/lop5/u13/ex_6.mp3",
-    "ex_7": "audio/lop5/u13/ex_7.mp3",
-    "ex_8": "audio/lop5/u13/ex_8.mp3",
-    "q_1": "audio/lop5/u13/q_1.mp3",
-    "q_2": "audio/lop5/u13/q_2.mp3",
-    "q_3": "audio/lop5/u13/q_3.mp3",
-    "q_4": "audio/lop5/u13/q_4.mp3"
-  },
-  "u14": {
-    "do_morning_exercise": "audio/lop5/u14/do_morning_exercise.mp3",
-    "do_yoga": "audio/lop5/u14/do_yoga.mp3",
-    "drink_fresh_juice": "audio/lop5/u14/drink_fresh_juice.mp3",
-    "eat_healthy_food": "audio/lop5/u14/eat_healthy_food.mp3",
-    "eat_vegetables": "audio/lop5/u14/eat_vegetables.mp3",
-    "play_sports": "audio/lop5/u14/play_sports.mp3",
-    "every_day": "audio/lop5/u14/every_day.mp3",
-    "once_a_week": "audio/lop5/u14/once_a_week.mp3",
-    "twice_a_week": "audio/lop5/u14/twice_a_week.mp3",
-    "three_times_a_week": "audio/lop5/u14/three_times_a_week.mp3",
-    "ex_1": "audio/lop5/u14/ex_1.mp3",
-    "ex_2": "audio/lop5/u14/ex_2.mp3",
-    "ex_3": "audio/lop5/u14/ex_3.mp3",
-    "ex_4": "audio/lop5/u14/ex_4.mp3",
-    "ex_5": "audio/lop5/u14/ex_5.mp3",
-    "ex_6": "audio/lop5/u14/ex_6.mp3",
-    "ex_7": "audio/lop5/u14/ex_7.mp3",
-    "ex_8": "audio/lop5/u14/ex_8.mp3",
-    "ex_9": "audio/lop5/u14/ex_9.mp3",
-    "ex_10": "audio/lop5/u14/ex_10.mp3",
-    "q_1": "audio/lop5/u14/q_1.mp3",
-    "q_2": "audio/lop5/u14/q_2.mp3",
-    "q_3": "audio/lop5/u14/q_3.mp3",
-    "q_4": "audio/lop5/u14/q_4.mp3"
-  },
-  "u15": {
-    "headache": "audio/lop5/u15/headache.mp3",
-    "sore_throat": "audio/lop5/u15/sore_throat.mp3",
-    "stomach_ache": "audio/lop5/u15/stomach_ache.mp3",
-    "toothache": "audio/lop5/u15/toothache.mp3",
-    "drink_warm_water": "audio/lop5/u15/drink_warm_water.mp3",
-    "go_to_the_dentist": "audio/lop5/u15/go_to_the_dentist.mp3",
-    "have_a_rest": "audio/lop5/u15/have_a_rest.mp3",
-    "take_some_medicine": "audio/lop5/u15/take_some_medicine.mp3",
-    "ex_1": "audio/lop5/u15/ex_1.mp3",
-    "ex_2": "audio/lop5/u15/ex_2.mp3",
-    "ex_3": "audio/lop5/u15/ex_3.mp3",
-    "ex_4": "audio/lop5/u15/ex_4.mp3",
-    "ex_5": "audio/lop5/u15/ex_5.mp3",
-    "ex_6": "audio/lop5/u15/ex_6.mp3",
-    "ex_7": "audio/lop5/u15/ex_7.mp3",
-    "ex_8": "audio/lop5/u15/ex_8.mp3",
-    "q_1": "audio/lop5/u15/q_1.mp3",
-    "q_2": "audio/lop5/u15/q_2.mp3",
-    "q_3": "audio/lop5/u15/q_3.mp3",
-    "q_4": "audio/lop5/u15/q_4.mp3"
-  },
-  "u16": {
-    "spring": "audio/lop5/u16/spring.mp3",
-    "summer": "audio/lop5/u16/summer.mp3",
-    "autumn": "audio/lop5/u16/autumn.mp3",
-    "winter": "audio/lop5/u16/winter.mp3",
-    "warm": "audio/lop5/u16/warm.mp3",
-    "hot": "audio/lop5/u16/hot.mp3",
-    "cool": "audio/lop5/u16/cool.mp3",
-    "cold": "audio/lop5/u16/cold.mp3",
-    "blouse": "audio/lop5/u16/blouse.mp3",
-    "trousers": "audio/lop5/u16/trousers.mp3",
-    "jeans": "audio/lop5/u16/jeans.mp3",
-    "jumper": "audio/lop5/u16/jumper.mp3",
-    "ex_1": "audio/lop5/u16/ex_1.mp3",
-    "ex_2": "audio/lop5/u16/ex_2.mp3",
-    "ex_3": "audio/lop5/u16/ex_3.mp3",
-    "ex_4": "audio/lop5/u16/ex_4.mp3",
-    "ex_5": "audio/lop5/u16/ex_5.mp3",
-    "ex_6": "audio/lop5/u16/ex_6.mp3",
-    "ex_7": "audio/lop5/u16/ex_7.mp3",
-    "ex_8": "audio/lop5/u16/ex_8.mp3",
-    "ex_9": "audio/lop5/u16/ex_9.mp3",
-    "ex_10": "audio/lop5/u16/ex_10.mp3",
-    "ex_11": "audio/lop5/u16/ex_11.mp3",
-    "ex_12": "audio/lop5/u16/ex_12.mp3",
-    "q_1": "audio/lop5/u16/q_1.mp3",
-    "q_2": "audio/lop5/u16/q_2.mp3",
-    "q_3": "audio/lop5/u16/q_3.mp3",
-    "q_4": "audio/lop5/u16/q_4.mp3"
-  },
-  "u17": {
-    "snow_white": "audio/lop5/u17/snow_white.mp3",
-    "dwarf": "audio/lop5/u17/dwarf.mp3",
-    "ant": "audio/lop5/u17/ant.mp3",
-    "grasshopper": "audio/lop5/u17/grasshopper.mp3",
-    "tortoise": "audio/lop5/u17/tortoise.mp3",
-    "hare": "audio/lop5/u17/hare.mp3",
-    "fox": "audio/lop5/u17/fox.mp3",
-    "crow": "audio/lop5/u17/crow.mp3",
-    "cook_well": "audio/lop5/u17/cook_well.mp3",
-    "work_hard": "audio/lop5/u17/work_hard.mp3",
-    "run_fast": "audio/lop5/u17/run_fast.mp3",
-    "sing_beautifully": "audio/lop5/u17/sing_beautifully.mp3",
-    "ex_1": "audio/lop5/u17/ex_1.mp3",
-    "ex_2": "audio/lop5/u17/ex_2.mp3",
-    "ex_3": "audio/lop5/u17/ex_3.mp3",
-    "ex_4": "audio/lop5/u17/ex_4.mp3",
-    "ex_5": "audio/lop5/u17/ex_5.mp3",
-    "ex_6": "audio/lop5/u17/ex_6.mp3",
-    "ex_7": "audio/lop5/u17/ex_7.mp3",
-    "ex_8": "audio/lop5/u17/ex_8.mp3",
-    "ex_9": "audio/lop5/u17/ex_9.mp3",
-    "ex_10": "audio/lop5/u17/ex_10.mp3",
-    "ex_11": "audio/lop5/u17/ex_11.mp3",
-    "ex_12": "audio/lop5/u17/ex_12.mp3",
-    "q_1": "audio/lop5/u17/q_1.mp3",
-    "q_2": "audio/lop5/u17/q_2.mp3",
-    "q_3": "audio/lop5/u17/q_3.mp3",
-    "q_4": "audio/lop5/u17/q_4.mp3"
-  },
-  "u18": {
-    "dragon_bridge": "audio/lop5/u18/dragon_bridge.mp3",
-    "ha_noi_opera_house": "audio/lop5/u18/ha_noi_opera_house.mp3",
-    "ho_chi_minh_city_museum": "audio/lop5/u18/ho_chi_minh_city_museum.mp3",
-    "ngo_mon_square": "audio/lop5/u18/ngo_mon_square.mp3",
-    "by_bicycle": "audio/lop5/u18/by_bicycle.mp3",
-    "by_bus": "audio/lop5/u18/by_bus.mp3",
-    "by_taxi": "audio/lop5/u18/by_taxi.mp3",
-    "on_foot": "audio/lop5/u18/on_foot.mp3",
-    "ex_1": "audio/lop5/u18/ex_1.mp3",
-    "ex_2": "audio/lop5/u18/ex_2.mp3",
-    "ex_3": "audio/lop5/u18/ex_3.mp3",
-    "ex_4": "audio/lop5/u18/ex_4.mp3",
-    "ex_5": "audio/lop5/u18/ex_5.mp3",
-    "ex_6": "audio/lop5/u18/ex_6.mp3",
-    "ex_7": "audio/lop5/u18/ex_7.mp3",
-    "ex_8": "audio/lop5/u18/ex_8.mp3",
-    "q_1": "audio/lop5/u18/q_1.mp3",
-    "q_2": "audio/lop5/u18/q_2.mp3",
-    "q_3": "audio/lop5/u18/q_3.mp3",
-    "q_4": "audio/lop5/u18/q_4.mp3"
-  },
-  "u19": {
-    "beautiful": "audio/lop5/u19/beautiful.mp3",
-    "exciting": "audio/lop5/u19/exciting.mp3",
-    "fantastic": "audio/lop5/u19/fantastic.mp3",
-    "peaceful": "audio/lop5/u19/peaceful.mp3",
-    "twenty_nine": "audio/lop5/u19/twenty_nine.mp3",
-    "forty": "audio/lop5/u19/forty.mp3",
-    "one_hundred": "audio/lop5/u19/one_hundred.mp3",
-    "one_hundred_and_twenty_nine": "audio/lop5/u19/one_hundred_and_twenty_nine.mp3",
-    "ex_1": "audio/lop5/u19/ex_1.mp3",
-    "ex_2": "audio/lop5/u19/ex_2.mp3",
-    "ex_3": "audio/lop5/u19/ex_3.mp3",
-    "ex_4": "audio/lop5/u19/ex_4.mp3",
-    "ex_5": "audio/lop5/u19/ex_5.mp3",
-    "ex_6": "audio/lop5/u19/ex_6.mp3",
-    "ex_7": "audio/lop5/u19/ex_7.mp3",
-    "ex_8": "audio/lop5/u19/ex_8.mp3",
-    "q_1": "audio/lop5/u19/q_1.mp3",
-    "q_2": "audio/lop5/u19/q_2.mp3",
-    "q_3": "audio/lop5/u19/q_3.mp3",
-    "q_4": "audio/lop5/u19/q_4.mp3"
-  },
-  "u20": {
-    "dam_sen_aquarium": "audio/lop5/u20/dam_sen_aquarium.mp3",
-    "huong_river": "audio/lop5/u20/huong_river.mp3",
-    "phong_nha_cave": "audio/lop5/u20/phong_nha_cave.mp3",
-    "phu_quoc_island": "audio/lop5/u20/phu_quoc_island.mp3",
-    "go_camping": "audio/lop5/u20/go_camping.mp3",
-    "join_a_music_club": "audio/lop5/u20/join_a_music_club.mp3",
-    "practise_swimming": "audio/lop5/u20/practise_swimming.mp3",
-    "visit_an_eco_farm": "audio/lop5/u20/visit_an_eco_farm.mp3",
-    "ex_1": "audio/lop5/u20/ex_1.mp3",
-    "ex_2": "audio/lop5/u20/ex_2.mp3",
-    "ex_3": "audio/lop5/u20/ex_3.mp3",
-    "ex_4": "audio/lop5/u20/ex_4.mp3",
-    "ex_5": "audio/lop5/u20/ex_5.mp3",
-    "ex_6": "audio/lop5/u20/ex_6.mp3",
-    "ex_7": "audio/lop5/u20/ex_7.mp3",
-    "ex_8": "audio/lop5/u20/ex_8.mp3",
-    "q_1": "audio/lop5/u20/q_1.mp3",
-    "q_2": "audio/lop5/u20/q_2.mp3",
-    "q_3": "audio/lop5/u20/q_3.mp3",
-    "q_4": "audio/lop5/u20/q_4.mp3"
+  "reviews": {
+    "review-1": {
+      "file": "review-1.html",
+      "manifest": "review-1/manifest.json",
+      "entries": {}
+    },
+    "review-2": {
+      "file": "review-2.html",
+      "manifest": "review-2/manifest.json",
+      "entries": {}
+    },
+    "review-3": {
+      "file": "review-3.html",
+      "manifest": "review-3/manifest.json",
+      "entries": {}
+    },
+    "review-4": {
+      "file": "review-4.html",
+      "manifest": "review-4/manifest.json",
+      "entries": {}
+    }
   }
 }
