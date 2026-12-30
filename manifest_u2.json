@@ -1,0 +1,33 @@
+{
+  "unit": 2,
+  "curriculum": "Global Success",
+  "output_dir": "audio/u2",
+  "defaults": {
+    "voice": "en-US-AnaNeural",
+    "rate": "-8%",
+    "pause_ms": 400
+  },
+  "items": [
+    {
+      "id": "u2_v01",
+      "type": "vocab",
+      "text": "Target word 1",
+      "example": "This is a target word 1."
+    },
+    {
+      "id": "u2_drill_01",
+      "type": "substitution_drill",
+      "base": "What's your ___?",
+      "slots": [
+        "name",
+        "address",
+        "favorite color"
+      ],
+      "sentences": [
+        "What's your name?",
+        "What's your address?",
+        "What's your favorite color?"
+      ]
+    }
+  ]
+}
