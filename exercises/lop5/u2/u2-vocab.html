@@ -73,33 +73,6 @@
       font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; color: var(--primary-dark);
     }
     .mini-speak-btn:hover { background: #eff6ff; border-color: var(--primary); }
-    .chip-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .chip-btn {
-      padding: 10px 15px; border-radius: 12px; border: 2px solid var(--border); background: #fff;
-      font-family: inherit; font-size: 1.06rem; font-weight: 700; cursor: pointer;
-    }
-    .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .type-input {
-      width: 100%; max-width: 720px; padding: 14px 18px; font-family: inherit; font-size: 1.3rem; font-weight: 700;
-      border: 2px solid var(--primary); border-radius: 14px; outline: none; color: var(--text);
-    }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
-    .info-card { background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-    .card-tag { font-size: 0.9rem; font-weight: 700; color: #fff; background: var(--teal); padding: 3px 10px; border-radius: 999px; align-self: flex-start; }
-    .card-head { font-size: 1.38rem; font-weight: 700; color: var(--primary-dark); }
-    .card-sub { font-size: 1.18rem; font-weight: 700; color: var(--teal); }
-    .card-body { font-size: 1.12rem; color: var(--muted); font-weight: 600; line-height: 1.5; }
-    .passage-box {
-      background: #f0f9ff; border: 2px solid #0284c7; border-radius: 18px; padding: 18px 22px;
-      margin-bottom: 18px; font-size: 1.2rem; line-height: 1.65; color: var(--text); font-weight: 600;
-    }
-    .passage-title { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .word-bank { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .answer-slot {
-      min-height: 62px; border: 2px dashed var(--primary); background: #f8fafc; border-radius: 16px;
-      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px;
-      font-size: 1.3rem; font-weight: 700; color: var(--primary-dark);
-    }
     .match-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .match-col { display: flex; flex-direction: column; gap: 10px; }
     .match-tile { width: 100%; text-align: left; padding: 13px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface-soft); font-family: inherit; font-size: 1.2rem; font-weight: 700; cursor: pointer; }
@@ -122,12 +95,20 @@
     }
     .spell-box { background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 22px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px; }
     .word-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 2rem; font-weight: 700; letter-spacing: 2px; }
-    .letter-slot { min-width: 44px; height: 54px; padding: 0 8px; border-radius: 12px; border: 2px solid #94a3b8; background: #fff; color: var(--primary-dark); display: inline-flex; align-items: center; justify-content: center; }
-    .letter-slot.blank { border-style: dashed; border-color: var(--primary); background: #eff6ff; color: var(--primary); }
-    .letter-slot.filled { border-style: solid; border-color: var(--teal); background: #ccfbf1; color: var(--teal); cursor: pointer; }
-    .letter-bank { display: flex; flex-wrap: wrap; gap: 10px; }
-    .letter-btn { min-width: 52px; height: 52px; border-radius: 12px; border: 2px solid var(--border); background: #fff; color: var(--text); font-family: inherit; font-size: 1.35rem; font-weight: 700; cursor: pointer; }
-    .letter-btn.used { opacity: 0.4; cursor: not-allowed; }
+    .letter-slot { min-width: 48px; height: 56px; padding: 0 8px; border-radius: 12px; border: 2px solid #94a3b8; background: #fff; color: var(--primary-dark); display: inline-flex; align-items: center; justify-content: center; text-transform: lowercase; }
+    .letter-input {
+      width: 52px; height: 56px; border-radius: 12px;
+      border: 2px dashed var(--primary); background: #eff6ff; color: var(--primary-dark);
+      font-family: inherit; font-size: 1.7rem; font-weight: 700; text-align: center; text-transform: lowercase;
+      outline: none; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .letter-input:focus {
+      border-style: solid; border-color: var(--primary-dark); background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.18);
+    }
+    .letter-input.ok { border-style: solid; border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .letter-input.err { border-style: solid; border-color: var(--err-border); background: var(--err-bg); color: var(--err-text); }
+    .spell-hint { font-size: 1.05rem; font-weight: 600; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -213,15 +194,28 @@
       ];
 
       const U2_WORD_TASKS = [
-        { word: "address", meaning: "địa chỉ", blanks: [0, 4], bank: ["a", "e", "o", "i"] },
-        { word: "balcony", meaning: "ban công", blanks: [1, 5], bank: ["a", "n", "e", "o"] },
-        { word: "garden", meaning: "khu vườn", blanks: [0, 4], bank: ["g", "e", "a", "o"] },
-        { word: "tower", meaning: "tòa tháp", blanks: [0, 3], bank: ["t", "e", "r", "a"] },
-        { word: "modern", meaning: "hiện đại", blanks: [1, 4], bank: ["o", "e", "r", "i"] },
-        { word: "neighbour", meaning: "hàng xóm", blanks: [0, 5], bank: ["n", "o", "e", "b"] }
+        { word: "address", meaning: "địa chỉ", blanks: [0, 4] },
+        { word: "balcony", meaning: "ban công", blanks: [1, 5] },
+        { word: "garden", meaning: "khu vườn", blanks: [0, 4] },
+        { word: "tower", meaning: "tòa tháp", blanks: [0, 3] },
+        { word: "modern", meaning: "hiện đại", blanks: [1, 4] },
+        { word: "neighbour", meaning: "hàng xóm", blanks: [0, 5] }
       ];
 
-      const state = { tab: "LEARN", practiceMode: "SENTENCE", qIndex: 0, score: 0, answered: false, pickedLetters: [], soundOn: true, leftId: null, rightId: null, matchedIds: [] };
+      const state = {
+        tab: "LEARN",
+        practiceMode: "SENTENCE",
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        typedLetters: [],
+        letterStatuses: [],
+        soundOn: true,
+        leftId: null,
+        rightId: null,
+        matchedIds: []
+      };
+
       const stage = document.getElementById("stage");
       const soundBtn = document.getElementById("soundBtn");
       const fsBtn = document.getElementById("fsBtn");
@@ -244,12 +238,18 @@
       soundBtn.addEventListener("click", () => { state.soundOn = !state.soundOn; soundBtn.textContent = state.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt"; playTone("click"); });
       fsBtn.addEventListener("click", () => { playTone("click"); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); });
 
+      function resetWordState() {
+        state.answered = false;
+        state.typedLetters = [];
+        state.letterStatuses = [];
+      }
+
       function renderTabs() {
         return `<div class="step-tabs"><button type="button" class="step-btn ${state.tab === "LEARN" ? "active" : ""}" id="tabLearn">1. Từ vựng (${U2_VOCAB.length})</button><button type="button" class="step-btn ${state.tab === "PRACTICE" ? "active" : ""}" id="tabPractice">2. Luyện tập</button><button type="button" class="step-btn ${state.tab === "MATCH" ? "active" : ""}" id="tabMatch">3. Nối cặp</button></div>`;
       }
       function bindTabs() {
         document.getElementById("tabLearn").addEventListener("click", () => { playTone("click"); state.tab = "LEARN"; render(); });
-        document.getElementById("tabPractice").addEventListener("click", () => { playTone("click"); state.tab = "PRACTICE"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+        document.getElementById("tabPractice").addEventListener("click", () => { playTone("click"); state.tab = "PRACTICE"; state.qIndex = 0; state.score = 0; resetWordState(); render(); });
         document.getElementById("tabMatch").addEventListener("click", () => { playTone("click"); state.tab = "MATCH"; state.leftId = null; state.rightId = null; state.matchedIds = []; render(); });
       }
       function renderLearn() {
@@ -257,21 +257,21 @@
         bindTabs();
         stage.querySelectorAll("[data-word]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.word); }));
         stage.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.ex); }));
-        document.getElementById("toPracticeBtn").addEventListener("click", () => { playTone("click"); state.tab = "PRACTICE"; state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+        document.getElementById("toPracticeBtn").addEventListener("click", () => { playTone("click"); state.tab = "PRACTICE"; state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; resetWordState(); render(); });
       }
       function renderSentencePractice() {
         if (state.qIndex >= U2_SENTENCE_TASKS.length) {
           stage.innerHTML = `<div>${renderTabs()}<h2 class="section-title">Complete sentences – Hoàn thành</h2><p class="section-sub">Điểm: <strong>${state.score} / ${U2_SENTENCE_TASKS.length}</strong></p></div><div class="bottom-actions"><button type="button" class="btn primary" id="retryBtn">Làm lại</button><button type="button" class="btn teal" id="toWordBtn">Complete words</button></div>`;
           bindTabs();
           document.getElementById("retryBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.answered = false; render(); });
-          document.getElementById("toWordBtn").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+          document.getElementById("toWordBtn").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; resetWordState(); render(); });
           return;
         }
         const q = U2_SENTENCE_TASKS[state.qIndex]; state.answered = false;
         stage.innerHTML = `<div>${renderTabs()}<div class="btn-row" style="margin-bottom:14px;"><button type="button" class="btn primary" id="modeSent">Complete sentences</button><button type="button" class="btn" id="modeWord">Complete words</button></div><div class="q-header"><span>Câu ${state.qIndex + 1}/${U2_SENTENCE_TASKS.length}</span><span>Điểm: ${state.score}</span></div><button type="button" class="listen-btn" id="listenBtn">🔊 Nghe câu</button><p class="q-prompt">${q.q}</p><div class="choices-grid">${q.options.map((o, i) => `<button type="button" class="btn choice-btn" data-idx="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}</div><div id="fb"></div></div><div class="bottom-actions"><button type="button" class="btn" id="restartBtn">Làm lại</button><button type="button" class="btn primary" id="nextBtn" disabled>Tiếp →</button></div>`;
         bindTabs();
         document.getElementById("modeSent").addEventListener("click", () => { playTone("click"); state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; render(); });
-        document.getElementById("modeWord").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+        document.getElementById("modeWord").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; resetWordState(); render(); });
         document.getElementById("listenBtn").addEventListener("click", () => { playTone("click"); speakEn(q.audio); });
         const nextBtn = document.getElementById("nextBtn"); const fb = document.getElementById("fb");
         stage.querySelectorAll(".choice-btn").forEach((b) => b.addEventListener("click", () => {
@@ -289,34 +289,128 @@
         if (state.qIndex >= U2_WORD_TASKS.length) {
           stage.innerHTML = `<div>${renderTabs()}<h2 class="section-title">Complete words – Hoàn thành</h2><p class="section-sub">Điểm: <strong>${state.score} / ${U2_WORD_TASKS.length}</strong></p></div><div class="bottom-actions"><button type="button" class="btn primary" id="retryBtn">Làm lại</button><button type="button" class="btn teal" id="toSentBtn">Complete sentences</button></div>`;
           bindTabs();
-          document.getElementById("retryBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+          document.getElementById("retryBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; resetWordState(); render(); });
           document.getElementById("toSentBtn").addEventListener("click", () => { playTone("click"); state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; render(); });
           return;
         }
-        const task = U2_WORD_TASKS[state.qIndex]; const needed = task.blanks.length;
+        const task = U2_WORD_TASKS[state.qIndex];
+        const needed = task.blanks.length;
+        if (state.typedLetters.length !== needed) {
+          state.typedLetters = Array(needed).fill("");
+        }
+        if (state.letterStatuses.length !== needed) {
+          state.letterStatuses = Array(needed).fill("");
+        }
+
         const slotsHtml = task.word.split("").map((ch, idx) => {
           const bPos = task.blanks.indexOf(idx);
           if (bPos === -1) return `<span class="letter-slot">${ch}</span>`;
-          const filled = state.pickedLetters[bPos]?.ch;
-          return `<span class="letter-slot ${filled ? "filled" : "blank"}">${filled || "_"}</span>`;
+          const val = state.typedLetters[bPos] || "";
+          const st = state.letterStatuses[bPos] || "";
+          return `<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" class="letter-input ${st}" data-bpos="${bPos}" value="${val.replace(/"/g, "&quot;")}" aria-label="Chữ cái thứ ${bPos + 1}" ${state.answered ? "disabled" : ""} />`;
         }).join("");
-        stage.innerHTML = `<div>${renderTabs()}<div class="btn-row" style="margin-bottom:14px;"><button type="button" class="btn" id="modeSent">Complete sentences</button><button type="button" class="btn primary" id="modeWord">Complete words</button></div><div class="q-header"><span>Complete words • ${state.qIndex + 1}/${U2_WORD_TASKS.length}</span><span>Điểm: ${state.score}</span></div><div class="spell-box"><div style="font-size:1.25rem; font-weight:700; color:var(--muted);">Nghĩa: ${task.meaning}</div><div class="word-slots">${slotsHtml}</div><div class="letter-bank">${task.bank.map((ch, i) => `<button type="button" class="letter-btn ${state.pickedLetters.some(x => x && x.idx === i) ? "used" : ""}" data-lidx="${i}" data-ch="${ch}" ${state.answered || state.pickedLetters.length >= needed ? "disabled" : ""}>${ch}</button>`).join("")}</div><div class="btn-row"><button type="button" class="mini-speak-btn" id="sayWordBtn">🔊 Nghe từ</button><button type="button" class="btn" id="clearWordBtn" ${state.answered ? "disabled" : ""}>Xóa</button><button type="button" class="btn teal" id="checkWordBtn" ${state.answered || state.pickedLetters.length < needed ? "disabled" : ""}>Kiểm tra</button></div></div><div id="fb"></div></div><div class="bottom-actions"><span>${state.pickedLetters.length}/${needed} chữ cái</span><button type="button" class="btn primary" id="nextWordBtn" ${!state.answered ? "disabled" : ""}>Tiếp →</button></div>`;
+
+        const filledCount = state.typedLetters.filter((x) => x && x.trim().length === 1).length;
+
+        stage.innerHTML = `<div>${renderTabs()}<div class="btn-row" style="margin-bottom:14px;"><button type="button" class="btn" id="modeSent">Complete sentences</button><button type="button" class="btn primary" id="modeWord">Complete words</button></div><div class="q-header"><span>Complete words • ${state.qIndex + 1}/${U2_WORD_TASKS.length}</span><span>Điểm: ${state.score}</span></div><div class="spell-box"><div style="font-size:1.25rem; font-weight:700; color:var(--muted);">Nghĩa: ${task.meaning}</div><div class="word-slots">${slotsHtml}</div><div class="spell-hint">Tự đánh chữ cái vào ô trống (chữ đánh vào phải đúng với chữ cái cần hoàn thiện). Nhấn Enter để kiểm tra.</div><div class="btn-row"><button type="button" class="mini-speak-btn" id="sayWordBtn">🔊 Nghe từ</button><button type="button" class="btn" id="clearWordBtn" ${state.answered ? "disabled" : ""}>Xóa</button><button type="button" class="btn teal" id="checkWordBtn" ${state.answered || filledCount < needed ? "disabled" : ""}>Kiểm tra</button></div></div><div id="fb"></div></div><div class="bottom-actions"><span>${filledCount}/${needed} chữ cái</span><button type="button" class="btn primary" id="nextWordBtn" ${!state.answered ? "disabled" : ""}>Tiếp →</button></div>`;
         bindTabs();
         document.getElementById("modeSent").addEventListener("click", () => { playTone("click"); state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; render(); });
-        document.getElementById("modeWord").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+        document.getElementById("modeWord").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; resetWordState(); render(); });
         document.getElementById("sayWordBtn").addEventListener("click", () => { playTone("click"); speakEn(task.word); });
-        stage.querySelectorAll(".letter-btn").forEach((b) => b.addEventListener("click", () => { if (state.answered || state.pickedLetters.length >= needed) return; playTone("click"); state.pickedLetters.push({ idx: Number(b.dataset.lidx), ch: b.dataset.ch }); render(); }));
-        stage.querySelectorAll(".letter-slot.filled").forEach((s) => s.addEventListener("click", () => { if (state.answered || state.pickedLetters.length === 0) return; playTone("click"); state.pickedLetters.pop(); render(); }));
-        document.getElementById("clearWordBtn").addEventListener("click", () => { playTone("click"); state.pickedLetters = []; render(); });
-        document.getElementById("checkWordBtn").addEventListener("click", () => {
-          state.answered = true; const chars = task.word.split("");
-          task.blanks.forEach((pos, i) => { chars[pos] = state.pickedLetters[i].ch; });
-          const ok = chars.join("").toLowerCase() === task.word.toLowerCase();
+
+        const inputs = Array.from(stage.querySelectorAll(".letter-input"));
+        const checkBtn = document.getElementById("checkWordBtn");
+
+        const syncCheckBtn = () => {
+          const count = state.typedLetters.filter((x) => x && x.trim().length === 1).length;
+          checkBtn.disabled = state.answered || count < needed;
+          const statusSpan = stage.querySelector(".bottom-actions span");
+          if (statusSpan) statusSpan.textContent = `${count}/${needed} chữ cái`;
+        };
+
+        const runCheck = () => {
+          if (state.answered) return;
+          const count = state.typedLetters.filter((x) => x && x.trim().length === 1).length;
+          if (count < needed) return;
+
+          state.answered = true;
+          let allMatchExpected = true;
+          const chars = task.word.split("");
+
+          task.blanks.forEach((pos, i) => {
+            const expectedChar = task.word[pos].toLowerCase();
+            const typedChar = (state.typedLetters[i] || "").toLowerCase();
+            const matched = typedChar === expectedChar;
+            state.letterStatuses[i] = matched ? "ok" : "err";
+            if (!matched) allMatchExpected = false;
+            chars[pos] = typedChar;
+          });
+
+          const ok = allMatchExpected && chars.join("").toLowerCase() === task.word.toLowerCase();
           if (ok) { state.score += 1; playTone("ok"); speakEn(task.word); } else { playTone("err"); }
-          document.getElementById("fb").innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${ok ? "Đúng: " : "Đáp án: "}<strong>${task.word}</strong> (${task.meaning})</div>`;
+
+          inputs.forEach((inp, i) => {
+            inp.disabled = true;
+            inp.classList.remove("ok", "err");
+            if (state.letterStatuses[i]) inp.classList.add(state.letterStatuses[i]);
+          });
+
+          document.getElementById("fb").innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${ok ? "Chính xác: " : "Chưa khớp chữ cần hoàn thiện — Đáp án: "}<strong>${task.word}</strong> (${task.meaning})</div>`;
           document.getElementById("nextWordBtn").disabled = false;
+          syncCheckBtn();
+        };
+
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener("input", (e) => {
+            if (state.answered) return;
+            const raw = e.target.value.replace(/[^a-zA-Z]/g, "");
+            const ch = raw ? raw.slice(-1).toLowerCase() : "";
+            e.target.value = ch;
+            state.typedLetters[idx] = ch;
+            state.letterStatuses[idx] = "";
+            e.target.classList.remove("ok", "err");
+            if (ch) {
+              playTone("click");
+              if (idx + 1 < inputs.length) {
+                inputs[idx + 1].focus();
+                inputs[idx + 1].select?.();
+              }
+            }
+            syncCheckBtn();
+          });
+
+          inp.addEventListener("keydown", (e) => {
+            if (state.answered) return;
+            if (e.key === "Backspace" && !e.target.value && idx > 0) {
+              e.preventDefault();
+              state.typedLetters[idx - 1] = "";
+              state.letterStatuses[idx - 1] = "";
+              inputs[idx - 1].value = "";
+              inputs[idx - 1].classList.remove("ok", "err");
+              inputs[idx - 1].focus();
+              syncCheckBtn();
+            } else if (e.key === "ArrowLeft" && idx > 0) {
+              e.preventDefault();
+              inputs[idx - 1].focus();
+            } else if (e.key === "ArrowRight" && idx + 1 < inputs.length) {
+              e.preventDefault();
+              inputs[idx + 1].focus();
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              runCheck();
+            }
+          });
         });
-        document.getElementById("nextWordBtn").addEventListener("click", () => { playTone("click"); state.qIndex += 1; state.answered = false; state.pickedLetters = []; render(); });
+
+        if (!state.answered && inputs.length > 0) {
+          const firstEmpty = inputs.findIndex((inp) => !inp.value);
+          const targetInp = inputs[firstEmpty >= 0 ? firstEmpty : 0];
+          requestAnimationFrame(() => targetInp?.focus());
+        }
+
+        document.getElementById("clearWordBtn").addEventListener("click", () => { playTone("click"); resetWordState(); render(); });
+        checkBtn.addEventListener("click", runCheck);
+        document.getElementById("nextWordBtn").addEventListener("click", () => { playTone("click"); state.qIndex += 1; resetWordState(); render(); });
       }
       function renderPractice() { if (state.practiceMode === "WORD") renderWordPractice(); else renderSentencePractice(); }
       function renderMatch() {
