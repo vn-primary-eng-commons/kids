@@ -44,6 +44,7 @@
       border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px;
       padding: 13px 20px; font-family: inherit; font-size: 1.16rem; font-weight: 700; cursor: pointer;
     }
+    .btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
     .btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
@@ -68,43 +69,42 @@
     .vocab-ipa { font-size: 1.08rem; font-weight: 700; color: var(--teal); }
     .vocab-meaning { font-size: 1.25rem; font-weight: 700; }
     .vocab-ex { font-size: 1.1rem; color: var(--muted); font-style: italic; }
-    .match-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .match-col { display: flex; flex-direction: column; gap: 10px; }
-    .match-tile { width: 100%; text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface-soft); font-family: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
-    .match-tile.selected { border-color: var(--primary); background: #dbeafe; }
-    .match-tile.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
-    .match-tile.wrong-flash { border-color: var(--err-border); background: var(--err-bg); color: var(--err-text); }
-    
-    .progress-wrap {
-      width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 14px;
-    }
-    .progress-bar {
-      height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); border-radius: 999px; transition: width 0.25s ease;
-    }
-    .duo-audio-row {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px;
-    }
-    .duo-listen-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #1cb0f6; color: #fff; border: none; border-bottom: 4px solid #1899d6;
-      border-radius: 16px; padding: 10px 18px; font-family: inherit; font-size: 1.08rem; font-weight: 700;
-      cursor: pointer; transition: transform 0.08s ease;
-    }
-    .duo-listen-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
-    .duo-listen-btn.slow { background: #0f766e; border-bottom-color: #115e59; }
-    .duo-listen-btn.sentence { background: #7c3aed; border-bottom-color: #5b21b6; }
     .mini-speak-btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; border-radius: 12px; border: 2px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
       background: #fff; font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; color: var(--primary-dark);
     }
     .mini-speak-btn:hover { background: #eff6ff; border-color: var(--primary); }
-    .mini-speak-btn:active { transform: translateY(1px); border-bottom-width: 2px; }
-    .streak-pill {
-      background: #fef3c7; color: #92400e; border: 2px solid #f59e0b; border-radius: 999px;
-      padding: 4px 12px; font-size: 1rem; font-weight: 700;
+    .listen-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: #fff; border: none; border-bottom: 4px solid var(--primary-dark);
+      border-radius: 14px; padding: 10px 18px; font-family: inherit; font-size: 1.08rem; font-weight: 700;
+      cursor: pointer; margin-bottom: 14px;
     }
-
+    .spell-box {
+      background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px;
+      padding: 22px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .word-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 2rem; font-weight: 700; letter-spacing: 2px; }
+    .letter-slot {
+      min-width: 44px; height: 54px; padding: 0 8px; border-radius: 12px;
+      border: 2px solid #94a3b8; background: #fff; color: var(--primary-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .letter-slot.blank { border-style: dashed; border-color: var(--primary); background: #eff6ff; color: var(--primary); }
+    .letter-slot.filled { border-style: solid; border-color: var(--teal); background: #ccfbf1; color: var(--teal); }
+    .letter-bank { display: flex; flex-wrap: wrap; gap: 10px; }
+    .letter-btn {
+      min-width: 52px; height: 52px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--text); font-family: inherit; font-size: 1.35rem; font-weight: 700; cursor: pointer;
+    }
+    .letter-btn.used { opacity: 0.4; cursor: not-allowed; }
+    .match-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-tile { width: 100%; text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface-soft); font-family: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+    .match-tile.selected { border-color: var(--primary); background: #dbeafe; }
+    .match-tile.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .match-tile.wrong-flash { border-color: var(--err-border); background: var(--err-bg); color: var(--err-text); }
   </style>
 </head>
 <body>
@@ -112,7 +112,7 @@
     <header class="topbar">
       <div>
         <h1>Global Success 5 – Unit 1: All about me!</h1>
-        <p>18 từ vựng mở rộng, nghe từ &amp; nghe câu kiểu Duolingo, trắc nghiệm &amp; nối cặp</p>
+        <p>18 từ vựng mở rộng, nghe từ &amp; nghe câu, luyện tập &amp; nối cặp</p>
       </div>
       <div class="top-actions">
         <button type="button" class="btn" id="fsBtn" style="padding:10px 16px; font-size:1.1rem;">⛶ Full Screen</button>
@@ -129,7 +129,6 @@
     const m = window.location.pathname.match(/\/u(\d+)\//i);
     const defaultUnit = m ? Number(m[1]) : 1;
 
-    // Cho phép fallback về TTS tự nhiên của trình duyệt nếu chưa có file MP3
     if (window.SharedAudio) {
       window.SharedAudio.ttsEnabled = true;
       window.SharedAudio.allowTts = true;
@@ -138,8 +137,7 @@
       }
     }
 
-    // Hàm đọc thống nhất: ưu tiên SharedAudio MP3 (nếu có), không có thì đọc bằng Web Speech API (en-US)
-    window.playSmartAudio = function (text, slow = false, key = "") {
+    window.playSmartAudio = function (text, key = "") {
       const cleanText = String(text || "").replace(/[’‘`´]/g, "'").trim();
       if (!cleanText) return;
       try {
@@ -156,7 +154,7 @@
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(cleanText);
           u.lang = "en-US";
-          u.rate = slow ? 0.78 : 0.94;
+          u.rate = 0.94;
           const voices = window.speechSynthesis.getVoices();
           const enVoice = voices.find(v => /en-US/i.test(v.lang) && /Natural|Aria|Jenny|Guy|Samantha|Google US English/i.test(v.name))
                        || voices.find(v => /en-US/i.test(v.lang))
@@ -192,18 +190,42 @@
         { word: "badminton", ipa: "/ˈbædmɪntən/", pos: "noun", meaning: "cầu lông", ex: "We play badminton after school." },
         { word: "swimming", ipa: "/ˈswɪmɪŋ/", pos: "noun", meaning: "bơi lội", ex: "My favourite sport is swimming." }
       ];
-      const U1_QUIZ = [
-        { q: "Chọn từ khác loại (Odd one out):", audio: "tiger, cat, fish, sandwich", options: ["tiger", "cat", "fish", "sandwich"], answer: 3, explain: "'sandwich' là món ăn; các từ còn lại là động vật." },
-        { q: "Lily lives in a quiet _______.", audio: "Lily lives in a quiet village.", options: ["village", "dolphin", "sandwich", "grade"], answer: 0, explain: "'village' nghĩa là ngôi làng." },
-        { q: "My favourite animal is a _______.", audio: "My favourite animal is a tiger.", options: ["pink", "tiger", "grade", "city"], answer: 1, explain: "'tiger' nghĩa là con hổ." },
-        { q: "Từ 'badminton' nghĩa là gì?", audio: "badminton", options: ["bơi lội", "cầu lông", "mì, bún", "thị trấn"], answer: 1, explain: "'badminton' nghĩa là cầu lông." },
-        { q: "I'd like _______ for breakfast.", audio: "I'd like noodles for breakfast.", options: ["noodles", "countryside", "favourite", "grade"], answer: 0, explain: "'noodles' phù hợp cho bữa ăn." }
+
+      const U1_SENTENCE_TASKS = [
+        { q: "Complete the sentence: Lily lives in a quiet _______.", audio: "Lily lives in a quiet village.", options: ["village", "dolphin", "sandwich", "grade"], answer: 0, explain: "'village' nghĩa là ngôi làng." },
+        { q: "Complete the sentence: My favourite animal is a _______.", audio: "My favourite animal is a tiger.", options: ["pink", "tiger", "grade", "city"], answer: 1, explain: "'tiger' nghĩa là con hổ." },
+        { q: "Complete the sentence: I'd like _______ for breakfast.", audio: "I'd like noodles for breakfast.", options: ["noodles", "countryside", "favourite", "grade"], answer: 0, explain: "'noodles' phù hợp cho bữa ăn." },
+        { q: "Odd one out:", audio: "tiger, cat, fish, sandwich", options: ["tiger", "cat", "fish", "sandwich"], answer: 3, explain: "'sandwich' là món ăn; các từ còn lại là động vật." },
+        { q: "What does 'badminton' mean?", audio: "badminton", options: ["bơi lội", "cầu lông", "mì, bún", "thị trấn"], answer: 1, explain: "'badminton' nghĩa là cầu lông." }
       ];
-      const state = { tab: "LEARN", qIndex: 0, score: 0, streak: 0, answered: false, soundOn: true, leftId: null, rightId: null, matchedIds: [] };
+
+      const U1_WORD_TASKS = [
+        { word: "village", meaning: "ngôi làng", blanks: [1, 4], bank: ["i", "a", "e", "o"] },
+        { word: "tiger", meaning: "con hổ", blanks: [0, 3], bank: ["t", "e", "d", "a"] },
+        { word: "dolphin", meaning: "cá heo", blanks: [2, 5], bank: ["o", "i", "u", "e"] },
+        { word: "sandwich", meaning: "bánh mì kẹp", blanks: [1, 5], bank: ["a", "w", "e", "o"] },
+        { word: "noodles", meaning: "mì, bún", blanks: [0, 4], bank: ["n", "l", "m", "a"] },
+        { word: "badminton", meaning: "cầu lông", blanks: [1, 5], bank: ["a", "n", "e", "o"] }
+      ];
+
+      const state = {
+        tab: "LEARN",
+        practiceMode: "SENTENCE", // SENTENCE | WORD
+        qIndex: 0,
+        score: 0,
+        answered: false,
+        pickedLetters: [],
+        soundOn: true,
+        leftId: null,
+        rightId: null,
+        matchedIds: []
+      };
+
       const stage = document.getElementById("stage");
       const soundBtn = document.getElementById("soundBtn");
       const fsBtn = document.getElementById("fsBtn");
       let audioCtx = null;
+
       function playTone(kind) {
         if (!state.soundOn) return;
         try {
@@ -216,57 +238,226 @@
           else { beep(620, 0.05, 0); }
         } catch (_) {}
       }
-      function speakEn(text, slow = false) {
+
+      function speakEn(text) {
         if (!state.soundOn) return;
-        window.playSmartAudio(text, slow, text);
+        window.playSmartAudio(text, text);
       }
+
       soundBtn.addEventListener("click", () => { state.soundOn = !state.soundOn; soundBtn.textContent = state.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt"; playTone("click"); });
       fsBtn.addEventListener("click", () => { playTone("click"); if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); });
+
       function renderTabs() {
-        return `<div class="step-tabs"><button type="button" class="step-btn ${state.tab === "LEARN" ? "active" : ""}" id="tabLearn">1. Thẻ từ vựng (${U1_VOCAB.length})</button><button type="button" class="step-btn ${state.tab === "QUIZ" ? "active" : ""}" id="tabQuiz">2. Luyện tập Duolingo</button><button type="button" class="step-btn ${state.tab === "MATCH" ? "active" : ""}" id="tabMatch">3. Nối cặp</button></div>`;
+        return `
+          <div class="step-tabs">
+            <button type="button" class="step-btn ${state.tab === "LEARN" ? "active" : ""}" id="tabLearn">1. Từ vựng (${U1_VOCAB.length})</button>
+            <button type="button" class="step-btn ${state.tab === "PRACTICE" ? "active" : ""}" id="tabPractice">2. Luyện tập</button>
+            <button type="button" class="step-btn ${state.tab === "MATCH" ? "active" : ""}" id="tabMatch">3. Nối cặp</button>
+          </div>
+        `;
       }
+
       function bindTabs() {
         document.getElementById("tabLearn").addEventListener("click", () => { playTone("click"); state.tab = "LEARN"; render(); });
-        document.getElementById("tabQuiz").addEventListener("click", () => { playTone("click"); state.tab = "QUIZ"; state.qIndex = 0; state.score = 0; state.streak = 0; state.answered = false; render(); });
+        document.getElementById("tabPractice").addEventListener("click", () => { playTone("click"); state.tab = "PRACTICE"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
         document.getElementById("tabMatch").addEventListener("click", () => { playTone("click"); state.tab = "MATCH"; state.leftId = null; state.rightId = null; state.matchedIds = []; render(); });
       }
+
       function renderLearn() {
-        stage.innerHTML = `<div>${renderTabs()}<h2 class="section-title">📖 Từ vựng mở rộng – Unit 1 (${U1_VOCAB.length} từ)</h2><div class="vocab-grid">${U1_VOCAB.map((v) => `<article class="vocab-card"><div class="vocab-top"><span class="vocab-word">${v.word}</span><span class="pos-badge">${v.pos}</span></div><div class="vocab-ipa">${v.ipa}</div><div class="vocab-meaning">${v.meaning}</div><div class="vocab-ex">"${v.ex}"</div><div class="btn-row"><button type="button" class="mini-speak-btn" data-word="${v.word.replace(/"/g, "&quot;")}">🎧 Nghe từ</button><button type="button" class="mini-speak-btn" data-slow="${v.word.replace(/"/g, "&quot;")}">🐢 Chậm</button><button type="button" class="mini-speak-btn" data-ex="${v.ex.replace(/"/g, "&quot;")}">💬 Nghe câu</button></div></article>`).join("")}</div></div><div class="bottom-actions"><span>Tổng: ${U1_VOCAB.length} từ</span><button type="button" class="btn primary" id="toQuizBtn">▶ Luyện tập Duolingo</button></div>`;
+        stage.innerHTML = `
+          <div>
+            ${renderTabs()}
+            <h2 class="section-title">Từ vựng – Unit 1 (${U1_VOCAB.length} từ)</h2>
+            <div class="vocab-grid">
+              ${U1_VOCAB.map((v) => `
+                <article class="vocab-card">
+                  <div class="vocab-top"><span class="vocab-word">${v.word}</span><span class="pos-badge">${v.pos}</span></div>
+                  <div class="vocab-ipa">${v.ipa}</div>
+                  <div class="vocab-meaning">${v.meaning}</div>
+                  <div class="vocab-ex">"${v.ex}"</div>
+                  <div class="btn-row">
+                    <button type="button" class="mini-speak-btn" data-word="${v.word.replace(/"/g, "&quot;")}">🔊 Nghe từ</button>
+                    <button type="button" class="mini-speak-btn" data-ex="${v.ex.replace(/"/g, "&quot;")}">🔊 Nghe câu</button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <span>Tổng: ${U1_VOCAB.length} từ</span>
+            <button type="button" class="btn primary" id="toPracticeBtn">▶ Luyện tập</button>
+          </div>
+        `;
         bindTabs();
-        stage.querySelectorAll("[data-word]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.word, false); }));
-        stage.querySelectorAll("[data-slow]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.slow, true); }));
-        stage.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.ex, false); }));
-        document.getElementById("toQuizBtn").addEventListener("click", () => { playTone("click"); state.tab = "QUIZ"; state.qIndex = 0; state.score = 0; state.streak = 0; state.answered = false; render(); });
+        stage.querySelectorAll("[data-word]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.word); }));
+        stage.querySelectorAll("[data-ex]").forEach((b) => b.addEventListener("click", () => { playTone("click"); speakEn(b.dataset.ex); }));
+        document.getElementById("toPracticeBtn").addEventListener("click", () => { playTone("click"); state.tab = "PRACTICE"; state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
       }
-      function renderQuiz() {
-        if (state.qIndex >= U1_QUIZ.length) { stage.innerHTML = `<div>${renderTabs()}<div class="progress-wrap"><div class="progress-bar" style="width:100%"></div></div><h2 class="section-title">🎉 Hoàn thành luyện tập!</h2><p class="section-sub">Điểm: <strong>${state.score} / ${U1_QUIZ.length}</strong></p></div><div class="bottom-actions"><button type="button" class="btn primary" id="retryQuizBtn">🔄 Làm lại</button></div>`; bindTabs(); document.getElementById("retryQuizBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.streak = 0; state.answered = false; render(); }); return; }
-        const q = U1_QUIZ[state.qIndex]; state.answered = false;
-        const pct = Math.round((state.qIndex / U1_QUIZ.length) * 100);
-        stage.innerHTML = `<div>${renderTabs()}<div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div><div class="q-header"><span>Câu ${state.qIndex + 1}/${U1_QUIZ.length}</span><span class="streak-pill">🔥 Chuỗi đúng: ${state.streak}</span><span>Điểm: ${state.score}</span></div><div class="duo-audio-row"><button type="button" class="duo-listen-btn" id="listenNormal">🎧 Nghe câu</button><button type="button" class="duo-listen-btn slow" id="listenSlow">🐢 Nghe chậm</button></div><p class="q-prompt">${q.q}</p><div class="choices-grid">${q.options.map((o, i) => `<button type="button" class="btn choice-btn" data-idx="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}</div><div id="fb"></div></div><div class="bottom-actions"><button type="button" class="btn" id="restartBtn">Làm lại</button><button type="button" class="btn primary" id="nextBtn" disabled>Tiếp →</button></div>`;
+
+      function renderSentencePractice() {
+        if (state.qIndex >= U1_SENTENCE_TASKS.length) {
+          stage.innerHTML = `
+            <div>${renderTabs()}<h2 class="section-title">Complete sentences – Hoàn thành</h2><p class="section-sub">Điểm: <strong>${state.score} / ${U1_SENTENCE_TASKS.length}</strong></p></div>
+            <div class="bottom-actions">
+              <button type="button" class="btn primary" id="retryBtn">Làm lại</button>
+              <button type="button" class="btn teal" id="toWordBtn">Complete words</button>
+            </div>
+          `;
+          bindTabs();
+          document.getElementById("retryBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.answered = false; render(); });
+          document.getElementById("toWordBtn").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+          return;
+        }
+        const q = U1_SENTENCE_TASKS[state.qIndex];
+        state.answered = false;
+        stage.innerHTML = `
+          <div>
+            ${renderTabs()}
+            <div class="btn-row" style="margin-bottom:14px;">
+              <button type="button" class="btn primary" id="modeSent">Complete sentences</button>
+              <button type="button" class="btn" id="modeWord">Complete words</button>
+            </div>
+            <div class="q-header"><span>Câu ${state.qIndex + 1}/${U1_SENTENCE_TASKS.length}</span><span>Điểm: ${state.score}</span></div>
+            <button type="button" class="listen-btn" id="listenBtn">🔊 Nghe câu</button>
+            <p class="q-prompt">${q.q}</p>
+            <div class="choices-grid">${q.options.map((o, i) => `<button type="button" class="btn choice-btn" data-idx="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}</div>
+            <div id="fb"></div>
+          </div>
+          <div class="bottom-actions">
+            <button type="button" class="btn" id="restartBtn">Làm lại</button>
+            <button type="button" class="btn primary" id="nextBtn" disabled>Tiếp →</button>
+          </div>
+        `;
         bindTabs();
-        document.getElementById("listenNormal").addEventListener("click", () => { playTone("click"); speakEn(q.audio, false); });
-        document.getElementById("listenSlow").addEventListener("click", () => { playTone("click"); speakEn(q.audio, true); });
-        const nextBtn = document.getElementById("nextBtn"); const fb = document.getElementById("fb");
-        stage.querySelectorAll(".choice-btn").forEach((b) => b.addEventListener("click", () => { if (state.answered) return; state.answered = true; const p = Number(b.dataset.idx); const ok = p === q.answer; if (ok) { state.score += 1; state.streak += 1; playTone("ok"); } else { state.streak = 0; playTone("err"); } stage.querySelectorAll(".choice-btn").forEach((x, i) => { x.disabled = true; if (i === q.answer) x.classList.add("ok"); else if (i === p && !ok) x.classList.add("err"); }); fb.innerHTML = `<div class="feedback ${ok ? "ok" : "err"}"><strong>${ok ? "Chính xác! 🎉" : "Chưa đúng!"}</strong> ${q.explain}</div>`; nextBtn.disabled = false; }));
-        document.getElementById("restartBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.streak = 0; state.answered = false; render(); });
+        document.getElementById("modeSent").addEventListener("click", () => { playTone("click"); state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; render(); });
+        document.getElementById("modeWord").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+        document.getElementById("listenBtn").addEventListener("click", () => { playTone("click"); speakEn(q.audio); });
+        const nextBtn = document.getElementById("nextBtn");
+        const fb = document.getElementById("fb");
+        stage.querySelectorAll(".choice-btn").forEach((b) => b.addEventListener("click", () => {
+          if (state.answered) return;
+          state.answered = true;
+          const p = Number(b.dataset.idx);
+          const ok = p === q.answer;
+          if (ok) { state.score += 1; playTone("ok"); } else { playTone("err"); }
+          stage.querySelectorAll(".choice-btn").forEach((x, i) => { x.disabled = true; if (i === q.answer) x.classList.add("ok"); else if (i === p && !ok) x.classList.add("err"); });
+          fb.innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${q.explain}</div>`;
+          nextBtn.disabled = false;
+        }));
+        document.getElementById("restartBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.answered = false; render(); });
         nextBtn.addEventListener("click", () => { playTone("click"); state.qIndex += 1; render(); });
       }
+
+      function renderWordPractice() {
+        if (state.qIndex >= U1_WORD_TASKS.length) {
+          stage.innerHTML = `
+            <div>${renderTabs()}<h2 class="section-title">Complete words – Hoàn thành</h2><p class="section-sub">Điểm: <strong>${state.score} / ${U1_WORD_TASKS.length}</strong></p></div>
+            <div class="bottom-actions">
+              <button type="button" class="btn primary" id="retryBtn">Làm lại</button>
+              <button type="button" class="btn teal" id="toSentBtn">Complete sentences</button>
+            </div>
+          `;
+          bindTabs();
+          document.getElementById("retryBtn").addEventListener("click", () => { playTone("click"); state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+          document.getElementById("toSentBtn").addEventListener("click", () => { playTone("click"); state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; render(); });
+          return;
+        }
+        const task = U1_WORD_TASKS[state.qIndex];
+        const needed = task.blanks.length;
+        const slotsHtml = task.word.split("").map((ch, idx) => {
+          const bPos = task.blanks.indexOf(idx);
+          if (bPos === -1) return `<span class="letter-slot">${ch}</span>`;
+          const filled = state.pickedLetters[bPos];
+          return `<span class="letter-slot ${filled ? "filled" : "blank"}">${filled || "_"}</span>`;
+        }).join("");
+
+        stage.innerHTML = `
+          <div>
+            ${renderTabs()}
+            <div class="btn-row" style="margin-bottom:14px;">
+              <button type="button" class="btn" id="modeSent">Complete sentences</button>
+              <button type="button" class="btn primary" id="modeWord">Complete words</button>
+            </div>
+            <div class="q-header"><span>Complete words • ${state.qIndex + 1}/${U1_WORD_TASKS.length}</span><span>Điểm: ${state.score}</span></div>
+            <div class="spell-box">
+              <div style="font-size:1.25rem; font-weight:700; color:var(--muted);">Nghĩa: ${task.meaning}</div>
+              <div class="word-slots">${slotsHtml}</div>
+              <div class="letter-bank">
+                ${task.bank.map((ch, i) => `<button type="button" class="letter-btn ${state.pickedLetters.some(x => x && x.idx === i) ? "used" : ""}" data-lidx="${i}" data-ch="${ch}" ${state.answered || state.pickedLetters.length >= needed ? "disabled" : ""}>${ch}</button>`).join("")}
+              </div>
+              <div class="btn-row">
+                <button type="button" class="mini-speak-btn" id="sayWordBtn">🔊 Nghe từ</button>
+                <button type="button" class="btn" id="clearWordBtn" ${state.answered ? "disabled" : ""}>Xóa</button>
+                <button type="button" class="btn teal" id="checkWordBtn" ${state.answered || state.pickedLetters.length < needed ? "disabled" : ""}>Kiểm tra</button>
+              </div>
+            </div>
+            <div id="fb"></div>
+          </div>
+          <div class="bottom-actions">
+            <span>${state.pickedLetters.length}/${needed} chữ cái</span>
+            <button type="button" class="btn primary" id="nextWordBtn" ${!state.answered ? "disabled" : ""}>Tiếp →</button>
+          </div>
+        `;
+        bindTabs();
+        document.getElementById("modeSent").addEventListener("click", () => { playTone("click"); state.practiceMode = "SENTENCE"; state.qIndex = 0; state.score = 0; state.answered = false; render(); });
+        document.getElementById("modeWord").addEventListener("click", () => { playTone("click"); state.practiceMode = "WORD"; state.qIndex = 0; state.score = 0; state.answered = false; state.pickedLetters = []; render(); });
+        document.getElementById("sayWordBtn").addEventListener("click", () => { playTone("click"); speakEn(task.word); });
+        stage.querySelectorAll(".letter-btn").forEach((b) => b.addEventListener("click", () => {
+          if (state.answered || state.pickedLetters.length >= needed) return;
+          playTone("click");
+          state.pickedLetters.push({ idx: Number(b.dataset.lidx), ch: b.dataset.ch });
+          render();
+        }));
+        document.getElementById("clearWordBtn").addEventListener("click", () => { playTone("click"); state.pickedLetters = []; render(); });
+        document.getElementById("checkWordBtn").addEventListener("click", () => {
+          state.answered = true;
+          const chars = task.word.split("");
+          task.blanks.forEach((pos, i) => { chars[pos] = state.pickedLetters[i].ch; });
+          const built = chars.join("");
+          const ok = built.toLowerCase() === task.word.toLowerCase();
+          if (ok) { state.score += 1; playTone("ok"); speakEn(task.word); } else { playTone("err"); }
+          document.getElementById("fb").innerHTML = `<div class="feedback ${ok ? "ok" : "err"}">${ok ? "Đúng: " : "Đáp án: "}<strong>${task.word}</strong> (${task.meaning})</div>`;
+          document.getElementById("nextWordBtn").disabled = false;
+        });
+        document.getElementById("nextWordBtn").addEventListener("click", () => { playTone("click"); state.qIndex += 1; state.answered = false; state.pickedLetters = []; render(); });
+      }
+
+      function renderPractice() {
+        if (state.practiceMode === "WORD") renderWordPractice();
+        else renderSentencePractice();
+      }
+
       function renderMatch() {
         const pairs = U1_VOCAB.slice(0, 6).map((v, i) => ({ id: "p-" + i, en: v.word, vi: v.meaning }));
         const rightOrder = [pairs[2], pairs[0], pairs[5], pairs[1], pairs[3], pairs[4]];
-        stage.innerHTML = `<div>${renderTabs()}<h2 class="section-title">🔗 Nối cặp (${state.matchedIds.length}/${pairs.length})</h2><div class="match-board"><div class="match-col">${pairs.map((p) => `<button type="button" class="match-tile m-l ${state.matchedIds.includes(p.id) ? "matched" : ""} ${state.leftId === p.id ? "selected" : ""}" data-id="${p.id}" ${state.matchedIds.includes(p.id) ? "disabled" : ""}>🎧 ${p.en}</button>`).join("")}</div><div class="match-col">${rightOrder.map((p) => `<button type="button" class="match-tile m-r ${state.matchedIds.includes(p.id) ? "matched" : ""} ${state.rightId === p.id ? "selected" : ""}" data-id="${p.id}" ${state.matchedIds.includes(p.id) ? "disabled" : ""}>${p.vi}</button>`).join("")}</div></div></div><div class="bottom-actions"><button type="button" class="btn" id="resetMatchBtn">🔄 Chơi lại</button></div>`;
+        stage.innerHTML = `
+          <div>
+            ${renderTabs()}
+            <h2 class="section-title">Nối cặp (${state.matchedIds.length}/${pairs.length})</h2>
+            <div class="match-board">
+              <div class="match-col">${pairs.map((p) => `<button type="button" class="match-tile m-l ${state.matchedIds.includes(p.id) ? "matched" : ""} ${state.leftId === p.id ? "selected" : ""}" data-id="${p.id}" ${state.matchedIds.includes(p.id) ? "disabled" : ""}>🔊 ${p.en}</button>`).join("")}</div>
+              <div class="match-col">${rightOrder.map((p) => `<button type="button" class="match-tile m-r ${state.matchedIds.includes(p.id) ? "matched" : ""} ${state.rightId === p.id ? "selected" : ""}" data-id="${p.id}" ${state.matchedIds.includes(p.id) ? "disabled" : ""}>${p.vi}</button>`).join("")}</div>
+            </div>
+          </div>
+          <div class="bottom-actions"><button type="button" class="btn" id="resetMatchBtn">Chơi lại</button></div>
+        `;
         bindTabs();
         const checkPair = () => {
           if (!state.leftId || !state.rightId) return;
           const l = state.leftId, r = state.rightId; state.leftId = null; state.rightId = null;
-          if (l === r) { state.matchedIds.push(l); playTone("ok"); const f = pairs.find((x) => x.id === l); if (f) speakEn(f.en, true); render(); }
+          if (l === r) { state.matchedIds.push(l); playTone("ok"); const f = pairs.find((x) => x.id === l); if (f) speakEn(f.en); render(); }
           else { playTone("err"); stage.querySelector(`.m-l[data-id="${l}"]`)?.classList.add("wrong-flash"); stage.querySelector(`.m-r[data-id="${r}"]`)?.classList.add("wrong-flash"); setTimeout(render, 400); }
         };
-        stage.querySelectorAll(".m-l").forEach((b) => b.addEventListener("click", () => { playTone("click"); const f = pairs.find(x => x.id === b.dataset.id); if (f) speakEn(f.en, false); state.leftId = b.dataset.id; render(); checkPair(); }));
+        stage.querySelectorAll(".m-l").forEach((b) => b.addEventListener("click", () => { playTone("click"); const f = pairs.find(x => x.id === b.dataset.id); if (f) speakEn(f.en); state.leftId = b.dataset.id; render(); checkPair(); }));
         stage.querySelectorAll(".m-r").forEach((b) => b.addEventListener("click", () => { playTone("click"); state.rightId = b.dataset.id; render(); checkPair(); }));
         document.getElementById("resetMatchBtn").addEventListener("click", () => { playTone("click"); state.leftId = null; state.rightId = null; state.matchedIds = []; render(); });
       }
-      function render() { if (state.tab === "LEARN") renderLearn(); else if (state.tab === "QUIZ") renderQuiz(); else renderMatch(); }
+
+      function render() {
+        if (state.tab === "LEARN") renderLearn();
+        else if (state.tab === "PRACTICE") renderPractice();
+        else renderMatch();
+      }
       render();
     })();
   </script>
