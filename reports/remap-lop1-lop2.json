@@ -1,0 +1,836 @@
+{
+  "lop1": [
+    {
+      "current_path": "audio/lop1/u1/goodbye.mp3",
+      "targets": [
+        {
+          "unit": "u16",
+          "key": "goodbye",
+          "manifest_path": "audio/lop1/u16/goodbye.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "goodbye",
+          "manifest_path": "audio/lop1/review4/goodbye.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u1/hello.mp3",
+      "targets": [
+        {
+          "unit": "u16",
+          "key": "hello",
+          "manifest_path": "audio/lop1/u16/hello.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "hello",
+          "manifest_path": "audio/lop1/review4/hello.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u10/garden.mp3",
+      "targets": [
+        {
+          "unit": "u7",
+          "key": "garden",
+          "manifest_path": "audio/lop1/u7/garden.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u10/home.mp3",
+      "targets": [
+        {
+          "unit": "u16",
+          "key": "home",
+          "manifest_path": "audio/lop1/u16/home.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "home",
+          "manifest_path": "audio/lop1/review4/home.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u10/park.mp3",
+      "targets": [
+        {
+          "unit": "u8",
+          "key": "park",
+          "manifest_path": "audio/lop1/u8/park.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u11/dad.mp3",
+      "targets": [
+        {
+          "unit": "u16",
+          "key": "dad",
+          "manifest_path": "audio/lop1/u16/dad.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u11/mum.mp3",
+      "targets": [
+        {
+          "unit": "u16",
+          "key": "mum",
+          "manifest_path": "audio/lop1/u16/mum.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u12/run.mp3",
+      "targets": [
+        {
+          "unit": "u11",
+          "key": "run",
+          "manifest_path": "audio/lop1/u11/run.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u16/hat.mp3",
+      "targets": [
+        {
+          "unit": "u4",
+          "key": "hat",
+          "manifest_path": "audio/lop1/u4/hat.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u2/bag.mp3",
+      "targets": [
+        {
+          "unit": "u1",
+          "key": "bag",
+          "manifest_path": "audio/lop1/u1/bag.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u2/book.mp3",
+      "targets": [
+        {
+          "unit": "u1",
+          "key": "book",
+          "manifest_path": "audio/lop1/u1/book.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "book",
+          "manifest_path": "audio/lop1/review1/book.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u2/pen.mp3",
+      "targets": [
+        {
+          "unit": "u6",
+          "key": "pen",
+          "manifest_path": "audio/lop1/u6/pen.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "pen",
+          "manifest_path": "audio/lop1/review2/pen.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u2/pencil.mp3",
+      "targets": [
+        {
+          "unit": "u6",
+          "key": "pencil",
+          "manifest_path": "audio/lop1/u6/pencil.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u4/ball.mp3",
+      "targets": [
+        {
+          "unit": "u1",
+          "key": "ball",
+          "manifest_path": "audio/lop1/u1/ball.mp3"
+        },
+        {
+          "unit": "u14",
+          "key": "ball",
+          "manifest_path": "audio/lop1/u14/ball.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "ball",
+          "manifest_path": "audio/lop1/review1/ball.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u4/car.mp3",
+      "targets": [
+        {
+          "unit": "u11",
+          "key": "car",
+          "manifest_path": "audio/lop1/u11/car.mp3"
+        },
+        {
+          "unit": "review3",
+          "key": "car",
+          "manifest_path": "audio/lop1/review3/car.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u4/kite.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "kite",
+          "manifest_path": "audio/lop1/u14/kite.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u4/toy.mp3",
+      "targets": [
+        {
+          "unit": "u9",
+          "key": "toy",
+          "manifest_path": "audio/lop1/u9/toy.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u4/train.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "train",
+          "manifest_path": "audio/lop1/u14/train.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "train",
+          "manifest_path": "audio/lop1/review4/train.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u5/bird.mp3",
+      "targets": [
+        {
+          "unit": "u10",
+          "key": "bird",
+          "manifest_path": "audio/lop1/u10/bird.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u5/duck.mp3",
+      "targets": [
+        {
+          "unit": "u12",
+          "key": "duck",
+          "manifest_path": "audio/lop1/u12/duck.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u5/goat.mp3",
+      "targets": [
+        {
+          "unit": "u7",
+          "key": "goat",
+          "manifest_path": "audio/lop1/u7/goat.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "goat",
+          "manifest_path": "audio/lop1/review2/goat.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u6/apple.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "apple",
+          "manifest_path": "audio/lop1/u3/apple.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "apple",
+          "manifest_path": "audio/lop1/review1/apple.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u6/banana.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "banana",
+          "manifest_path": "audio/lop1/u3/banana.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "banana",
+          "manifest_path": "audio/lop1/review1/banana.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u6/cake.mp3",
+      "targets": [
+        {
+          "unit": "u2",
+          "key": "cake",
+          "manifest_path": "audio/lop1/u2/cake.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "cake",
+          "manifest_path": "audio/lop1/review1/cake.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u6/milk.mp3",
+      "targets": [
+        {
+          "unit": "u2",
+          "key": "milk",
+          "manifest_path": "audio/lop1/u2/milk.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "milk",
+          "manifest_path": "audio/lop1/review1/milk.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u6/rice.mp3",
+      "targets": [
+        {
+          "unit": "u13",
+          "key": "rice",
+          "manifest_path": "audio/lop1/u13/rice.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u6/water.mp3",
+      "targets": [
+        {
+          "unit": "u5",
+          "key": "water",
+          "manifest_path": "audio/lop1/u5/water.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u7/hand.mp3",
+      "targets": [
+        {
+          "unit": "u8",
+          "key": "hand",
+          "manifest_path": "audio/lop1/u8/hand.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "hand",
+          "manifest_path": "audio/lop1/review2/hand.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop1/u7/head.mp3",
+      "targets": [
+        {
+          "unit": "u8",
+          "key": "head",
+          "manifest_path": "audio/lop1/u8/head.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "head",
+          "manifest_path": "audio/lop1/review2/head.mp3"
+        }
+      ]
+    }
+  ],
+  "lop2": [
+    {
+      "current_path": "audio/lop2/review3/happy_birthday.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "happy_birthday",
+          "manifest_path": "audio/lop2/u14/happy_birthday.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "happy_birthday",
+          "manifest_path": "audio/lop2/review4/happy_birthday.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u10/fly_a_kite.mp3",
+      "targets": [
+        {
+          "unit": "u2",
+          "key": "fly_a_kite",
+          "manifest_path": "audio/lop2/u2/fly_a_kite.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "fly_a_kite",
+          "manifest_path": "audio/lop2/review1/fly_a_kite.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u10/ride_a_bike.mp3",
+      "targets": [
+        {
+          "unit": "u2",
+          "key": "ride_a_bike",
+          "manifest_path": "audio/lop2/u2/ride_a_bike.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "ride_a_bike",
+          "manifest_path": "audio/lop2/review1/ride_a_bike.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u10/sing.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "sing",
+          "manifest_path": "audio/lop2/u14/sing.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u10/skip.mp3",
+      "targets": [
+        {
+          "unit": "u5",
+          "key": "skip",
+          "manifest_path": "audio/lop2/u5/skip.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u14/beach.mp3",
+      "targets": [
+        {
+          "unit": "u13",
+          "key": "beach",
+          "manifest_path": "audio/lop2/u13/beach.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "beach",
+          "manifest_path": "audio/lop2/review4/beach.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u14/lake.mp3",
+      "targets": [
+        {
+          "unit": "u12",
+          "key": "lake",
+          "manifest_path": "audio/lop2/u12/lake.mp3"
+        },
+        {
+          "unit": "review3",
+          "key": "lake",
+          "manifest_path": "audio/lop2/review3/lake.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u14/river.mp3",
+      "targets": [
+        {
+          "unit": "u4",
+          "key": "river",
+          "manifest_path": "audio/lop2/u4/river.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u15/fun.mp3",
+      "targets": [
+        {
+          "unit": "u2",
+          "key": "fun",
+          "manifest_path": "audio/lop2/u2/fun.mp3"
+        },
+        {
+          "unit": "u12",
+          "key": "fun",
+          "manifest_path": "audio/lop2/u12/fun.mp3"
+        },
+        {
+          "unit": "u14",
+          "key": "fun",
+          "manifest_path": "audio/lop2/u14/fun.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u16/candle.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "candle",
+          "manifest_path": "audio/lop2/u14/candle.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "candle",
+          "manifest_path": "audio/lop2/review4/candle.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u16/gift.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "gift",
+          "manifest_path": "audio/lop2/u14/gift.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "gift",
+          "manifest_path": "audio/lop2/review4/gift.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u16/party.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "party",
+          "manifest_path": "audio/lop2/u14/party.mp3"
+        },
+        {
+          "unit": "review4",
+          "key": "party",
+          "manifest_path": "audio/lop2/review4/party.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u16/song.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "song",
+          "manifest_path": "audio/lop2/u14/song.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u16/wish.mp3",
+      "targets": [
+        {
+          "unit": "u14",
+          "key": "wish",
+          "manifest_path": "audio/lop2/u14/wish.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u2/market.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "market",
+          "manifest_path": "audio/lop2/u3/market.mp3"
+        },
+        {
+          "unit": "u8",
+          "key": "market",
+          "manifest_path": "audio/lop2/u8/market.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "market",
+          "manifest_path": "audio/lop2/review1/market.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "market",
+          "manifest_path": "audio/lop2/review2/market.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u2/park.mp3",
+      "targets": [
+        {
+          "unit": "u5",
+          "key": "park",
+          "manifest_path": "audio/lop2/u5/park.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "park",
+          "manifest_path": "audio/lop2/review2/park.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u2/road.mp3",
+      "targets": [
+        {
+          "unit": "u8",
+          "key": "road",
+          "manifest_path": "audio/lop2/u8/road.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "road",
+          "manifest_path": "audio/lop2/review2/road.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u2/shop.mp3",
+      "targets": [
+        {
+          "unit": "u9",
+          "key": "shop",
+          "manifest_path": "audio/lop2/u9/shop.mp3"
+        },
+        {
+          "unit": "review3",
+          "key": "shop",
+          "manifest_path": "audio/lop2/review3/shop.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u3/house.mp3",
+      "targets": [
+        {
+          "unit": "u4",
+          "key": "house",
+          "manifest_path": "audio/lop2/u4/house.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u4/cook.mp3",
+      "targets": [
+        {
+          "unit": "u7",
+          "key": "cook",
+          "manifest_path": "audio/lop2/u7/cook.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u4/kitchen.mp3",
+      "targets": [
+        {
+          "unit": "u7",
+          "key": "kitchen",
+          "manifest_path": "audio/lop2/u7/kitchen.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "kitchen",
+          "manifest_path": "audio/lop2/review2/kitchen.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u5/bread.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "bread",
+          "manifest_path": "audio/lop2/u3/bread.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u5/egg.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "egg",
+          "manifest_path": "audio/lop2/u3/egg.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u5/fish.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "fish",
+          "manifest_path": "audio/lop2/u3/fish.mp3"
+        },
+        {
+          "unit": "u12",
+          "key": "fish",
+          "manifest_path": "audio/lop2/u12/fish.mp3"
+        },
+        {
+          "unit": "review3",
+          "key": "fish",
+          "manifest_path": "audio/lop2/review3/fish.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u5/meat.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "meat",
+          "manifest_path": "audio/lop2/u3/meat.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u6/juice.mp3",
+      "targets": [
+        {
+          "unit": "u3",
+          "key": "juice",
+          "manifest_path": "audio/lop2/u3/juice.mp3"
+        },
+        {
+          "unit": "u14",
+          "key": "juice",
+          "manifest_path": "audio/lop2/u14/juice.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u6/water.mp3",
+      "targets": [
+        {
+          "unit": "u11",
+          "key": "water",
+          "manifest_path": "audio/lop2/u11/water.mp3"
+        },
+        {
+          "unit": "u12",
+          "key": "water",
+          "manifest_path": "audio/lop2/u12/water.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u7/farmer.mp3",
+      "targets": [
+        {
+          "unit": "u6",
+          "key": "farmer",
+          "manifest_path": "audio/lop2/u6/farmer.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u8/farm.mp3",
+      "targets": [
+        {
+          "unit": "u4",
+          "key": "farm",
+          "manifest_path": "audio/lop2/u4/farm.mp3"
+        },
+        {
+          "unit": "u6",
+          "key": "farm",
+          "manifest_path": "audio/lop2/u6/farm.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "farm",
+          "manifest_path": "audio/lop2/review1/farm.mp3"
+        },
+        {
+          "unit": "review2",
+          "key": "farm",
+          "manifest_path": "audio/lop2/review2/farm.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u9/bike.mp3",
+      "targets": [
+        {
+          "unit": "u2",
+          "key": "bike",
+          "manifest_path": "audio/lop2/u2/bike.mp3"
+        },
+        {
+          "unit": "u8",
+          "key": "bike",
+          "manifest_path": "audio/lop2/u8/bike.mp3"
+        },
+        {
+          "unit": "review1",
+          "key": "bike",
+          "manifest_path": "audio/lop2/review1/bike.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u9/boat.mp3",
+      "targets": [
+        {
+          "unit": "u8",
+          "key": "boat",
+          "manifest_path": "audio/lop2/u8/boat.mp3"
+        },
+        {
+          "unit": "u12",
+          "key": "boat",
+          "manifest_path": "audio/lop2/u12/boat.mp3"
+        },
+        {
+          "unit": "review3",
+          "key": "boat",
+          "manifest_path": "audio/lop2/review3/boat.mp3"
+        }
+      ]
+    },
+    {
+      "current_path": "audio/lop2/u9/bus.mp3",
+      "targets": [
+        {
+          "unit": "u8",
+          "key": "bus",
+          "manifest_path": "audio/lop2/u8/bus.mp3"
+        }
+      ]
+    }
+  ]
+}
