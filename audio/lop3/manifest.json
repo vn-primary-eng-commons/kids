@@ -36,7 +36,8 @@
     "no": "audio/lop3/u1/no.mp3",
     "thank_you_nam": "audio/lop3/u1/thank_you_nam.mp3",
     "yes": "audio/lop3/u1/yes.mp3",
-    "your": "audio/lop3/u1/your.mp3"
+    "your": "audio/lop3/u1/your.mp3",
+    "good_evening": "audio/lop3/u1/good_evening.mp3"
   },
   "u2": {
     "name": "audio/lop3/u2/name.mp3",
