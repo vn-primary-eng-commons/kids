@@ -1,0 +1,76 @@
+[u1] files=7 | found=34 | missing_in_manifest=31
+  - badminton | badminton
+  - can_you_tell_me_about_yourself_i_live_in_a_an_the | Can you tell me about yourself? – I live in a/an/the ...
+  - cat | cat
+  - class | class
+  - dolphin | dolphin
+  - favourite | favourite
+  - fish | fish
+  - good_luck_with_your_test | Good luck with your test!
+  - grade | grade
+  - hello_my_name_is_nam_my_friend_is_lily | Hello, my name is Nam. My friend is Lily.
+  - i | I
+  - i_live_in_a_big_city | I live in a big city.
+  - i_live_in_a_quiet_village_in_the_countryside | I live in a quiet village in the countryside.
+  - it_is_pink_it | It is pink. It
+  - my_favourite_animal_is_a_dolphin | My favourite animal is a dolphin.
+  - my_favourite_animal_is_a_tiger | My favourite animal is a tiger.
+  - my_favourite_animal_is_a_tiger_my_favourite_sport_is_badminton | My favourite animal is a tiger. My favourite sport is badminton.
+  - my_favourite_sport_is_badminton | My favourite sport is badminton.
+  - my_favourite_sport_is_badminton_and_my_favourite_food_is_noodles | My favourite sport is badminton and my favourite food is noodles.
+  - no_i_don | No, I don
+  - noodles | noodles
+  - pink | pink
+  - quiet | quiet
+  - sandwich | sandwich
+  - swimming | swimming
+  - table_tennis | table tennis
+  - tiger | tiger
+  - town | town
+  - what | What
+  - what_class_grade_are_you_in_i | What class / grade are you in? – I
+  - yellow | yellow
+[u2] files=7 | found=29 | missing_in_manifest=29
+  - address | address
+  - balcony | balcony
+  - building | building
+  - busy | busy
+  - do_you_live_in_a_an_yes_i_do_no_i_don | Do you live in a/an ...? – Yes, I do. / No, I don
+  - do_you_live_in_a_house | Do you live in a house?
+  - flat | flat
+  - floor | floor
+  - garage | garage
+  - garden | garden
+  - good_luck_with_your_unit_2_test | Good luck with your Unit 2 test!
+  - house | house
+  - i_live_in_a_modern_flat | I live in a modern flat.
+  - it | It
+  - lane | lane
+  - modern | modern
+  - my_flat_is_on_the_third_floor | My flat is on the third floor.
+  - neighbour | neighbour
+  - no_i_don | No, I don
+  - our_flat_is_on_the_third_floor | Our flat is on the third floor.
+  - quiet | quiet
+  - road | road
+  - roof | roof
+  - street | street
+  - there_are_flowers_on_the_balcony | There are flowers on the balcony.
+  - tower | tower
+  - what | What
+  - what_is_your_address_it_is_81_tran_hung_dao_street | What is your address? It is 81 Tran Hung Dao Street.
+  - yard | yard
+[review1] files=1 | found=10 | missing_in_manifest=10
+  - address | address
+  - daily_routine | daily routine
+  - future | future
+  - i | I
+  - nationality | nationality
+  - weekend | weekend
+  - what | What
+  - what_do_you_do_at_the_weekend | What do you do at the weekend?
+  - what_do_you_do_at_the_weekend_i | What do you do at the weekend? – I ...
+  - what_nationality_are_you_i | What nationality are you? – I
+[review2] files=1 | found=0 | missing_in_manifest=0
+[review3] files=1 | found=0 | missing_in_manifest=0
+[review4] files=1 | found=0 | missing_in_manifest=0

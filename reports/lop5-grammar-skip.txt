@@ -1,0 +1,54 @@
+[u1] unique_found=0 | todo_missing_mp3=0
+[u2] unique_found=0 | todo_missing_mp3=0
+[u3] unique_found=26 | todo_missing_mp3=15
+  what_nationality_is_he_she_he_s_she_s | What nationality is he / she? – He's / She's ... | audio/lop5/u3/what_nationality_is_he_she_he_s_she_s.mp3
+  what_s_he_she_like_he_s_she_s | What's he / she like? – He's / She's ... | audio/lop5/u3/what_s_he_she_like_he_s_she_s.mp3
+[u4] unique_found=32 | todo_missing_mp3=19
+[u5] unique_found=30 | todo_missing_mp3=21
+  a_ph_m_a_doctor_a_writer_an_nguy_n_m_an_engineer | a + phụ âm (a doctor, a writer) | an + nguyên âm (an engineer) | audio/lop5/u5/a_ph_m_a_doctor_a_writer_an_nguy_n_m_an_engineer.mp3
+  what_would_you_like_to_be_in_the_future_i_d_like_to_be_a_an | What would you like to be in the future? – I'd like to be a/an ... | audio/lop5/u5/what_would_you_like_to_be_in_the_future_i_d_like_to_be_a_an.mp3
+  why_would_you_like_to_be_a_an_because_i_d_like_to | Why would you like to be a/an ...? – Because I'd like to ... | audio/lop5/u5/why_would_you_like_to_be_a_an_because_i_d_like_to.mp3
+[u6] unique_found=29 | todo_missing_mp3=18
+  where_s_the_it_s_on_the_floor | Where's the ...? – It's on the ... floor. | audio/lop5/u6/where_s_the_it_s_on_the_floor.mp3
+[u7] unique_found=30 | todo_missing_mp3=16
+  does_he_she_like_he_she_likes_he_she_thinks | does he/she like ... | He/She likes ... | He/She thinks ... | audio/lop5/u7/does_he_she_like_he_she_likes_he_she_thinks.mp3
+  why_does_he_she_like_because_he_she_thinks_it_s | Why does he / she like ...? – Because he / she thinks it's ... | audio/lop5/u7/why_does_he_she_like_because_he_she_thinks_it_s.mp3
+[u8] unique_found=26 | todo_missing_mp3=15
+  where_are_the_they_re_gi_i_t | Where are the ...? – They're + giới từ + ... | audio/lop5/u8/where_are_the_they_re_gi_i_t.mp3
+  whose_is_this_are_these_it_s_s_they_re_s | Whose ... is this / are these? – It's ...'s / They're ...'s. | audio/lop5/u8/whose_is_this_are_these_it_s_s_they_re_s.mp3
+[u9] unique_found=28 | todo_missing_mp3=17
+  listen_listened_dance_danced_play_played_watch_watched | listen → listened | dance → danced | play → played | watch → watched | audio/lop5/u9/listen_listened_dance_danced_play_played_watch_watched.mp3
+  were_you_at_the_yesterday_yes_we_were_no_we_weren_t | Were you at the ... yesterday? – Yes, we were. / No, we weren't. | audio/lop5/u9/were_you_at_the_yesterday_yes_we_were_no_we_weren_t.mp3
+[u10] unique_found=32 | todo_missing_mp3=15
+  did_they_go_to_yes_they_did_no_they_didn_t | Did they go to ...? – Yes, they did. / No, they didn't. | audio/lop5/u10/did_they_go_to_yes_they_did_no_they_didn_t.mp3
+  go_went_visit_visited_plant_planted_walk_walked | go → went | visit → visited | plant → planted | walk → walked | audio/lop5/u10/go_went_visit_visited_plant_planted_walk_walked.mp3
+[u11] unique_found=15 | todo_missing_mp3=5
+  did_you_yes_we_did_no_we_didn_t | Did you ...? – Yes, we did. / No, we didn't. | audio/lop5/u11/did_you_yes_we_did_no_we_didn_t.mp3
+  go_went_buy_bought_take_took_eat_ate_see_saw | go → went | buy → bought | take → took | eat → ate | see → saw | audio/lop5/u11/go_went_buy_bought_take_took_eat_ate_see_saw.mp3
+[u12] unique_found=16 | todo_missing_mp3=9
+  where_will_you_go_for_tet_i_ll_go_to | Where will you go for Tet? – I'll go to ... | audio/lop5/u12/where_will_you_go_for_tet_i_ll_go_to.mp3
+  will_you_for_tet_yes_i_will_no_i_won_t | Will you ... for Tet? – Yes, I will. / No, I won't. | audio/lop5/u12/will_you_for_tet_yes_i_will_no_i_won_t.mp3
+[u13] unique_found=14 | todo_missing_mp3=9
+  on_t_n_ng_y_l_on_teachers_day_on_sports_day | on + tên ngày lễ (on Teachers' Day, on Sports Day) | audio/lop5/u13/on_t_n_ng_y_l_on_teachers_day_on_sports_day.mp3
+  what_food_drink_will_you_have_at_the_party_we_ll_have | What food / drink will you have at the party? – We'll have ... | audio/lop5/u13/what_food_drink_will_you_have_at_the_party_we_ll_have.mp3
+[u14] unique_found=16 | todo_missing_mp3=3
+[u15] unique_found=14 | todo_missing_mp3=5
+  what_s_the_matter_with_you_him_her_i_he_she_has_a | What's the matter with you / him / her? – I / He / She has a ... | audio/lop5/u15/what_s_the_matter_with_you_him_her_i_he_she_has_a.mp3
+[u16] unique_found=14 | todo_missing_mp3=6
+  in_m_a_in_spring_in_summer_in_autumn_in_winter | in + mùa (in spring, in summer, in autumn, in winter) | audio/lop5/u16/in_m_a_in_spring_in_summer_in_autumn_in_winter.mp3
+  what_s_the_weather_like_in_in_it_s | What's the weather like in ... in ...? – It's ... | audio/lop5/u16/what_s_the_weather_like_in_in_it_s.mp3
+[u17] unique_found=14 | todo_missing_mp3=4
+  who_are_the_main_characters_in_the_story_they_re | Who are the main characters in the story? – They're ... | audio/lop5/u17/who_are_the_main_characters_in_the_story_they_re.mp3
+[u18] unique_found=17 | todo_missing_mp3=10
+  how_far_is_it_from_to_it_s_about_kilometres | How far is it from ... to ...? – It's about ... kilometres. | audio/lop5/u18/how_far_is_it_from_to_it_s_about_kilometres.mp3
+[u19] unique_found=16 | todo_missing_mp3=9
+  it_s_about_kilometres_from_to | It's about ... kilometres from ... to ... | audio/lop5/u19/it_s_about_kilometres_from_to.mp3
+  what_do_you_think_of_i_think_it_s | What do you think of ...? – I think it's ... | audio/lop5/u19/what_do_you_think_of_i_think_it_s.mp3
+[u20] unique_found=17 | todo_missing_mp3=10
+  be_going_to_k_ho_ch_s_n_will_quy_t_nh_d_o_n | be going to (kế hoạch sẵn) | will (quyết định/dự đoán) | audio/lop5/u20/be_going_to_k_ho_ch_s_n_will_quy_t_nh_d_o_n.mp3
+  what_are_you_going_to_do_this_summer_i_m_going_to | What are you going to do this summer? – I'm going to ... | audio/lop5/u20/what_are_you_going_to_do_this_summer_i_m_going_to.mp3
+  where_are_you_going_to_visit_this_summer_i_m_going_to_visit | Where are you going to visit this summer? – I'm going to visit ... | audio/lop5/u20/where_are_you_going_to_visit_this_summer_i_m_going_to_visit.mp3
+[review1] unique_found=0 | todo_missing_mp3=0
+[review2] unique_found=0 | todo_missing_mp3=0
+[review3] unique_found=0 | todo_missing_mp3=0
+[review4] unique_found=0 | todo_missing_mp3=0

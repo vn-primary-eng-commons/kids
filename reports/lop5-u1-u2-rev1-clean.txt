@@ -1,0 +1,59 @@
+[u1] files=7 | found=34 | missing_in_manifest=31
+  badminton | badminton | audio/lop5/u1/badminton.mp3
+  cat | cat | audio/lop5/u1/cat.mp3
+  class | class | audio/lop5/u1/class.mp3
+  dolphin | dolphin | audio/lop5/u1/dolphin.mp3
+  favourite | favourite | audio/lop5/u1/favourite.mp3
+  fish | fish | audio/lop5/u1/fish.mp3
+  good_luck_with_your_test | Good luck with your test! | audio/lop5/u1/good_luck_with_your_test.mp3
+  grade | grade | audio/lop5/u1/grade.mp3
+  hello_my_name_is_nam_my_friend_is_lily | Hello, my name is Nam. My friend is Lily. | audio/lop5/u1/hello_my_name_is_nam_my_friend_is_lily.mp3
+  i_live_in_a_big_city | I live in a big city. | audio/lop5/u1/i_live_in_a_big_city.mp3
+  i_live_in_a_quiet_village_in_the_countryside | I live in a quiet village in the countryside. | audio/lop5/u1/i_live_in_a_quiet_village_in_the_countryside.mp3
+  my_favourite_animal_is_a_dolphin | My favourite animal is a dolphin. | audio/lop5/u1/my_favourite_animal_is_a_dolphin.mp3
+  my_favourite_animal_is_a_tiger | My favourite animal is a tiger. | audio/lop5/u1/my_favourite_animal_is_a_tiger.mp3
+  my_favourite_animal_is_a_tiger_my_favourite_sport_is_badminton | My favourite animal is a tiger. My favourite sport is badminton. | audio/lop5/u1/my_favourite_animal_is_a_tiger_my_favourite_sport_is_badminton.mp3
+  my_favourite_sport_is_badminton | My favourite sport is badminton. | audio/lop5/u1/my_favourite_sport_is_badminton.mp3
+  my_favourite_sport_is_badminton_and_my_favourite_food_is_noodles | My favourite sport is badminton and my favourite food is noodles. | audio/lop5/u1/my_favourite_sport_is_badminton_and_my_favourite_food_is_noodles.mp3
+  noodles | noodles | audio/lop5/u1/noodles.mp3
+  pink | pink | audio/lop5/u1/pink.mp3
+  quiet | quiet | audio/lop5/u1/quiet.mp3
+  sandwich | sandwich | audio/lop5/u1/sandwich.mp3
+  swimming | swimming | audio/lop5/u1/swimming.mp3
+  table_tennis | table tennis | audio/lop5/u1/table_tennis.mp3
+  tiger | tiger | audio/lop5/u1/tiger.mp3
+  town | town | audio/lop5/u1/town.mp3
+  yellow | yellow | audio/lop5/u1/yellow.mp3
+[u2] files=7 | found=29 | missing_in_manifest=29
+  address | address | audio/lop5/u2/address.mp3
+  balcony | balcony | audio/lop5/u2/balcony.mp3
+  building | building | audio/lop5/u2/building.mp3
+  busy | busy | audio/lop5/u2/busy.mp3
+  do_you_live_in_a_house | Do you live in a house? | audio/lop5/u2/do_you_live_in_a_house.mp3
+  flat | flat | audio/lop5/u2/flat.mp3
+  floor | floor | audio/lop5/u2/floor.mp3
+  garage | garage | audio/lop5/u2/garage.mp3
+  garden | garden | audio/lop5/u2/garden.mp3
+  good_luck_with_your_unit_2_test | Good luck with your Unit 2 test! | audio/lop5/u2/good_luck_with_your_unit_2_test.mp3
+  house | house | audio/lop5/u2/house.mp3
+  i_live_in_a_modern_flat | I live in a modern flat. | audio/lop5/u2/i_live_in_a_modern_flat.mp3
+  lane | lane | audio/lop5/u2/lane.mp3
+  modern | modern | audio/lop5/u2/modern.mp3
+  my_flat_is_on_the_third_floor | My flat is on the third floor. | audio/lop5/u2/my_flat_is_on_the_third_floor.mp3
+  neighbour | neighbour | audio/lop5/u2/neighbour.mp3
+  our_flat_is_on_the_third_floor | Our flat is on the third floor. | audio/lop5/u2/our_flat_is_on_the_third_floor.mp3
+  quiet | quiet | audio/lop5/u2/quiet.mp3
+  road | road | audio/lop5/u2/road.mp3
+  roof | roof | audio/lop5/u2/roof.mp3
+  street | street | audio/lop5/u2/street.mp3
+  there_are_flowers_on_the_balcony | There are flowers on the balcony. | audio/lop5/u2/there_are_flowers_on_the_balcony.mp3
+  tower | tower | audio/lop5/u2/tower.mp3
+  what_is_your_address_it_is_81_tran_hung_dao_street | What is your address? It is 81 Tran Hung Dao Street. | audio/lop5/u2/what_is_your_address_it_is_81_tran_hung_dao_street.mp3
+  yard | yard | audio/lop5/u2/yard.mp3
+[review1] files=1 | found=10 | missing_in_manifest=10
+  address | address | audio/lop5/review1/address.mp3
+  daily_routine | daily routine | audio/lop5/review1/daily_routine.mp3
+  future | future | audio/lop5/review1/future.mp3
+  nationality | nationality | audio/lop5/review1/nationality.mp3
+  weekend | weekend | audio/lop5/review1/weekend.mp3
+  what_do_you_do_at_the_weekend | What do you do at the weekend? | audio/lop5/review1/what_do_you_do_at_the_weekend.mp3

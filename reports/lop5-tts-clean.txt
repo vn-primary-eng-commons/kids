@@ -1,0 +1,200 @@
+[u1] unique_found=0 | todo_missing_mp3=0
+[u2] unique_found=0 | todo_missing_mp3=0
+[u3] unique_found=26 | todo_missing_mp3=15
+  british | British | audio/lop5/u3/british.mp3
+  country | country | audio/lop5/u3/country.mp3
+  foreign | foreign | audio/lop5/u3/foreign.mp3
+  hard_working | hard-working | audio/lop5/u3/hard_working.mp3
+  he_s_australian | He's Australian. | audio/lop5/u3/he_s_australian.mp3
+  he_she_is_adjective_active_clever_friendly_helpful | He / She is + adjective (active, clever, friendly, helpful) | audio/lop5/u3/he_she_is_adjective_active_clever_friendly_helpful.mp3
+  outgoing | outgoing | audio/lop5/u3/outgoing.mp3
+  penfriend | penfriend | audio/lop5/u3/penfriend.mp3
+  polite | polite | audio/lop5/u3/polite.mp3
+  she_s_friendly_and_helpful | She's friendly and helpful. | audio/lop5/u3/she_s_friendly_and_helpful.mp3
+  she_s_japanese | She's Japanese. | audio/lop5/u3/she_s_japanese.mp3
+  shy | shy | audio/lop5/u3/shy.mp3
+  what_s_she_like | What's she like? | audio/lop5/u3/what_s_she_like.mp3
+[u4] unique_found=32 | todo_missing_mp3=19
+  always_usually_often_sometimes | always > usually > often > sometimes | audio/lop5/u4/always_usually_often_sometimes.mp3
+  camping | camping | audio/lop5/u4/camping.mp3
+  chess | chess | audio/lop5/u4/chess.mp3
+  collecting | collecting | audio/lop5/u4/collecting.mp3
+  cycling | cycling | audio/lop5/u4/cycling.mp3
+  enjoy | enjoy | audio/lop5/u4/enjoy.mp3
+  fishing | fishing | audio/lop5/u4/fishing.mp3
+  gardening | gardening | audio/lop5/u4/gardening.mp3
+  guitar | guitar | audio/lop5/u4/guitar.mp3
+  hobby | hobby | audio/lop5/u4/hobby.mp3
+  indoor | indoor | audio/lop5/u4/indoor.mp3
+  outdoor | outdoor | audio/lop5/u4/outdoor.mp3
+  painting | painting | audio/lop5/u4/painting.mp3
+  piano | piano | audio/lop5/u4/piano.mp3
+  relax | relax | audio/lop5/u4/relax.mp3
+  roller_skating | roller skating | audio/lop5/u4/roller_skating.mp3
+  skipping | skipping | audio/lop5/u4/skipping.mp3
+  watering | watering | audio/lop5/u4/watering.mp3
+  weekend | weekend | audio/lop5/u4/weekend.mp3
+[u5] unique_found=30 | todo_missing_mp3=21
+  architect | architect | audio/lop5/u5/architect.mp3
+  artist | artist | audio/lop5/u5/artist.mp3
+  because_i_d_like_to_teach_children | Because I'd like to teach children. | audio/lop5/u5/because_i_d_like_to_teach_children.mp3
+  chef | chef | audio/lop5/u5/chef.mp3
+  dentist | dentist | audio/lop5/u5/dentist.mp3
+  doctor | doctor | audio/lop5/u5/doctor.mp3
+  dream | dream | audio/lop5/u5/dream.mp3
+  engineer | engineer | audio/lop5/u5/engineer.mp3
+  farmer | farmer | audio/lop5/u5/farmer.mp3
+  hospital | hospital | audio/lop5/u5/hospital.mp3
+  i_d_like_to_be_a_firefighter | I'd like to be a firefighter. | audio/lop5/u5/i_d_like_to_be_a_firefighter.mp3
+  i_d_like_to_be_a_reporter | I'd like to be a reporter. | audio/lop5/u5/i_d_like_to_be_a_reporter.mp3
+  job | job | audio/lop5/u5/job.mp3
+  nurse | nurse | audio/lop5/u5/nurse.mp3
+  pilot | pilot | audio/lop5/u5/pilot.mp3
+  police_officer | police officer | audio/lop5/u5/police_officer.mp3
+  school | school | audio/lop5/u5/school.mp3
+  teacher | teacher | audio/lop5/u5/teacher.mp3
+[u6] unique_found=29 | todo_missing_mp3=18
+  art_room | art room | audio/lop5/u6/art_room.mp3
+  canteen | canteen | audio/lop5/u6/canteen.mp3
+  classroom | classroom | audio/lop5/u6/classroom.mp3
+  computer_room | computer room | audio/lop5/u6/computer_room.mp3
+  downstairs | downstairs | audio/lop5/u6/downstairs.mp3
+  ground_floor_first_floor_second_floor_third_floor | ground floor, first floor, second floor, third floor | audio/lop5/u6/ground_floor_first_floor_second_floor_third_floor.mp3
+  gym | gym | audio/lop5/u6/gym.mp3
+  it_s_on_the_second_floor | It's on the second floor. | audio/lop5/u6/it_s_on_the_second_floor.mp3
+  lab | lab | audio/lop5/u6/lab.mp3
+  library | library | audio/lop5/u6/library.mp3
+  music_room | music room | audio/lop5/u6/music_room.mp3
+  playground | playground | audio/lop5/u6/playground.mp3
+  stairs | stairs | audio/lop5/u6/stairs.mp3
+  turn_left | turn left | audio/lop5/u6/turn_left.mp3
+  turn_right | turn right | audio/lop5/u6/turn_right.mp3
+  upstairs | upstairs | audio/lop5/u6/upstairs.mp3
+  where_s_the_library | Where's the library? | audio/lop5/u6/where_s_the_library.mp3
+[u7] unique_found=30 | todo_missing_mp3=16
+  activity | activity | audio/lop5/u7/activity.mp3
+  because | because | audio/lop5/u7/because.mp3
+  because_he_thinks_it_s_interesting | Because he thinks it's interesting. | audio/lop5/u7/because_he_thinks_it_s_interesting.mp3
+  dancing | dancing | audio/lop5/u7/dancing.mp3
+  doing_projects | doing projects | audio/lop5/u7/doing_projects.mp3
+  drawing | drawing | audio/lop5/u7/drawing.mp3
+  exciting | exciting | audio/lop5/u7/exciting.mp3
+  favourite | favourite | audio/lop5/u7/favourite.mp3
+  playing_games | playing games | audio/lop5/u7/playing_games.mp3
+  reading | reading | audio/lop5/u7/reading.mp3
+  singing | singing | audio/lop5/u7/singing.mp3
+  solving_maths | solving maths | audio/lop5/u7/solving_maths.mp3
+  speaking_english | speaking English | audio/lop5/u7/speaking_english.mp3
+  writing | writing | audio/lop5/u7/writing.mp3
+[u8] unique_found=26 | todo_missing_mp3=15
+  above_beside_in_front_of_under | above, beside, in front of, under | audio/lop5/u8/above_beside_in_front_of_under.mp3
+  behind | behind | audio/lop5/u8/behind.mp3
+  between | between | audio/lop5/u8/between.mp3
+  board | board | audio/lop5/u8/board.mp3
+  bookshelf | bookshelf | audio/lop5/u8/bookshelf.mp3
+  desk | desk | audio/lop5/u8/desk.mp3
+  it_s_nam_s_glue_stick | It's Nam's glue stick. | audio/lop5/u8/it_s_nam_s_glue_stick.mp3
+  notebook | notebook | audio/lop5/u8/notebook.mp3
+  pencil_case | pencil case | audio/lop5/u8/pencil_case.mp3
+  ruler | ruler | audio/lop5/u8/ruler.mp3
+  scissors | scissors | audio/lop5/u8/scissors.mp3
+  they_re_beside_the_bookcase | They're beside the bookcase. | audio/lop5/u8/they_re_beside_the_bookcase.mp3
+  whose | whose | audio/lop5/u8/whose.mp3
+[u9] unique_found=28 | todo_missing_mp3=17
+  bakery | bakery | audio/lop5/u9/bakery.mp3
+  beach | beach | audio/lop5/u9/beach.mp3
+  campfire | campfire | audio/lop5/u9/campfire.mp3
+  cinema | cinema | audio/lop5/u9/cinema.mp3
+  dance | dance | audio/lop5/u9/dance.mp3
+  farm | farm | audio/lop5/u9/farm.mp3
+  last_weekend | last weekend | audio/lop5/u9/last_weekend.mp3
+  listen | listen | audio/lop5/u9/listen.mp3
+  park | park | audio/lop5/u9/park.mp3
+  plant_trees | plant trees | audio/lop5/u9/plant_trees.mp3
+  play | play | audio/lop5/u9/play.mp3
+  walk | walk | audio/lop5/u9/walk.mp3
+  watch | watch | audio/lop5/u9/watch.mp3
+  yesterday | yesterday | audio/lop5/u9/yesterday.mp3
+  zoo | zoo | audio/lop5/u9/zoo.mp3
+[u10] unique_found=32 | todo_missing_mp3=15
+  amazing | amazing | audio/lop5/u10/amazing.mp3
+  boat | boat | audio/lop5/u10/boat.mp3
+  cave | cave | audio/lop5/u10/cave.mp3
+  collect_shells | collect shells | audio/lop5/u10/collect_shells.mp3
+  explore | explore | audio/lop5/u10/explore.mp3
+  forest | forest | audio/lop5/u10/forest.mp3
+  hill | hill | audio/lop5/u10/hill.mp3
+  island | island | audio/lop5/u10/island.mp3
+  take_photos | take photos | audio/lop5/u10/take_photos.mp3
+  trip | trip | audio/lop5/u10/trip.mp3
+  visit | visit | audio/lop5/u10/visit.mp3
+  visit_the_old_buildings | visit the old buildings | audio/lop5/u10/visit_the_old_buildings.mp3
+  waterfall | waterfall | audio/lop5/u10/waterfall.mp3
+[u11] unique_found=15 | todo_missing_mp3=5
+  go_on_a_trip | go on a trip | audio/lop5/u11/go_on_a_trip.mp3
+  swim_in_the_sea | swim in the sea | audio/lop5/u11/swim_in_the_sea.mp3
+  take_a_boat_trip | take a boat trip | audio/lop5/u11/take_a_boat_trip.mp3
+[u12] unique_found=16 | todo_missing_mp3=9
+  am_is_are_going_to_v | am / is / are + going to + V | audio/lop5/u12/am_is_are_going_to_v.mp3
+  flower_market | flower market | audio/lop5/u12/flower_market.mp3
+  get_lucky_money | get lucky money | audio/lop5/u12/get_lucky_money.mp3
+  spring_festival | spring festival | audio/lop5/u12/spring_festival.mp3
+  visit_relatives | visit relatives | audio/lop5/u12/visit_relatives.mp3
+  watch_fireworks | watch fireworks | audio/lop5/u12/watch_fireworks.mp3
+  we_re_going_to_watch_fireworks_together | We're going to watch fireworks together. | audio/lop5/u12/we_re_going_to_watch_fireworks_together.mp3
+[u13] unique_found=14 | todo_missing_mp3=9
+  children_s_day | Children's Day | audio/lop5/u13/children_s_day.mp3
+  drink_milk_tea | drink milk tea | audio/lop5/u13/drink_milk_tea.mp3
+  eat_pizza | eat pizza | audio/lop5/u13/eat_pizza.mp3
+  mid_autumn_festival | Mid-Autumn Festival | audio/lop5/u13/mid_autumn_festival.mp3
+  sports_day | Sports Day | audio/lop5/u13/sports_day.mp3
+  teachers_day | Teachers' Day | audio/lop5/u13/teachers_day.mp3
+  we_ll_have_pizza_and_drink_milk_tea | We'll have pizza and drink milk tea. | audio/lop5/u13/we_ll_have_pizza_and_drink_milk_tea.mp3
+[u14] unique_found=16 | todo_missing_mp3=3
+  healthy | healthy | audio/lop5/u14/healthy.mp3
+  once_a_week_twice_a_week_three_times_a_week | once a week | twice a week | three times a week | audio/lop5/u14/once_a_week_twice_a_week_three_times_a_week.mp3
+  sleep_eight_hours | sleep eight hours | audio/lop5/u14/sleep_eight_hours.mp3
+[u15] unique_found=14 | todo_missing_mp3=5
+  see_a_doctor | see a doctor | audio/lop5/u15/see_a_doctor.mp3
+  take_a_rest | take a rest | audio/lop5/u15/take_a_rest.mp3
+  what_s_the_matter_with_you | What's the matter with you? | audio/lop5/u15/what_s_the_matter_with_you.mp3
+  you_shouldn_t_v | You shouldn't + V. | audio/lop5/u15/you_shouldn_t_v.mp3
+[u16] unique_found=14 | todo_missing_mp3=6
+  it_s_hot_and_sunny | It's hot and sunny. | audio/lop5/u16/it_s_hot_and_sunny.mp3
+  raincoat | raincoat | audio/lop5/u16/raincoat.mp3
+  sweater | sweater | audio/lop5/u16/sweater.mp3
+  what_s_the_weather_like_in_summer | What's the weather like in summer? | audio/lop5/u16/what_s_the_weather_like_in_summer.mp3
+[u17] unique_found=14 | todo_missing_mp3=4
+  hard_working | hard-working | audio/lop5/u17/hard_working.mp3
+  kind | kind | audio/lop5/u17/kind.mp3
+  ran_won_sang_shouted | ran | won | sang | shouted | audio/lop5/u17/ran_won_sang_shouted.mp3
+[u18] unique_found=17 | todo_missing_mp3=10
+  airport | airport | audio/lop5/u18/airport.mp3
+  bicycle | bicycle | audio/lop5/u18/bicycle.mp3
+  bus | bus | audio/lop5/u18/bus.mp3
+  by_bus_taxi_plane_train_on_foot | by bus / taxi / plane / train | on foot | audio/lop5/u18/by_bus_taxi_plane_train_on_foot.mp3
+  museum | museum | audio/lop5/u18/museum.mp3
+  plane | plane | audio/lop5/u18/plane.mp3
+  taxi | taxi | audio/lop5/u18/taxi.mp3
+  train | train | audio/lop5/u18/train.mp3
+  train_station | train station | audio/lop5/u18/train_station.mp3
+[u19] unique_found=16 | todo_missing_mp3=9
+  crowded | crowded | audio/lop5/u19/crowded.mp3
+  ho_chi_minh_city | Ho Chi Minh City | audio/lop5/u19/ho_chi_minh_city.mp3
+  i_think_it_s_very_exciting | I think it's very exciting. | audio/lop5/u19/i_think_it_s_very_exciting.mp3
+  kilometres | kilometres | audio/lop5/u19/kilometres.mp3
+  museum | museum | audio/lop5/u19/museum.mp3
+  pagoda | pagoda | audio/lop5/u19/pagoda.mp3
+  peaceful_exciting_crowded_attractive | peaceful, exciting, crowded, attractive | audio/lop5/u19/peaceful_exciting_crowded_attractive.mp3
+[u20] unique_found=17 | todo_missing_mp3=10
+  camp_in_the_forest | camp in the forest | audio/lop5/u20/camp_in_the_forest.mp3
+  eco_farm | Eco-farm | audio/lop5/u20/eco_farm.mp3
+  i_m_going_to_practice_swimming | I'm going to practice swimming. | audio/lop5/u20/i_m_going_to_practice_swimming.mp3
+  national_park | National Park | audio/lop5/u20/national_park.mp3
+  practice_swimming | practice swimming | audio/lop5/u20/practice_swimming.mp3
+  visit_a_farm | visit a farm | audio/lop5/u20/visit_a_farm.mp3
+  we_re_going_to_camp_in_the_forest | We're going to camp in the forest. | audio/lop5/u20/we_re_going_to_camp_in_the_forest.mp3
+[review1] unique_found=0 | todo_missing_mp3=0
+[review2] unique_found=0 | todo_missing_mp3=0
+[review3] unique_found=0 | todo_missing_mp3=0
+[review4] unique_found=0 | todo_missing_mp3=0
