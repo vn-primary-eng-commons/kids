@@ -8,6 +8,8 @@
   const manifestPromiseByGrade = {};
   let activeAudio = null;
   let audioMode = "mp3";
+  let lastPlayKey = "";
+  let lastPlayAt = 0;
 
   function parseGrade(gradeOverride) {
     if (gradeOverride !== undefined && gradeOverride !== null && gradeOverride !== "") {
@@ -141,13 +143,6 @@
       return new URL(manifestData[unit][key], root).toString();
     }
 
-    // Fallback across other units/reviews in the same grade manifest
-    for (const groupKey of Object.keys(manifestData)) {
-      const group = manifestData[groupKey];
-      if (group && Object.prototype.hasOwnProperty.call(group, key)) {
-        return new URL(group[key], root).toString();
-      }
-    }
     return null;
   }
 
@@ -187,15 +182,26 @@
       unit = null,
       grade = null,
       fallbackText = typeof keyOrText === "string" ? keyOrText : "",
-      allowTts = window.SharedAudio ? window.SharedAudio.allowTts : false,
+      allowTts = false,
     } = options;
 
-    stopCurrent();
     const resolvedGrade = parseGrade(grade);
+    const resolvedUnit = normalizeUnit(unit);
+    const key = normalizeKey(keyOrText);
+    const dedupeKey = `${resolvedGrade}:${resolvedUnit || ""}:${key}`;
+    const now = Date.now();
+    if (key && dedupeKey === lastPlayKey && now - lastPlayAt < 250) {
+      return false;
+    }
+    lastPlayKey = dedupeKey;
+    lastPlayAt = now;
+
+    stopCurrent();
     await loadManifest(null, resolvedGrade);
 
-    const mp3Url = resolveMp3Url(keyOrText, unit, resolvedGrade);
+    const mp3Url = resolveMp3Url(keyOrText, resolvedUnit, resolvedGrade);
     if (mp3Url) {
+      let failReason = "";
       const played = await new Promise((resolve) => {
         const audio = new Audio(mp3Url);
         audio.volume = 0.8;
@@ -206,17 +212,34 @@
         };
         audio.onerror = () => {
           if (activeAudio === audio) activeAudio = null;
+          failReason = "audio.onerror";
           resolve(false);
         };
-        audio.play().catch(() => {
+        audio.play().catch((err) => {
           if (activeAudio === audio) activeAudio = null;
+          failReason = (err && err.message) || "play() rejected";
           resolve(false);
         });
       });
       if (played) return true;
+      console.warn("[audio-warn]", {
+        grade: resolvedGrade,
+        unit: resolvedUnit,
+        key,
+        mp3Url,
+        reason: failReason || "playback failed",
+      });
+    } else {
+      console.warn("[audio-warn]", {
+        grade: resolvedGrade,
+        unit: resolvedUnit,
+        key,
+        mp3Url: null,
+        reason: "missing in manifest",
+      });
     }
 
-    if (allowTts && fallbackText) {
+    if (allowTts === true && fallbackText) {
       return speakTts(fallbackText);
     }
     return false;
