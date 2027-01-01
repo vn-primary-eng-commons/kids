@@ -1,0 +1,186 @@
+{
+  "u1": {
+    "nationality": "audio/lop4/u1/nationality.mp3",
+    "vietnamese": "audio/lop4/u1/vietnamese.mp3",
+    "australian": "audio/lop4/u1/australian.mp3",
+    "british": "audio/lop4/u1/british.mp3",
+    "american": "audio/lop4/u1/american.mp3",
+    "where_are_you_from": "audio/lop4/u1/where_are_you_from.mp3"
+  },
+  "u2": {
+    "get_up": "audio/lop4/u2/get_up.mp3",
+    "have_breakfast": "audio/lop4/u2/have_breakfast.mp3",
+    "go_to_school": "audio/lop4/u2/go_to_school.mp3",
+    "go_to_bed": "audio/lop4/u2/go_to_bed.mp3",
+    "what_time_do_you_get_up": "audio/lop4/u2/what_time_do_you_get_up.mp3",
+    "o_clock": "audio/lop4/u2/o_clock.mp3"
+  },
+  "u3": {
+    "monday": "audio/lop4/u3/monday.mp3",
+    "tuesday": "audio/lop4/u3/tuesday.mp3",
+    "wednesday": "audio/lop4/u3/wednesday.mp3",
+    "thursday": "audio/lop4/u3/thursday.mp3",
+    "friday": "audio/lop4/u3/friday.mp3",
+    "what_do_you_do_on_mondays": "audio/lop4/u3/what_do_you_do_on_mondays.mp3"
+  },
+  "u4": {
+    "birthday": "audio/lop4/u4/birthday.mp3",
+    "january": "audio/lop4/u4/january.mp3",
+    "may": "audio/lop4/u4/may.mp3",
+    "october": "audio/lop4/u4/october.mp3",
+    "chips": "audio/lop4/u4/chips.mp3",
+    "when_s_your_birthday": "audio/lop4/u4/when_s_your_birthday.mp3"
+  },
+  "u5": {
+    "ride_a_bike": "audio/lop4/u5/ride_a_bike.mp3",
+    "swim": "audio/lop4/u5/swim.mp3",
+    "play_the_piano": "audio/lop4/u5/play_the_piano.mp3",
+    "cook": "audio/lop4/u5/cook.mp3",
+    "can_you_ride_a_bike": "audio/lop4/u5/can_you_ride_a_bike.mp3",
+    "draw": "audio/lop4/u5/draw.mp3"
+  },
+  "u6": {
+    "building": "audio/lop4/u6/building.mp3",
+    "computer_room": "audio/lop4/u6/computer_room.mp3",
+    "library": "audio/lop4/u6/library.mp3",
+    "playground": "audio/lop4/u6/playground.mp3",
+    "garden": "audio/lop4/u6/garden.mp3",
+    "where_s_your_school": "audio/lop4/u6/where_s_your_school.mp3"
+  },
+  "u7": {
+    "timetable": "audio/lop4/u7/timetable.mp3",
+    "vietnamese": "audio/lop4/u7/vietnamese.mp3",
+    "maths": "audio/lop4/u7/maths.mp3",
+    "science": "audio/lop4/u7/science.mp3",
+    "history": "audio/lop4/u7/history.mp3",
+    "what_subjects_do_you_have_today": "audio/lop4/u7/what_subjects_do_you_have_today.mp3"
+  },
+  "u8": {
+    "favourite": "audio/lop4/u8/favourite.mp3",
+    "because": "audio/lop4/u8/because.mp3",
+    "painter": "audio/lop4/u8/painter.mp3",
+    "singer": "audio/lop4/u8/singer.mp3",
+    "scientist": "audio/lop4/u8/scientist.mp3",
+    "why_do_you_like_art": "audio/lop4/u8/why_do_you_like_art.mp3"
+  },
+  "u9": {
+    "sports_day": "audio/lop4/u9/sports_day.mp3",
+    "september": "audio/lop4/u9/september.mp3",
+    "november": "audio/lop4/u9/november.mp3",
+    "race": "audio/lop4/u9/race.mp3",
+    "match": "audio/lop4/u9/match.mp3",
+    "when_s_your_sports_day": "audio/lop4/u9/when_s_your_sports_day.mp3"
+  },
+  "u10": {
+    "holiday": "audio/lop4/u10/holiday.mp3",
+    "beach": "audio/lop4/u10/beach.mp3",
+    "campsite": "audio/lop4/u10/campsite.mp3",
+    "countryside": "audio/lop4/u10/countryside.mp3",
+    "london": "audio/lop4/u10/london.mp3",
+    "where_were_you_last_summer": "audio/lop4/u10/where_were_you_last_summer.mp3"
+  },
+  "u11": {
+    "street": "audio/lop4/u11/street.mp3",
+    "road": "audio/lop4/u11/road.mp3",
+    "lane": "audio/lop4/u11/lane.mp3",
+    "busy": "audio/lop4/u11/busy.mp3",
+    "quiet": "audio/lop4/u11/quiet.mp3",
+    "where_do_you_live": "audio/lop4/u11/where_do_you_live.mp3"
+  },
+  "u12": {
+    "policeman": "audio/lop4/u12/policeman.mp3",
+    "office_worker": "audio/lop4/u12/office_worker.mp3",
+    "nurse": "audio/lop4/u12/nurse.mp3",
+    "hospital": "audio/lop4/u12/hospital.mp3",
+    "factory": "audio/lop4/u12/factory.mp3",
+    "what_does_she_do": "audio/lop4/u12/what_does_she_do.mp3"
+  },
+  "u13": {
+    "tall": "audio/lop4/u13/tall.mp3",
+    "slim": "audio/lop4/u13/slim.mp3",
+    "long_hair": "audio/lop4/u13/long_hair.mp3",
+    "curly_hair": "audio/lop4/u13/curly_hair.mp3",
+    "round_face": "audio/lop4/u13/round_face.mp3",
+    "what_does_he_look_like": "audio/lop4/u13/what_does_he_look_like.mp3"
+  },
+  "u14": {
+    "watch_tv": "audio/lop4/u14/watch_tv.mp3",
+    "read_books": "audio/lop4/u14/read_books.mp3",
+    "clean_the_floor": "audio/lop4/u14/clean_the_floor.mp3",
+    "wash_the_dishes": "audio/lop4/u14/wash_the_dishes.mp3",
+    "cook_meals": "audio/lop4/u14/cook_meals.mp3",
+    "when_do_you_watch_tv": "audio/lop4/u14/when_do_you_watch_tv.mp3"
+  },
+  "u15": {
+    "weekend": "audio/lop4/u15/weekend.mp3",
+    "cinema": "audio/lop4/u15/cinema.mp3",
+    "shopping_centre": "audio/lop4/u15/shopping_centre.mp3",
+    "swimming_pool": "audio/lop4/u15/swimming_pool.mp3",
+    "visit_grandparents": "audio/lop4/u15/visit_grandparents.mp3",
+    "where_does_he_go_on_saturdays": "audio/lop4/u15/where_does_he_go_on_saturdays.mp3"
+  },
+  "u16": {
+    "weather": "audio/lop4/u16/weather.mp3",
+    "sunny": "audio/lop4/u16/sunny.mp3",
+    "rainy": "audio/lop4/u16/rainy.mp3",
+    "windy": "audio/lop4/u16/windy.mp3",
+    "cloudy": "audio/lop4/u16/cloudy.mp3",
+    "what_s_the_weather_like_today": "audio/lop4/u16/what_s_the_weather_like_today.mp3"
+  },
+  "u17": {
+    "stop": "audio/lop4/u17/stop.mp3",
+    "go_straight": "audio/lop4/u17/go_straight.mp3",
+    "turn_left": "audio/lop4/u17/turn_left.mp3",
+    "turn_right": "audio/lop4/u17/turn_right.mp3",
+    "opposite": "audio/lop4/u17/opposite.mp3",
+    "how_can_i_get_to_the_bookshop": "audio/lop4/u17/how_can_i_get_to_the_bookshop.mp3"
+  },
+  "u18": {
+    "t_shirt": "audio/lop4/u18/t_shirt.mp3",
+    "skirt": "audio/lop4/u18/skirt.mp3",
+    "jacket": "audio/lop4/u18/jacket.mp3",
+    "shoes": "audio/lop4/u18/shoes.mp3",
+    "expensive": "audio/lop4/u18/expensive.mp3",
+    "how_much_is_this_t_shirt": "audio/lop4/u18/how_much_is_this_t_shirt.mp3"
+  },
+  "u19": {
+    "giraffe": "audio/lop4/u19/giraffe.mp3",
+    "hippo": "audio/lop4/u19/hippo.mp3",
+    "lion": "audio/lop4/u19/lion.mp3",
+    "crocodile": "audio/lop4/u19/crocodile.mp3",
+    "roar_loudly": "audio/lop4/u19/roar_loudly.mp3",
+    "what_are_these_animals": "audio/lop4/u19/what_are_these_animals.mp3"
+  },
+  "u20": {
+    "summer_camp": "audio/lop4/u20/summer_camp.mp3",
+    "put_up_a_tent": "audio/lop4/u20/put_up_a_tent.mp3",
+    "build_a_campfire": "audio/lop4/u20/build_a_campfire.mp3",
+    "tell_a_story": "audio/lop4/u20/tell_a_story.mp3",
+    "take_a_photo": "audio/lop4/u20/take_a_photo.mp3",
+    "what_s_he_doing": "audio/lop4/u20/what_s_he_doing.mp3"
+  },
+  "review1": {
+    "where_are_you_from_i_m_from_vietnam": "audio/lop4/review1/where_are_you_from_i_m_from_vietnam.mp3",
+    "what_time_do_you_get_up": "audio/lop4/review1/what_time_do_you_get_up.mp3",
+    "when_s_your_birthday_it_s_in_may": "audio/lop4/review1/when_s_your_birthday_it_s_in_may.mp3",
+    "can_you_ride_a_bike_yes_i_can": "audio/lop4/review1/can_you_ride_a_bike_yes_i_can.mp3"
+  },
+  "review2": {
+    "where_s_your_school_it_s_in_the_city": "audio/lop4/review2/where_s_your_school_it_s_in_the_city.mp3",
+    "why_do_you_like_art": "audio/lop4/review2/why_do_you_like_art.mp3",
+    "when_s_your_sports_day": "audio/lop4/review2/when_s_your_sports_day.mp3",
+    "where_were_you_last_summer": "audio/lop4/review2/where_were_you_last_summer.mp3"
+  },
+  "review3": {
+    "where_do_you_live": "audio/lop4/review3/where_do_you_live.mp3",
+    "where_does_she_work_she_works_in_a_hospital": "audio/lop4/review3/where_does_she_work_she_works_in_a_hospital.mp3",
+    "she_has_long_hair": "audio/lop4/review3/she_has_long_hair.mp3",
+    "where_does_he_go_on_saturdays": "audio/lop4/review3/where_does_he_go_on_saturdays.mp3"
+  },
+  "review4": {
+    "what_s_the_weather_like_today": "audio/lop4/review4/what_s_the_weather_like_today.mp3",
+    "go_straight_and_turn_left": "audio/lop4/review4/go_straight_and_turn_left.mp3",
+    "how_much_is_this_t_shirt": "audio/lop4/review4/how_much_is_this_t_shirt.mp3",
+    "what_s_he_doing_he_s_putting_up_a_tent": "audio/lop4/review4/what_s_he_doing_he_s_putting_up_a_tent.mp3"
+  }
+}

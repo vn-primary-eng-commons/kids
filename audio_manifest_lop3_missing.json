@@ -1,0 +1,125 @@
+{
+  "total": 20,
+  "items": [
+    {
+      "grade": "lop3",
+      "folder": "u1",
+      "id": "hello_i_m_minh",
+      "text": "Hello, I'm Minh."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u2",
+      "id": "what_s_your_name_my_name_s_linh",
+      "text": "What's your name? My name's Linh."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u3",
+      "id": "this_is_my_friend_mary",
+      "text": "This is my friend, Mary."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u4",
+      "id": "touch_your_nose",
+      "text": "Touch your nose."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u5",
+      "id": "my_hobby_is_singing",
+      "text": "My hobby is singing."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u6",
+      "id": "this_is_the_library",
+      "text": "This is the library."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u7",
+      "id": "stand_up_please",
+      "text": "Stand up, please."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u8",
+      "id": "do_you_have_a_ruler_yes_i_do",
+      "text": "Do you have a ruler? Yes, I do."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u9",
+      "id": "what_colour_is_it_it_s_yellow",
+      "text": "What colour is it? It's yellow."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u10",
+      "id": "i_play_chess_at_break_time",
+      "text": "I play chess at break time."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u11",
+      "id": "this_is_my_mother",
+      "text": "This is my mother."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u12",
+      "id": "my_father_is_a_doctor",
+      "text": "My father is a doctor."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u13",
+      "id": "the_ball_is_on_the_table",
+      "text": "The ball is on the table."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u14",
+      "id": "there_are_two_chairs",
+      "text": "There are two chairs."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u15",
+      "id": "i_d_like_some_chicken",
+      "text": "I'd like some chicken."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u16",
+      "id": "do_you_have_any_pets_yes_i_have_a_cat",
+      "text": "Do you have any pets? Yes, I have a cat."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u17",
+      "id": "they_re_in_the_box",
+      "text": "They're in the box."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u18",
+      "id": "what_is_she_doing_she_is_reading",
+      "text": "What is she doing? She is reading."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u19",
+      "id": "we_are_flying_a_kite",
+      "text": "We are flying a kite."
+    },
+    {
+      "grade": "lop3",
+      "folder": "u20",
+      "id": "monkeys_can_climb",
+      "text": "Monkeys can climb."
+    }
+  ]
+}

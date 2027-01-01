@@ -1,93 +1,64 @@
-import re
-from pathlib import Path
+def build_snippet(grade: int, unit_id, unit_kind: str, core_prefix: str, allow_tts: bool) -> str:
+    grade_key = f"lop{grade}"
+    unit_arg = f'"{unit_id}"' if unit_kind == "string" else str(unit_id)
+    allow_tts_js = "true" if allow_tts else "false"
 
-ROOT = Path(__file__).resolve().parent
-EX_ROOT = ROOT / "exercises" / "lop5"
-
-MARKER_START = "<!-- SHARED_AUDIO_START -->"
-MARKER_END = "<!-- SHARED_AUDIO_END -->"
-
-SNIPPET = f"""{MARKER_START}
-<script src="../../../js/core/game-bridge.js"></script>
-<script src="../../../js/core/shared-audio.js"></script>
+    template = r"""<!-- SHARED_AUDIO_START -->
+<script src="__CORE_PREFIX__game-bridge.js"></script>
+<script src="__CORE_PREFIX__shared-audio.js"></script>
 <script>
-  (function () {{
+  (function () {
     if (!window.SharedAudio) return;
-    const m = window.location.pathname.match(/\\/u(\\d+)\\//i);
-    const defaultUnit = m ? Number(m[1]) : 1;
+    const defaultGrade = "__GRADE_KEY__";
+    const pathMatch = window.location.pathname.match(/\/u(\d+)\//i);
+    const revMatch = window.location.pathname.match(/review([1-4])\.html$/i);
+    const defaultUnit = pathMatch
+      ? Number(pathMatch[1])
+      : (revMatch ? `review${revMatch[1]}` : __UNIT_ARG__);
 
     window.SharedAudio.ttsEnabled = false;
-    window.SharedAudio.allowTts = false;
-    if (typeof window.SharedAudio.setMode === "function") {{
+    window.SharedAudio.allowTts = __ALLOW_TTS__;
+    if (typeof window.SharedAudio.setMode === "function") {
       window.SharedAudio.setMode("mp3");
-    }}
-    if (typeof window.SharedAudio.loadManifest === "function") {{
-      window.SharedAudio.loadManifest(3);
-    }}
-    if (window.speechSynthesis) {{
-      window.speechSynthesis.cancel();
-    }}
+    }
+    if (typeof window.SharedAudio.loadManifest === "function") {
+      try {
+        window.SharedAudio.loadManifest(defaultUnit, defaultGrade);
+      } catch (_) {
+        try { window.SharedAudio.loadManifest(defaultUnit); } catch (__) {}
+      }
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
 
-    document.addEventListener("click", (e) => {{
+    document.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
       if (!btn) return;
-      if (window.speechSynthesis) {{
-        window.speechSynthesis.cancel();
-      }}
-      const unit = Number(btn.dataset.unit || defaultUnit);
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      const rawUnit = btn.dataset.unit;
+      const unit = rawUnit
+        ? (/^\d+$/.test(rawUnit) ? Number(rawUnit) : rawUnit)
+        : defaultUnit;
       const key = btn.dataset.audioKey || btn.dataset.word || "";
       const text = btn.dataset.text || btn.textContent.trim();
-      window.SharedAudio.playUnitAudio(unit, key, text);
-    }});
-  }})();
+      if (typeof window.SharedAudio.playUnitAudio === "function") {
+        window.SharedAudio.playUnitAudio(unit, key, text, {
+          grade: defaultGrade,
+          allowTts: __ALLOW_TTS__
+        });
+      }
+    });
+  })();
 </script>
-{MARKER_END}"""
+<!-- SHARED_AUDIO_END -->"""
 
-BLOCK_RE = re.compile(
-    rf"{re.escape(MARKER_START)}.*?{re.escape(MARKER_END)}\s*",
-    re.DOTALL,
-)
-
-
-def patch_file(html_path: Path) -> str:
-    raw = html_path.read_text(encoding="utf-8", errors="ignore")
-    if MARKER_START in raw and MARKER_END in raw:
-        updated = BLOCK_RE.sub(lambda _: SNIPPET + "\n", raw, count=1)
-        if updated != raw:
-            html_path.write_text(updated, encoding="utf-8")
-            return "updated"
-        return "unchanged"
-
-    if re.search(r"</body>", raw, re.IGNORECASE):
-        updated = re.sub(
-            r"</body>",
-            lambda m: SNIPPET + "\n" + m.group(0),
-            raw,
-            count=1,
-            flags=re.IGNORECASE,
-        )
-        html_path.write_text(updated, encoding="utf-8")
-        return "injected"
-
-    return "no_body"
-
-
-def main():
-    if not EX_ROOT.exists():
-        print("Không tìm thấy:", EX_ROOT)
-        return
-
-    files = sorted(EX_ROOT.rglob("*.html"))
-    stats = {"injected": 0, "updated": 0, "unchanged": 0, "no_body": 0}
-
-    for f in files:
-        status = patch_file(f)
-        stats[status] = stats.get(status, 0) + 1
-        if status == "no_body":
-            print("[WARN thiếu </body>]:", f)
-
-    print(f"Tổng file HTML: {len(files)} | {stats}")
-
-
-if __name__ == "__main__":
-    main()
+    return (
+        template
+        .replace("__CORE_PREFIX__", core_prefix)
+        .replace("__GRADE_KEY__", grade_key)
+        .replace("__UNIT_ARG__", unit_arg)
+        .replace("__ALLOW_TTS__", allow_tts_js)
+    )

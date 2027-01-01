@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -133,48 +133,53 @@
 <script src="../../../js/core/shared-audio.js"></script>
 <script>
   (function () {
-    const m = window.location.pathname.match(/\/u(\d+)\//i);
-    const defaultUnit = m ? Number(m[1]) : 1;
+    if (!window.SharedAudio) return;
+    const defaultGrade = "lop4";
+    const pathMatch = window.location.pathname.match(/\/u(\d+)\//i);
+    const revMatch = window.location.pathname.match(/review([1-4])\.html$/i);
+    const defaultUnit = pathMatch
+      ? Number(pathMatch[1])
+      : (revMatch ? `review${revMatch[1]}` : 3);
 
-    if (window.SharedAudio) {
-      window.SharedAudio.ttsEnabled = true;
-      window.SharedAudio.allowTts = true;
-      if (typeof window.SharedAudio.loadManifest === "function") {
-        try { window.SharedAudio.loadManifest(defaultUnit); } catch (_) {}
+    window.SharedAudio.ttsEnabled = false;
+    window.SharedAudio.allowTts = true;
+    if (typeof window.SharedAudio.setMode === "function") {
+      window.SharedAudio.setMode("mp3");
+    }
+    if (typeof window.SharedAudio.loadManifest === "function") {
+      try {
+        window.SharedAudio.loadManifest(defaultUnit, defaultGrade);
+      } catch (_) {
+        try { window.SharedAudio.loadManifest(defaultUnit); } catch (__) {}
       }
     }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
 
-    window.playSmartAudio = function (text, key = "") {
-      const cleanText = String(text || "").replace(/[’‘`´]/g, "'").trim();
-      if (!cleanText) return;
-      try {
-        if (window.SharedAudio && typeof window.SharedAudio.playUnitAudio === "function") {
-          const hasMp3 = window.SharedAudio.hasAudio ? window.SharedAudio.hasAudio(defaultUnit, key || cleanText) : false;
-          if (hasMp3) {
-            window.SharedAudio.playUnitAudio(defaultUnit, key || cleanText, cleanText);
-            return;
-          }
-        }
-      } catch (_) {}
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(cleanText);
-          u.lang = "en-US";
-          u.rate = 0.94;
-          const voices = window.speechSynthesis.getVoices();
-          const enVoice = voices.find(v => /en-US/i.test(v.lang) && /Natural|Aria|Jenny|Guy|Samantha|Google US English/i.test(v.name))
-                       || voices.find(v => /en-US/i.test(v.lang))
-                       || voices.find(v => /^en/i.test(v.lang));
-          if (enVoice) u.voice = enVoice;
-          window.speechSynthesis.speak(u);
-        } catch (_) {}
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
+      if (!btn) return;
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
       }
-    };
+      const rawUnit = btn.dataset.unit;
+      const unit = rawUnit
+        ? (/^\d+$/.test(rawUnit) ? Number(rawUnit) : rawUnit)
+        : defaultUnit;
+      const key = btn.dataset.audioKey || btn.dataset.word || "";
+      const text = btn.dataset.text || btn.textContent.trim();
+      if (typeof window.SharedAudio.playUnitAudio === "function") {
+        window.SharedAudio.playUnitAudio(unit, key, text, {
+          grade: defaultGrade,
+          allowTts: true
+        });
+      }
+    });
   })();
 </script>
 <!-- SHARED_AUDIO_END -->
-  <script>
+<script>
     (function () {
       "use strict";
       const U1_VOCAB = [{"word": "Monday", "ipa": "/ˈmʌndeɪ/", "pos": "noun", "meaning": "thứ Hai", "ex": "We have English on Monday."}, {"word": "Tuesday", "ipa": "/ˈtjuːzdeɪ/", "pos": "noun", "meaning": "thứ Ba", "ex": "I have PE on Tuesday."}, {"word": "Wednesday", "ipa": "/ˈwenzdeɪ/", "pos": "noun", "meaning": "thứ Tư", "ex": "Art is on Wednesday."}, {"word": "Thursday", "ipa": "/ˈθɜːzdeɪ/", "pos": "noun", "meaning": "thứ Năm", "ex": "Music is on Thursday."}, {"word": "Friday", "ipa": "/ˈfraɪdeɪ/", "pos": "noun", "meaning": "thứ Sáu", "ex": "We have IT on Friday."}, {"word": "weekend", "ipa": "/ˌwiːkˈend/", "pos": "noun", "meaning": "cuối tuần", "ex": "I visit my grandparents at the weekend."}];

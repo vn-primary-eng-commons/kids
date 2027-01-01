@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Success 2 – Review 4 (Units 13–16)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef5ff; --surface: #ffffff; --surface-soft: #f8fafc;
+      --primary: #1d4ed8; --primary-dark: #1e3a8a; --teal: #0f766e;
+      --ok-bg: #dcfce7; --ok-border: #16a34a; --ok-text: #14532d;
+      --err-bg: #fee2e2; --err-border: #dc2626; --err-text: #7f1d1d;
+      --text: #0f172a; --muted: #334155; --border: #94a3b8; --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100vw; min-height: 100vh; overflow-x: hidden;
+      font-family: "Quicksand", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #dbeafe, var(--bg) 55%, #ccfbf1);
+      color: var(--text); font-size: clamp(20px, 1.4vw, 24px); touch-action: manipulation;
+    }
+    .app-shell { width: 100%; min-height: 100vh; padding: 18px 26px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .topbar { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 18px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
+    .topbar h1 { font-size: clamp(1.8rem, 2.7vw, 2.6rem); font-weight: 700; color: var(--primary-dark); line-height: 1.2; }
+    .topbar p { font-size: clamp(1.1rem, 1.45vw, 1.35rem); color: var(--muted); font-weight: 600; margin-top: 4px; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .stage { flex: 1; width: 100%; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 24px 28px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .step-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .step-btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px; padding: 12px 18px; font-family: inherit; font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+    .step-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px; padding: 13px 20px; font-family: inherit; font-size: 1.16rem; font-weight: 700; cursor: pointer; }
+    .btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .btn.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .section-title { font-size: clamp(1.5rem, 2.2vw, 2.1rem); font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 1.15rem; font-weight: 600; margin-bottom: 18px; line-height: 1.5; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .info-card { background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .card-tag { font-size: 0.9rem; font-weight: 700; color: #fff; background: var(--teal); padding: 3px 10px; border-radius: 999px; align-self: flex-start; }
+    .card-head { font-size: 1.38rem; font-weight: 700; color: var(--primary-dark); }
+    .card-sub { font-size: 1.18rem; font-weight: 700; color: var(--teal); }
+    .card-body { font-size: 1.12rem; color: var(--muted); font-weight: 600; line-height: 1.5; }
+    .q-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 1.2rem; font-weight: 700; color: var(--teal); margin-bottom: 10px; }
+    .q-prompt { font-size: clamp(1.5rem, 2.1vw, 2.1rem); font-weight: 700; line-height: 1.4; color: var(--text); margin-bottom: 18px; }
+    .choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .choice-btn { text-align: left; padding: 16px 20px; font-size: 1.3rem; line-height: 1.35; border-bottom: 4px solid #94a3b8; }
+    .feedback { margin-top: 16px; padding: 16px 20px; border-radius: 16px; font-size: 1.2rem; font-weight: 600; line-height: 1.5; }
+    .feedback.ok { background: var(--ok-bg); border: 2px solid var(--ok-border); color: var(--ok-text); }
+    .feedback.err { background: var(--err-bg); border: 2px solid var(--err-border); color: var(--err-text); }
+    .bottom-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding-top: 16px; border-top: 2px solid #e2e8f0; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .vocab-card { background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .vocab-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .vocab-word { font-size: 1.55rem; font-weight: 700; color: var(--primary-dark); }
+    .pos-badge { background: #e0e7ff; color: var(--primary-dark); border-radius: 999px; padding: 3px 10px; font-size: 0.95rem; font-weight: 700; }
+    .vocab-ipa { font-size: 1.08rem; font-weight: 700; color: var(--teal); }
+    .vocab-meaning { font-size: 1.25rem; font-weight: 700; }
+    .vocab-ex { font-size: 1.1rem; color: var(--muted); font-style: italic; }
+    .mini-speak-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 12px; border: 2px solid #cbd5e1; border-bottom: 3px solid #94a3b8; background: #fff; font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; color: var(--primary-dark); align-self: flex-start; }
+    .listen-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--primary); color: #fff; border: none; border-bottom: 4px solid var(--primary-dark); border-radius: 14px; padding: 10px 18px; font-family: inherit; font-size: 1.08rem; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+    .spell-box { background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 22px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .word-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 2rem; font-weight: 700; letter-spacing: 2px; }
+    .letter-slot { min-width: 48px; height: 56px; padding: 0 8px; border-radius: 12px; border: 2px solid #94a3b8; background: #fff; color: var(--primary-dark); display: inline-flex; align-items: center; justify-content: center; text-transform: lowercase; }
+    .letter-input { width: 52px; height: 56px; border-radius: 12px; border: 2px dashed var(--primary); background: #eff6ff; color: var(--primary-dark); font-family: inherit; font-size: 1.7rem; font-weight: 700; text-align: center; text-transform: lowercase; outline: none; }
+    .letter-input.ok { border-style: solid; border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .letter-input.err { border-style: solid; border-color: var(--err-border); background: var(--err-bg); color: var(--err-text); }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .answer-slot { min-height: 62px; border: 2px dashed var(--primary); background: #f8fafc; border-radius: 16px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); }
+    .type-input { width: 100%; max-width: 720px; padding: 14px 18px; font-family: inherit; font-size: 1.3rem; font-weight: 700; border: 2px solid var(--primary); border-radius: 14px; outline: none; color: var(--text); }
+    .passage-box { background: #f0f9ff; border: 2px solid #0284c7; border-radius: 18px; padding: 18px 22px; margin-bottom: 18px; font-size: 1.2rem; line-height: 1.65; color: var(--text); font-weight: 600; }
+    .passage-title { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .match-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .match-col { display: flex; flex-direction: column; gap: 10px; }
+    .match-tile { width: 100%; text-align: left; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface-soft); font-family: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+    .match-tile.selected { border-color: var(--primary); background: #dbeafe; }
+    .match-tile.matched { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .sub-box { background: var(--surface-soft); border: 2px solid #cbd5e1; border-radius: 18px; padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .sub-template { font-size: clamp(1.35rem, 1.95vw, 1.85rem); font-weight: 700; color: var(--primary-dark); line-height: 1.5; }
+    .sub-slot { display: inline-block; padding: 2px 12px; border-radius: 10px; background: #dbeafe; border: 2px solid var(--primary); color: var(--primary-dark); }
+    .sub-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sub-chip { border: 2px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 10px 16px; font-family: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+    .sub-chip.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    @media print { .top-actions, .step-tabs, .bottom-actions, .mini-speak-btn, .listen-btn { display: none !important; } body { background: #fff; color: #000; } .stage, .topbar { box-shadow: none; border-color: #000; } }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><div><h1>Global Success 2 – Review 4 (Units 13–16)</h1><p>At the beach • At the birthday party • At the football match • At my nails</p></div><div class="top-actions"><button type="button" class="btn" id="fsBtn" style="padding:10px 16px; font-size:1.1rem;">⛶ Full Screen</button><button type="button" class="btn" id="soundBtn" style="padding:10px 16px; font-size:1.1rem;">🔊 Âm thanh: Bật</button></div></header>
+    <main class="stage" id="stage"></main>
+  </div>
+  <script>(function(){"use strict";
+      const norm=s=>String(s||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"()]/g,"").replace(/\s+/g," ").trim();
+      const CARDS=[{"tag": "Unit 13", "title": "Unit 13 – At the beach", "sub": "Build a sandcastle.", "desc": "Cụm động từ.", "say": "Build a sandcastle."}, {"tag": "Unit 14", "title": "Unit 14 – At the birthday party", "sub": "Happy birthday!", "desc": "Lời chúc sinh nhật.", "say": "Happy birthday!"}, {"tag": "Unit 15", "title": "Unit 15 – At the football match", "sub": "Go, team!", "desc": "Cổ vũ đội bóng.", "say": "Go, team!"}, {"tag": "Unit 16", "title": "Unit 16 – At my nails", "sub": "Put on your shoes.", "desc": "Mặc đồ vào.", "say": "Put on your shoes."}],QUIZ=[{"q": "Unit 13 (At the beach) – 'Build a sandcastle.' dùng khi nào?", "options": ["Cụm động từ.", "Lời chúc sinh nhật.", "Cổ vũ đội bóng.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 13: Cụm động từ."}, {"q": "Unit 14 (At the birthday party) – 'Happy birthday!' dùng khi nào?", "options": ["Lời chúc sinh nhật.", "Cụm động từ.", "Cổ vũ đội bóng.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 14: Lời chúc sinh nhật."}, {"q": "Unit 15 (At the football match) – 'Go, team!' dùng khi nào?", "options": ["Cổ vũ đội bóng.", "Cụm động từ.", "Lời chúc sinh nhật.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 15: Cổ vũ đội bóng."}, {"q": "Unit 16 (At my nails) – 'Put on your shoes.' dùng khi nào?", "options": ["Mặc đồ vào.", "Cụm động từ.", "Lời chúc sinh nhật.", "Cổ vũ đội bóng."], "answer": 0, "explain": "Unit 16: Mặc đồ vào."}, {"q": "Unit 13 (At the beach) – 'Build a sandcastle.' dùng khi nào?", "options": ["Cụm động từ.", "Lời chúc sinh nhật.", "Cổ vũ đội bóng.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 13: Cụm động từ."}, {"q": "Unit 14 (At the birthday party) – 'Happy birthday!' dùng khi nào?", "options": ["Lời chúc sinh nhật.", "Cụm động từ.", "Cổ vũ đội bóng.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 14: Lời chúc sinh nhật."}, {"q": "Unit 15 (At the football match) – 'Go, team!' dùng khi nào?", "options": ["Cổ vũ đội bóng.", "Cụm động từ.", "Lời chúc sinh nhật.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 15: Cổ vũ đội bóng."}, {"q": "Unit 16 (At my nails) – 'Put on your shoes.' dùng khi nào?", "options": ["Mặc đồ vào.", "Cụm động từ.", "Lời chúc sinh nhật.", "Cổ vũ đội bóng."], "answer": 0, "explain": "Unit 16: Mặc đồ vào."}, {"q": "Unit 13 (At the beach) – 'Build a sandcastle.' dùng khi nào?", "options": ["Cụm động từ.", "Lời chúc sinh nhật.", "Cổ vũ đội bóng.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 13: Cụm động từ."}, {"q": "Unit 14 (At the birthday party) – 'Happy birthday!' dùng khi nào?", "options": ["Lời chúc sinh nhật.", "Cụm động từ.", "Cổ vũ đội bóng.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 14: Lời chúc sinh nhật."}, {"q": "Unit 15 (At the football match) – 'Go, team!' dùng khi nào?", "options": ["Cổ vũ đội bóng.", "Cụm động từ.", "Lời chúc sinh nhật.", "Mặc đồ vào."], "answer": 0, "explain": "Unit 15: Cổ vũ đội bóng."}, {"q": "Unit 16 (At my nails) – 'Put on your shoes.' dùng khi nào?", "options": ["Mặc đồ vào.", "Cụm động từ.", "Lời chúc sinh nhật.", "Cổ vũ đội bóng."], "answer": 0, "explain": "Unit 16: Mặc đồ vào."}],ORDER_TASKS=[{"words": ["Build", "a", "sandcastle"], "answer": "Build a sandcastle.", "vi": "Unit 13 – Cụm động từ."}, {"words": ["Happy", "birthday!"], "answer": "Happy birthday!", "vi": "Unit 14 – Lời chúc sinh nhật."}, {"words": ["Go,", "team!"], "answer": "Go, team!", "vi": "Unit 15 – Cổ vũ đội bóng."}, {"words": ["Put", "on", "your", "shoes"], "answer": "Put on your shoes.", "vi": "Unit 16 – Mặc đồ vào."}],TYPE_TASKS=[{"prompt": "Gõ lại mẫu câu Unit 13:", "accept": ["Build a sandcastle."], "hint": "Gợi ý: Cụm động từ."}, {"prompt": "Gõ lại mẫu câu Unit 14:", "accept": ["Happy birthday!"], "hint": "Gợi ý: Lời chúc sinh nhật."}, {"prompt": "Gõ lại mẫu câu Unit 15:", "accept": ["Go, team!"], "hint": "Gợi ý: Cổ vũ đội bóng."}, {"prompt": "Gõ lại mẫu câu Unit 16:", "accept": ["Put on your shoes."], "hint": "Gợi ý: Mặc đồ vào."}],MATCH_PAIRS=[{"id": "r4m1", "en": "Unit 13: At the beach", "vi": "Cụm động từ."}, {"id": "r4m2", "en": "Unit 14: At the birthday party", "vi": "Lời chúc sinh nhật."}, {"id": "r4m3", "en": "Unit 15: At the football match", "vi": "Cổ vũ đội bóng."}, {"id": "r4m4", "en": "Unit 16: At my nails", "vi": "Mặc đồ vào."}];
+      const state={tab:"CARDS",qIndex:0,score:0,answered:false,soundOn:true,selectedWords:[],leftId:null,rightId:null,matchedIds:[]};
+      const stage=document.getElementById("stage"),soundBtn=document.getElementById("soundBtn"),fsBtn=document.getElementById("fsBtn");
+      let audioCtx=null;
+      function playTone(kind){if(!state.soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const now=audioCtx.currentTime;const beep=(f,d,at=0)=>{const o=audioCtx.createOscillator();const g=audioCtx.createGain();o.frequency.setValueAtTime(f,now+at);g.gain.setValueAtTime(0.08,now+at);g.gain.exponentialRampToValueAtTime(0.001,now+at+d);o.connect(g);g.connect(audioCtx.destination);o.start(now+at);o.stop(now+at+d+0.02);};if(kind==="ok"){beep(523.25,0.1,0);beep(659.25,0.1,0.09);beep(783.99,0.18,0.18);}else if(kind==="err"){beep(260,0.15,0);beep(180,0.16,0.13);}else{beep(620,0.05,0);}}catch(_){}}
+      function speakEn(t){if(!state.soundOn)return;if(window.SharedAudio?.playUnitAudio){window.SharedAudio.playUnitAudio("review4",t,t,{grade:"lop2",allowTts:true});return;}if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u);}}
+      soundBtn.onclick=()=>{state.soundOn=!state.soundOn;soundBtn.textContent=state.soundOn?"🔊 Âm thanh: Bật":"🔇 Âm thanh: Tắt";};
+      fsBtn.onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.().catch(()=>{});};
+      function renderTabs(){return`<div class="step-tabs"><button type="button" class="step-btn ${state.tab==="CARDS"?"active":""}" id="tCards">1. Tóm tắt</button><button type="button" class="step-btn ${state.tab==="QUIZ"?"active":""}" id="tQuiz">2. Trắc nghiệm</button><button type="button" class="step-btn ${state.tab==="ORDER"?"active":""}" id="tOrder">3. Sắp xếp</button><button type="button" class="step-btn ${state.tab==="TYPE"?"active":""}" id="tType">4. Tự luận</button><button type="button" class="step-btn ${state.tab==="MATCH"?"active":""}" id="tMatch">5. Nối cặp</button></div>`;}
+      function bindTabs(){document.getElementById("tCards").onclick=()=>{state.tab="CARDS";render();};document.getElementById("tQuiz").onclick=()=>{state.tab="QUIZ";state.qIndex=0;state.score=0;render();};document.getElementById("tOrder").onclick=()=>{state.tab="ORDER";state.qIndex=0;state.score=0;state.selectedWords=[];render();};document.getElementById("tType").onclick=()=>{state.tab="TYPE";state.qIndex=0;state.score=0;render();};document.getElementById("tMatch").onclick=()=>{state.tab="MATCH";state.matchedIds=[];render();};}
+      function renderCards(){stage.innerHTML=`<div>${renderTabs()}<div class="info-grid">${CARDS.map(c=>`<article class="info-card"><span class="card-tag">${c.tag}</span><div class="card-head">${c.title}</div><div class="card-sub">${c.sub}</div><div class="card-body">${c.desc}</div><button type="button" class="mini-speak-btn" data-say="${c.say.replace(/"/g,"&quot;")}">🔊 Nghe mẫu</button></article>`).join("")}</div></div><div class="bottom-actions"><span>${QUIZ.length} trắc nghiệm • ${ORDER_TASKS.length} sắp xếp • ${TYPE_TASKS.length} tự luận • ${MATCH_PAIRS.length} nối cặp</span><button type="button" class="btn primary" id="goQuiz">▶ Bắt đầu</button></div>`;bindTabs();stage.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speakEn(b.dataset.say));document.getElementById("goQuiz").onclick=()=>{state.tab="QUIZ";state.qIndex=0;state.score=0;render();};}
+      function renderQuiz(){if(state.qIndex>=QUIZ.length){stage.innerHTML=`<div>${renderTabs()}<h2 class="section-title">🎉 Hoàn thành!</h2><p class="section-sub">Điểm: <strong>${state.score} / ${QUIZ.length}</strong></p></div><div class="bottom-actions"><button type="button" class="btn primary" id="retryBtn">Làm lại</button><button type="button" class="btn teal" id="nextSec">Sắp xếp</button></div>`;bindTabs();document.getElementById("retryBtn").onclick=()=>{state.qIndex=0;state.score=0;render();};document.getElementById("nextSec").onclick=()=>{state.tab="ORDER";state.qIndex=0;state.score=0;state.selectedWords=[];render();};return;}const q=QUIZ[state.qIndex];state.answered=false;stage.innerHTML=`<div>${renderTabs()}<div class="q-header"><span>Trắc nghiệm • ${state.qIndex+1}/${QUIZ.length}</span><span>Điểm: ${state.score}</span></div><p class="q-prompt">${q.q}</p><div class="choices-grid">${q.options.map((o,i)=>`<button type="button" class="btn choice-btn" data-idx="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div><div id="fb"></div></div><div class="bottom-actions"><button type="button" class="btn" id="reset">Làm lại</button><button type="button" class="btn primary" id="next" disabled>Tiếp →</button></div>`;bindTabs();stage.querySelectorAll(".choice-btn").forEach(b=>b.onclick=()=>{if(state.answered)return;state.answered=true;const p=Number(b.dataset.idx);const ok=p===q.answer;if(ok){state.score++;playTone("ok");}else playTone("err");stage.querySelectorAll(".choice-btn").forEach((x,i)=>{x.disabled=true;if(i===q.answer)x.classList.add("ok");else if(i===p&&!ok)x.classList.add("err");});document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"ok":"err"}">${q.explain}</div>`;document.getElementById("next").disabled=false;});document.getElementById("reset").onclick=()=>{state.qIndex=0;state.score=0;render();};document.getElementById("next").onclick=()=>{state.qIndex++;render();};}
+      function renderOrder(){if(state.qIndex>=ORDER_TASKS.length){stage.innerHTML=`<div>${renderTabs()}<h2 class="section-title">🎉 Hoàn thành!</h2><p class="section-sub">Điểm: <strong>${state.score} / ${ORDER_TASKS.length}</strong></p></div><div class="bottom-actions"><button type="button" class="btn primary" id="retryBtn">Làm lại</button><button type="button" class="btn teal" id="nextSec">Tự luận</button></div>`;bindTabs();document.getElementById("retryBtn").onclick=()=>{state.qIndex=0;state.score=0;state.selectedWords=[];render();};document.getElementById("nextSec").onclick=()=>{state.tab="TYPE";state.qIndex=0;state.score=0;render();};return;}const t=ORDER_TASKS[state.qIndex];const built=state.selectedWords.map(i=>t.words[i]).join(" ");stage.innerHTML=`<div>${renderTabs()}<div class="q-header"><span>Sắp xếp • ${state.qIndex+1}/${ORDER_TASKS.length}</span><span>Điểm: ${state.score}</span></div><p class="q-prompt">Gợi ý: ${t.vi}</p><div class="answer-slot">${built||"Bấm chọn từ..."}</div><div class="word-bank">${t.words.map((w,i)=>`<button type="button" class="btn w-chip" data-idx="${i}" ${state.selectedWords.includes(i)||state.answered?"disabled":""}>${w}</button>`).join("")}</div><div class="btn-row"><button type="button" class="btn teal" id="checkBtn" ${state.answered||state.selectedWords.length!==t.words.length?"disabled":""}>Kiểm tra</button><button type="button" class="btn" id="clearBtn">Xóa</button></div><div id="fb"></div></div><div class="bottom-actions"><span>${state.selectedWords.length}/${t.words.length} từ</span><button type="button" class="btn primary" id="nextBtn" ${!state.answered?"disabled":""}>Tiếp →</button></div>`;bindTabs();stage.querySelectorAll(".w-chip").forEach(b=>b.onclick=()=>{state.selectedWords.push(Number(b.dataset.idx));render();});document.getElementById("clearBtn").onclick=()=>{state.selectedWords=[];render();};document.getElementById("checkBtn").onclick=()=>{state.answered=true;const ok=norm(built)===norm(t.answer);if(ok){state.score++;playTone("ok");speakEn(t.answer);}else playTone("err");document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"ok":"err"}">${t.answer}</div>`;document.getElementById("nextBtn").disabled=false;};document.getElementById("nextBtn").onclick=()=>{state.qIndex++;state.answered=false;state.selectedWords=[];render();};}
+      function renderType(){if(state.qIndex>=TYPE_TASKS.length){stage.innerHTML=`<div>${renderTabs()}<h2 class="section-title">🎉 Hoàn thành!</h2><p class="section-sub">Điểm: <strong>${state.score} / ${TYPE_TASKS.length}</strong></p></div><div class="bottom-actions"><button type="button" class="btn primary" id="retryBtn">Làm lại</button><button type="button" class="btn teal" id="nextSec">Nối cặp</button></div>`;bindTabs();document.getElementById("retryBtn").onclick=()=>{state.qIndex=0;state.score=0;render();};document.getElementById("nextSec").onclick=()=>{state.tab="MATCH";state.matchedIds=[];render();};return;}const t=TYPE_TASKS[state.qIndex];state.answered=false;stage.innerHTML=`<div>${renderTabs()}<div class="q-header"><span>Tự luận • ${state.qIndex+1}/${TYPE_TASKS.length}</span><span>Điểm: ${state.score}</span></div><p class="q-prompt">${t.prompt}</p><p class="section-sub">${t.hint}</p><input type="text" class="type-input" id="ansInput" autocomplete="off" /><div style="margin-top:14px;"><button type="button" class="btn teal" id="checkBtn">Kiểm tra</button></div><div id="fb"></div></div><div class="bottom-actions"><span></span><button type="button" class="btn primary" id="nextBtn" disabled>Tiếp →</button></div>`;bindTabs();const inp=document.getElementById("ansInput");const check=()=>{if(state.answered||!inp.value.trim())return;state.answered=true;const ok=norm(inp.value)===norm(t.accept[0]);if(ok){state.score++;playTone("ok");speakEn(t.accept[0]);}else playTone("err");inp.disabled=true;document.getElementById("checkBtn").disabled=true;document.getElementById("fb").innerHTML=`<div class="feedback ${ok?"ok":"err"}">${t.accept[0]}</div>`;document.getElementById("nextBtn").disabled=false;};document.getElementById("checkBtn").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check();};document.getElementById("nextBtn").onclick=()=>{state.qIndex++;render();};}
+      function renderMatch(){const right=MATCH_PAIRS.slice().reverse();stage.innerHTML=`<div>${renderTabs()}<h2 class="section-title">🔗 Nối cặp (${state.matchedIds.length}/${MATCH_PAIRS.length})</h2><div class="match-board"><div class="match-col">${MATCH_PAIRS.map(p=>`<button type="button" class="match-tile m-l ${state.matchedIds.includes(p.id)?"matched":""} ${state.leftId===p.id?"selected":""}" data-id="${p.id}" ${state.matchedIds.includes(p.id)?"disabled":""}>${p.en}</button>`).join("")}</div><div class="match-col">${right.map(p=>`<button type="button" class="match-tile m-r ${state.matchedIds.includes(p.id)?"matched":""} ${state.rightId===p.id?"selected":""}" data-id="${p.id}" ${state.matchedIds.includes(p.id)?"disabled":""}>${p.vi}</button>`).join("")}</div></div></div><div class="bottom-actions"><button type="button" class="btn" id="resetMatch">Chơi lại</button></div>`;bindTabs();const chk=()=>{if(!state.leftId||!state.rightId)return;const l=state.leftId,r=state.rightId;state.leftId=null;state.rightId=null;if(l===r){state.matchedIds.push(l);playTone("ok");const f=MATCH_PAIRS.find(x=>x.id===l);if(f)speakEn(f.en);render();}else{playTone("err");setTimeout(render,350);}};stage.querySelectorAll(".m-l").forEach(b=>b.onclick=()=>{state.leftId=b.dataset.id;render();chk();});stage.querySelectorAll(".m-r").forEach(b=>b.onclick=()=>{state.rightId=b.dataset.id;render();chk();});document.getElementById("resetMatch").onclick=()=>{state.matchedIds=[];render();};}
+      function render(){if(state.tab==="CARDS")renderCards();else if(state.tab==="QUIZ")renderQuiz();else if(state.tab==="ORDER")renderOrder();else if(state.tab==="TYPE")renderType();else renderMatch();}render();
+    })();</script>
+  <!-- SHARED_AUDIO_START -->
+<script src="../../js/core/game-bridge.js"></script>
+<script src="../../js/core/shared-audio.js"></script>
+<script>
+  (function () {
+    if (!window.SharedAudio) return;
+    const defaultGrade = "lop2";
+    const pathMatch = window.location.pathname.match(/\/u(\d+)\//i);
+    const revMatch = window.location.pathname.match(/review([1-4])\.html$/i);
+    const defaultUnit = pathMatch
+      ? Number(pathMatch[1])
+      : (revMatch ? `review${revMatch[1]}` : "review4");
+
+    window.SharedAudio.ttsEnabled = false;
+    window.SharedAudio.allowTts = true;
+    if (typeof window.SharedAudio.setMode === "function") {
+      window.SharedAudio.setMode("mp3");
+    }
+    if (typeof window.SharedAudio.loadManifest === "function") {
+      try {
+        window.SharedAudio.loadManifest(defaultUnit, defaultGrade);
+      } catch (_) {
+        try { window.SharedAudio.loadManifest(defaultUnit); } catch (__) {}
+      }
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
+      if (!btn) return;
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      const rawUnit = btn.dataset.unit;
+      const unit = rawUnit
+        ? (/^\d+$/.test(rawUnit) ? Number(rawUnit) : rawUnit)
+        : defaultUnit;
+      const key = btn.dataset.audioKey || btn.dataset.word || "";
+      const text = btn.dataset.text || btn.textContent.trim();
+      if (typeof window.SharedAudio.playUnitAudio === "function") {
+        window.SharedAudio.playUnitAudio(unit, key, text, {
+          grade: defaultGrade,
+          allowTts: true
+        });
+      }
+    });
+  })();
+</script>
+<!-- SHARED_AUDIO_END -->
+</body>
+</html>

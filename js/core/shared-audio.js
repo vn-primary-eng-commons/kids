@@ -1,230 +1,293 @@
-/**
- * SharedAudio - Trình phát MP3 dùng chung cho Global Success Online
- * - Ưu tiên MP3 từ audio/lop5/manifest.json (phát qua 1 <audio> duy nhất để ổn định trên mobile)
- * - Tự tính độ sâu thư mục (depth = 3 cho exercises/lop5/u{i}/, 2 cho games/, 0 cho gốc)
- * - Fallback sang window.speechSynthesis khi thiếu file hoặc bị chặn autoplay
- */
-(function (global) {
-  const MANIFEST_REL = "audio/lop5/manifest.json";
+(function () {
+  "use strict";
 
-  let player = null;
-  let unlocked = false;
-  let manifestCache = null;
-  let manifestPromise = null;
-  let currentToken = 0;
+  const CACHE_PREFIX = "GS_AUDIO_MANIFEST_lop";
+  const CACHE_TTL_MS = 1000 * 60 * 60 * 24; // 24h
 
-  function slugKey(text) {
+  const manifestDataByGrade = {};
+  const manifestPromiseByGrade = {};
+  let activeAudio = null;
+  let audioMode = "mp3";
+
+  function parseGrade(gradeOverride) {
+    if (gradeOverride !== undefined && gradeOverride !== null && gradeOverride !== "") {
+      const m = String(gradeOverride).match(/([1-5])/);
+      if (m) return Number(m[1]);
+    }
+    const pathMatch = window.location.pathname.match(/\/lop([1-5])\//i);
+    if (pathMatch) return Number(pathMatch[1]);
+    return 1;
+  }
+
+  function getCacheKey(grade) {
+    return `${CACHE_PREFIX}${grade}`;
+  }
+
+  function getRepoRootUrl() {
+    const url = new URL(window.location.href);
+    const markers = ["/exercises/", "/audio/", "/js/"];
+    for (const marker of markers) {
+      const idx = url.pathname.indexOf(marker);
+      if (idx !== -1) {
+        url.pathname = url.pathname.slice(0, idx + 1);
+        url.search = "";
+        url.hash = "";
+        return url;
+      }
+    }
+    url.pathname = "/";
+    url.search = "";
+    url.hash = "";
+    return url;
+  }
+
+  function normalizeKey(text) {
     return String(text || "")
-      .trim()
       .toLowerCase()
+      .replace(/['’]/g, "_")
       .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_+|_+$/g, "")
-      .slice(0, 60);
+      .replace(/^_+|_+$/g, "");
   }
 
-  function detectDepth() {
-    const p = String(global.location.pathname || "").replace(/\\/g, "/");
-    if (/\/exercises\/lop\d+\/reviews\/review-\d+\//.test(p)) return 4;
-    if (/\/exercises\/lop\d+\/(?:u\d+|reviews)\//.test(p)) return 3;
-    if (/\/games\//.test(p)) return 2;
-    return 0;
-  }
-
-  function resolveUrl(relPath, depth = detectDepth()) {
-    if (!relPath) return "";
-    if (/^(https?:|data:|blob:|\/|\.\.\/)/i.test(relPath)) return relPath;
-    if (global.GameBridge && typeof global.GameBridge.resolveAssetPath === "function") {
-      return global.GameBridge.resolveAssetPath(relPath, depth);
+  function normalizeUnit(unitOverride) {
+    if (unitOverride === undefined || unitOverride === null || unitOverride === "") {
+      return detectUnitKey();
     }
-    return "../".repeat(Math.max(0, depth)) + relPath.replace(/^\.?\//, "");
+    const raw = String(unitOverride).trim().toLowerCase();
+    if (/^\d+$/.test(raw)) return `u${raw}`;
+    return raw;
   }
 
-  function ensurePlayer() {
-    if (!player) {
-      player = new Audio();
-      player.preload = "auto";
-      player.playsInline = true;
-      player.setAttribute("playsinline", "");
-      player.setAttribute("webkit-playsinline", "");
-    }
-    return player;
+  function detectUnitKey() {
+    const path = window.location.pathname.toLowerCase();
+    const reviewMatch = path.match(/review([1-4])/);
+    if (reviewMatch) return `review${reviewMatch[1]}`;
+    const unitMatch = path.match(/\/u(\d+)[/-]/);
+    if (unitMatch) return `u${unitMatch[1]}`;
+    return null;
   }
 
-  function unlock() {
-    if (unlocked) return;
-    const el = ensurePlayer();
-    const prevMuted = el.muted;
-    el.muted = true;
-    const p = el.play();
-    if (p && typeof p.then === "function") {
-      p.then(() => {
-        el.pause();
-        el.currentTime = 0;
-        el.muted = prevMuted;
-        unlocked = true;
-      }).catch(() => {
-        el.muted = prevMuted;
-      });
-    } else {
-      el.muted = prevMuted;
-    }
-  }
-
-  async function loadManifest(depth = detectDepth()) {
-    if (manifestCache) return manifestCache;
-    if (manifestPromise) return manifestPromise;
-
-    const url = resolveUrl(MANIFEST_REL, depth);
-    manifestPromise = fetch(url, { cache: "no-cache" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        manifestCache = data && typeof data === "object" ? data : {};
-        return manifestCache;
-      })
-      .catch(() => {
-        manifestCache = {};
-        return manifestCache;
-      })
-      .finally(() => {
-        manifestPromise = null;
-      });
-
-    return manifestPromise;
-  }
-
-  function getManifestPath(unit, key) {
-    if (!manifestCache) return "";
-    const uKey = String(unit || "").startsWith("u") ? String(unit) : `u${unit}`;
-    const unitMap = manifestCache[uKey];
-    if (!unitMap || typeof unitMap !== "object") return "";
-    if (key && unitMap[key]) return unitMap[key];
-    const slug = slugKey(key);
-    return slug && unitMap[slug] ? unitMap[slug] : "";
-  }
-
-  function stop() {
-    currentToken += 1;
-    if (player) {
-      try {
-        player.pause();
-        player.currentTime = 0;
-      } catch (_) {}
-    }
+  function readCachedManifest(grade) {
     try {
-      global.speechSynthesis?.cancel();
+      const raw = window.localStorage.getItem(getCacheKey(grade));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.data || Date.now() - parsed.ts > CACHE_TTL_MS) {
+        return null;
+      }
+      return parsed.data;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeCachedManifest(grade, data) {
+    try {
+      window.localStorage.setItem(
+        getCacheKey(grade),
+        JSON.stringify({ ts: Date.now(), data })
+      );
     } catch (_) {}
   }
 
-  function playHtmlAudio(src, token) {
-    return new Promise((resolve) => {
-      if (!src) {
-        resolve(false);
-        return;
-      }
-      const el = ensurePlayer();
-      let settled = false;
-      const done = (ok) => {
-        if (settled) return;
-        settled = true;
-        cleanup();
-        resolve(ok);
-      };
-      const onEnded = () => done(true);
-      const onError = () => done(false);
-      const cleanup = () => {
-        el.removeEventListener("ended", onEnded);
-        el.removeEventListener("error", onError);
-      };
+  async function loadManifest(_unitOrGrade, gradeOverride) {
+    const grade = parseGrade(gradeOverride !== undefined ? gradeOverride : _unitOrGrade);
+    if (manifestDataByGrade[grade]) return manifestDataByGrade[grade];
+    if (manifestPromiseByGrade[grade]) return manifestPromiseByGrade[grade];
 
-      el.addEventListener("ended", onEnded, { once: true });
-      el.addEventListener("error", onError, { once: true });
+    if (window.location.protocol === "file:") {
+      manifestDataByGrade[grade] = readCachedManifest(grade) || {};
+      return manifestDataByGrade[grade];
+    }
 
-      try {
-        el.pause();
-        el.src = src;
-        el.currentTime = 0;
-        const p = el.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            if (token !== currentToken) done(false);
-          }).catch(() => done(false));
+    const cached = readCachedManifest(grade);
+    const root = getRepoRootUrl();
+    const manifestUrl = new URL(`audio/lop${grade}/manifest.json`, root).toString();
+
+    manifestPromiseByGrade[grade] = fetch(manifestUrl, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data === "object") {
+          manifestDataByGrade[grade] = data;
+          writeCachedManifest(grade, data);
+          return data;
         }
-      } catch (_) {
-        done(false);
-      }
-    });
+        manifestDataByGrade[grade] = cached || {};
+        return manifestDataByGrade[grade];
+      })
+      .catch(() => {
+        manifestDataByGrade[grade] = cached || {};
+        return manifestDataByGrade[grade];
+      })
+      .finally(() => {
+        delete manifestPromiseByGrade[grade];
+      });
+
+    return manifestPromiseByGrade[grade];
   }
 
-  function speakTts(text, token, rate = 0.92) {
-    return new Promise((resolve) => {
-      if (!text || !("speechSynthesis" in global)) {
-        resolve(false);
-        return;
+  function resolveMp3Url(keyOrText, unitOverride, gradeOverride) {
+    const grade = parseGrade(gradeOverride);
+    const manifestData = manifestDataByGrade[grade];
+    if (!manifestData) return null;
+
+    const unit = normalizeUnit(unitOverride);
+    const key = normalizeKey(keyOrText);
+    if (!key) return null;
+
+    const root = getRepoRootUrl();
+
+    if (unit && manifestData[unit] && manifestData[unit][key]) {
+      return new URL(manifestData[unit][key], root).toString();
+    }
+
+    // Fallback across other units/reviews in the same grade manifest
+    for (const groupKey of Object.keys(manifestData)) {
+      const group = manifestData[groupKey];
+      if (group && Object.prototype.hasOwnProperty.call(group, key)) {
+        return new URL(group[key], root).toString();
       }
+    }
+    return null;
+  }
+
+  function stopCurrent() {
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+      activeAudio = null;
+    }
+    if ("speechSynthesis" in window) {
       try {
+        window.speechSynthesis.cancel();
+      } catch (_) {}
+    }
+  }
+
+  function speakTts(text) {
+    if (!("speechSynthesis" in window) || !text) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      try {
+        window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "en-US";
-        utter.rate = rate;
-        utter.onend = () => resolve(token === currentToken);
+        utter.rate = 0.92;
+        utter.volume = 0.7;
+        utter.onend = () => resolve(true);
         utter.onerror = () => resolve(false);
-        global.speechSynthesis.speak(utter);
+        window.speechSynthesis.speak(utter);
       } catch (_) {
         resolve(false);
       }
     });
   }
 
-  async function speak(text, mp3Candidates = [], options = {}) {
-    unlock();
-    const token = ++currentToken;
-    const depth = options.depth ?? detectDepth();
-    try { global.speechSynthesis?.cancel(); } catch (_) {}
+  async function play(keyOrText, options = {}) {
+    const {
+      unit = null,
+      grade = null,
+      fallbackText = typeof keyOrText === "string" ? keyOrText : "",
+      allowTts = window.SharedAudio ? window.SharedAudio.allowTts : false,
+    } = options;
 
-    const candidates = (Array.isArray(mp3Candidates) ? mp3Candidates : [])
-      .filter(Boolean)
-      .map((src) => resolveUrl(src, depth));
+    stopCurrent();
+    const resolvedGrade = parseGrade(grade);
+    await loadManifest(null, resolvedGrade);
 
-    for (const src of candidates) {
-      if (token !== currentToken) return "cancelled";
-      const ok = await playHtmlAudio(src, token);
-      if (ok) return "mp3";
+    const mp3Url = resolveMp3Url(keyOrText, unit, resolvedGrade);
+    if (mp3Url) {
+      const played = await new Promise((resolve) => {
+        const audio = new Audio(mp3Url);
+        audio.volume = 0.8;
+        activeAudio = audio;
+        audio.onended = () => {
+          if (activeAudio === audio) activeAudio = null;
+          resolve(true);
+        };
+        audio.onerror = () => {
+          if (activeAudio === audio) activeAudio = null;
+          resolve(false);
+        };
+        audio.play().catch(() => {
+          if (activeAudio === audio) activeAudio = null;
+          resolve(false);
+        });
+      });
+      if (played) return true;
     }
 
-    if (text && options.allowTts !== false && token === currentToken) {
-      const okTts = await speakTts(text, token, options.rate ?? 0.92);
-      if (okTts) return "tts";
+    if (allowTts && fallbackText) {
+      return speakTts(fallbackText);
     }
-    return "none";
+    return false;
   }
 
-  async function playUnitAudio(unit, key, fallbackText = "", options = {}) {
-    unlock();
-    const depth = options.depth ?? detectDepth();
-    await loadManifest(depth);
-
-    const uNum = String(unit || "").replace(/^u/i, "");
-    const relFromManifest = getManifestPath(uNum, key || fallbackText);
-    const slug = slugKey(key || fallbackText);
-    const candidates = [
-      relFromManifest,
-      key ? `audio/lop5/u${uNum}/${key}.mp3` : "",
-      slug ? `audio/lop5/u${uNum}/${slug}.mp3` : "",
-      ...(Array.isArray(options.extraCandidates) ? options.extraCandidates : [])
-    ];
-
-    return speak(fallbackText || key, candidates, { ...options, depth });
+  function playUnitAudio(unit, key, text, options = {}) {
+    const target = key || text;
+    if (!target) return Promise.resolve(false);
+    return play(target, {
+      unit,
+      grade: options.grade,
+      fallbackText: text || key || "",
+      allowTts: options.allowTts,
+    }).catch(() => false);
   }
 
-  // Mở khóa audio ở cú chạm đầu tiên trên điện thoại/máy tính bảng
-  global.addEventListener("pointerdown", unlock, { once: true, passive: true });
-  global.addEventListener("touchstart", unlock, { once: true, passive: true });
+  function setMode(mode) {
+    if (mode) audioMode = String(mode);
+  }
 
-  global.SharedAudio = Object.freeze({
+  function clearCache(gradeOverride) {
+    if (gradeOverride !== undefined && gradeOverride !== null && gradeOverride !== "") {
+      const grade = parseGrade(gradeOverride);
+      delete manifestDataByGrade[grade];
+      try {
+        window.localStorage.removeItem(getCacheKey(grade));
+      } catch (_) {}
+      return;
+    }
+
+    for (const k of Object.keys(manifestDataByGrade)) {
+      delete manifestDataByGrade[k];
+    }
+    try {
+      const toRemove = [];
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const key = window.localStorage.key(i);
+        if (key && key.startsWith(CACHE_PREFIX)) {
+          toRemove.push(key);
+        }
+      }
+      for (const key of toRemove) {
+        window.localStorage.removeItem(key);
+      }
+    } catch (_) {}
+  }
+
+  const initialGrade = parseGrade();
+  loadManifest(null, initialGrade).catch(() => {});
+
+  window.SharedAudio = {
+    grade: initialGrade,
+    cacheKey: getCacheKey(initialGrade),
+    ttsEnabled: false,
+    allowTts: false,
+    getMode: () => audioMode,
+    setMode,
     loadManifest,
-    resolveUrl,
-    unlock,
-    stop,
-    speak,
-    playUnitAudio
-  });
-})(window);
+    resolveMp3Url,
+    play,
+    playUnitAudio,
+    stop: stopCurrent,
+    clearCache,
+  };
+
+  window.playSmartAudio = function (textOrKey, opts) {
+    const options =
+      opts && typeof opts === "object" ? Object.assign({}, opts) : {};
+    if (options.allowTts === undefined) {
+      options.allowTts = true;
+    }
+    return window.SharedAudio.play(textOrKey, options).catch(() => false);
+  };
+})();

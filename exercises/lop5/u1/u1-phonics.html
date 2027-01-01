@@ -171,17 +171,45 @@
       window.speechSynthesis.cancel();
     }
 
+    function extractTarget(btn) {
+      const card = btn.closest(".vocab-card, .card, .item, [data-word], [data-audio-key]") || document;
+      const unit = Number(btn.dataset.unit || card.dataset?.unit || defaultUnit);
+      const key =
+        btn.dataset.audioKey ||
+        btn.dataset.word ||
+        card.dataset?.audioKey ||
+        card.dataset?.word ||
+        "";
+      const text =
+        btn.dataset.text ||
+        card.dataset?.text ||
+        card.querySelector(".word, .term, .en, h3, h4, strong")?.textContent?.trim() ||
+        "";
+      return { unit, key, text };
+    }
+
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
+      const btn = e.target.closest(
+        "[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn, button, [role='button']"
+      );
       if (!btn) return;
+      const label = (
+        (btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.getAttribute("title") || "")
+      ).toLowerCase();
+      const isExplicitAudio = btn.matches("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
+      const isLabelAudio = /nghe|speak|audio|pronounce|loa|sound/.test(label) && !/âm thanh:\s*(bật|tắt)/.test(label);
+      if (!isExplicitAudio && !isLabelAudio) return;
+
       if (window.speechSynthesis) {
         window.speechSynthesis.cancel();
       }
-      const unit = Number(btn.dataset.unit || defaultUnit);
-      const key = btn.dataset.audioKey || btn.dataset.word || "";
-      const text = btn.dataset.text || btn.textContent.trim();
-      window.SharedAudio.playUnitAudio(unit, key, text);
-    });
+
+      const { unit, key, text } = extractTarget(btn);
+      if (!key && !text) return;
+      if (typeof window.SharedAudio.playUnitAudio === "function") {
+        window.SharedAudio.playUnitAudio(unit, key, text);
+      }
+    }, true);
   })();
 </script>
 <!-- SHARED_AUDIO_END -->

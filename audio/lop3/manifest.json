@@ -1,0 +1,186 @@
+{
+  "u1": {
+    "hello": "audio/lop3/u1/hello.mp3",
+    "fine": "audio/lop3/u1/fine.mp3",
+    "thank_you": "audio/lop3/u1/thank_you.mp3",
+    "goodbye": "audio/lop3/u1/goodbye.mp3",
+    "class": "audio/lop3/u1/class.mp3",
+    "teacher": "audio/lop3/u1/teacher.mp3"
+  },
+  "u2": {
+    "name": "audio/lop3/u2/name.mp3",
+    "spell": "audio/lop3/u2/spell.mp3",
+    "age": "audio/lop3/u2/age.mp3",
+    "years_old": "audio/lop3/u2/years_old.mp3",
+    "friend": "audio/lop3/u2/friend.mp3",
+    "introduce": "audio/lop3/u2/introduce.mp3"
+  },
+  "u3": {
+    "school": "audio/lop3/u3/school.mp3",
+    "primary": "audio/lop3/u3/primary.mp3",
+    "grade": "audio/lop3/u3/grade.mp3",
+    "classmate": "audio/lop3/u3/classmate.mp3",
+    "study": "audio/lop3/u3/study.mp3",
+    "learn": "audio/lop3/u3/learn.mp3"
+  },
+  "u4": {
+    "hobby": "audio/lop3/u4/hobby.mp3",
+    "painting": "audio/lop3/u4/painting.mp3",
+    "reading": "audio/lop3/u4/reading.mp3",
+    "swimming": "audio/lop3/u4/swimming.mp3",
+    "singing": "audio/lop3/u4/singing.mp3",
+    "dancing": "audio/lop3/u4/dancing.mp3"
+  },
+  "u5": {
+    "country": "audio/lop3/u5/country.mp3",
+    "vietnam": "audio/lop3/u5/vietnam.mp3",
+    "england": "audio/lop3/u5/england.mp3",
+    "america": "audio/lop3/u5/america.mp3",
+    "australia": "audio/lop3/u5/australia.mp3",
+    "nationality": "audio/lop3/u5/nationality.mp3"
+  },
+  "u6": {
+    "bedroom": "audio/lop3/u6/bedroom.mp3",
+    "bathroom": "audio/lop3/u6/bathroom.mp3",
+    "kitchen": "audio/lop3/u6/kitchen.mp3",
+    "garden": "audio/lop3/u6/garden.mp3",
+    "address": "audio/lop3/u6/address.mp3",
+    "street": "audio/lop3/u6/street.mp3"
+  },
+  "u7": {
+    "time": "audio/lop3/u7/time.mp3",
+    "o_clock": "audio/lop3/u7/o_clock.mp3",
+    "get_up": "audio/lop3/u7/get_up.mp3",
+    "breakfast": "audio/lop3/u7/breakfast.mp3",
+    "lunch": "audio/lop3/u7/lunch.mp3",
+    "dinner": "audio/lop3/u7/dinner.mp3"
+  },
+  "u8": {
+    "subject": "audio/lop3/u8/subject.mp3",
+    "maths": "audio/lop3/u8/maths.mp3",
+    "english": "audio/lop3/u8/english.mp3",
+    "art": "audio/lop3/u8/art.mp3",
+    "music": "audio/lop3/u8/music.mp3",
+    "pe": "audio/lop3/u8/pe.mp3"
+  },
+  "u9": {
+    "monday": "audio/lop3/u9/monday.mp3",
+    "tuesday": "audio/lop3/u9/tuesday.mp3",
+    "wednesday": "audio/lop3/u9/wednesday.mp3",
+    "thursday": "audio/lop3/u9/thursday.mp3",
+    "friday": "audio/lop3/u9/friday.mp3",
+    "weekend": "audio/lop3/u9/weekend.mp3"
+  },
+  "u10": {
+    "birthday": "audio/lop3/u10/birthday.mp3",
+    "january": "audio/lop3/u10/january.mp3",
+    "may": "audio/lop3/u10/may.mp3",
+    "september": "audio/lop3/u10/september.mp3",
+    "december": "audio/lop3/u10/december.mp3",
+    "present": "audio/lop3/u10/present.mp3"
+  },
+  "u11": {
+    "family": "audio/lop3/u11/family.mp3",
+    "parents": "audio/lop3/u11/parents.mp3",
+    "grandparents": "audio/lop3/u11/grandparents.mp3",
+    "cook": "audio/lop3/u11/cook.mp3",
+    "clean": "audio/lop3/u11/clean.mp3",
+    "help": "audio/lop3/u11/help.mp3"
+  },
+  "u12": {
+    "job": "audio/lop3/u12/job.mp3",
+    "doctor": "audio/lop3/u12/doctor.mp3",
+    "farmer": "audio/lop3/u12/farmer.mp3",
+    "policeman": "audio/lop3/u12/policeman.mp3",
+    "worker": "audio/lop3/u12/worker.mp3",
+    "office": "audio/lop3/u12/office.mp3"
+  },
+  "u13": {
+    "animal": "audio/lop3/u13/animal.mp3",
+    "lion": "audio/lop3/u13/lion.mp3",
+    "tiger": "audio/lop3/u13/tiger.mp3",
+    "elephant": "audio/lop3/u13/elephant.mp3",
+    "monkey": "audio/lop3/u13/monkey.mp3",
+    "zebra": "audio/lop3/u13/zebra.mp3"
+  },
+  "u14": {
+    "toy": "audio/lop3/u14/toy.mp3",
+    "doll": "audio/lop3/u14/doll.mp3",
+    "robot": "audio/lop3/u14/robot.mp3",
+    "puzzle": "audio/lop3/u14/puzzle.mp3",
+    "teddy_bear": "audio/lop3/u14/teddy_bear.mp3",
+    "kite": "audio/lop3/u14/kite.mp3"
+  },
+  "u15": {
+    "clothes": "audio/lop3/u15/clothes.mp3",
+    "t_shirt": "audio/lop3/u15/t_shirt.mp3",
+    "skirt": "audio/lop3/u15/skirt.mp3",
+    "trousers": "audio/lop3/u15/trousers.mp3",
+    "shoes": "audio/lop3/u15/shoes.mp3",
+    "hat": "audio/lop3/u15/hat.mp3"
+  },
+  "u16": {
+    "weather": "audio/lop3/u16/weather.mp3",
+    "sunny": "audio/lop3/u16/sunny.mp3",
+    "rainy": "audio/lop3/u16/rainy.mp3",
+    "windy": "audio/lop3/u16/windy.mp3",
+    "cloudy": "audio/lop3/u16/cloudy.mp3",
+    "hot": "audio/lop3/u16/hot.mp3"
+  },
+  "u17": {
+    "food": "audio/lop3/u17/food.mp3",
+    "chicken": "audio/lop3/u17/chicken.mp3",
+    "noodles": "audio/lop3/u17/noodles.mp3",
+    "fish": "audio/lop3/u17/fish.mp3",
+    "apple": "audio/lop3/u17/apple.mp3",
+    "orange": "audio/lop3/u17/orange.mp3"
+  },
+  "u18": {
+    "drink": "audio/lop3/u18/drink.mp3",
+    "milk": "audio/lop3/u18/milk.mp3",
+    "juice": "audio/lop3/u18/juice.mp3",
+    "water": "audio/lop3/u18/water.mp3",
+    "lemonade": "audio/lop3/u18/lemonade.mp3",
+    "tea": "audio/lop3/u18/tea.mp3"
+  },
+  "u19": {
+    "activity": "audio/lop3/u19/activity.mp3",
+    "playing": "audio/lop3/u19/playing.mp3",
+    "reading": "audio/lop3/u19/reading.mp3",
+    "watching_tv": "audio/lop3/u19/watching_tv.mp3",
+    "listening": "audio/lop3/u19/listening.mp3",
+    "doing": "audio/lop3/u19/doing.mp3"
+  },
+  "u20": {
+    "holiday": "audio/lop3/u20/holiday.mp3",
+    "beach": "audio/lop3/u20/beach.mp3",
+    "zoo": "audio/lop3/u20/zoo.mp3",
+    "museum": "audio/lop3/u20/museum.mp3",
+    "trip": "audio/lop3/u20/trip.mp3",
+    "enjoy": "audio/lop3/u20/enjoy.mp3"
+  },
+  "review1": {
+    "nice_to_meet_you": "audio/lop3/review1/nice_to_meet_you.mp3",
+    "my_hobby_is_painting": "audio/lop3/review1/my_hobby_is_painting.mp3",
+    "i_m_from_vietnam": "audio/lop3/review1/i_m_from_vietnam.mp3",
+    "what_s_your_address": "audio/lop3/review1/what_s_your_address.mp3"
+  },
+  "review2": {
+    "what_time_is_it": "audio/lop3/review2/what_time_is_it.mp3",
+    "i_have_english_on_tuesday": "audio/lop3/review2/i_have_english_on_tuesday.mp3",
+    "my_birthday_is_in_may": "audio/lop3/review2/my_birthday_is_in_may.mp3",
+    "my_dad_is_a_doctor": "audio/lop3/review2/my_dad_is_a_doctor.mp3"
+  },
+  "review3": {
+    "i_like_elephants": "audio/lop3/review3/i_like_elephants.mp3",
+    "this_is_my_t_shirt": "audio/lop3/review3/this_is_my_t_shirt.mp3",
+    "what_s_the_weather_like": "audio/lop3/review3/what_s_the_weather_like.mp3",
+    "i_d_like_some_chicken": "audio/lop3/review3/i_d_like_some_chicken.mp3"
+  },
+  "review4": {
+    "he_s_reading_a_book": "audio/lop3/review4/he_s_reading_a_book.mp3",
+    "we_went_to_the_beach": "audio/lop3/review4/we_went_to_the_beach.mp3",
+    "have_a_nice_holiday": "audio/lop3/review4/have_a_nice_holiday.mp3",
+    "great_job": "audio/lop3/review4/great_job.mp3"
+  }
+}

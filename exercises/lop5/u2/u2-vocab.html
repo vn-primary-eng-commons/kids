@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -126,42 +126,69 @@
     <main class="stage" id="stage"></main>
   </div>
   <!-- SHARED_AUDIO_START -->
-  <script src="../../../js/core/game-bridge.js"></script>
-  <script src="../../../js/core/shared-audio.js"></script>
-  <script>
-    (function () {
-      const m = window.location.pathname.match(/\/u(\d+)\//i);
-      const defaultUnit = m ? Number(m[1]) : 2;
-      if (window.SharedAudio) {
-        window.SharedAudio.ttsEnabled = true;
-        window.SharedAudio.allowTts = true;
-        if (typeof window.SharedAudio.loadManifest === "function") {
-          try { window.SharedAudio.loadManifest(defaultUnit); } catch (_) {}
-        }
+<script src="../../../js/core/game-bridge.js"></script>
+<script src="../../../js/core/shared-audio.js"></script>
+<script>
+  (function () {
+    if (!window.SharedAudio) return;
+    const m = window.location.pathname.match(/\/u(\d+)\//i);
+    const defaultUnit = m ? Number(m[1]) : 1;
+
+    window.SharedAudio.ttsEnabled = false;
+    window.SharedAudio.allowTts = false;
+    if (typeof window.SharedAudio.setMode === "function") {
+      window.SharedAudio.setMode("mp3");
+    }
+    if (typeof window.SharedAudio.loadManifest === "function") {
+      window.SharedAudio.loadManifest(3);
+    }
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+
+    function extractTarget(btn) {
+      const card = btn.closest(".vocab-card, .card, .item, [data-word], [data-audio-key]") || document;
+      const unit = Number(btn.dataset.unit || card.dataset?.unit || defaultUnit);
+      const key =
+        btn.dataset.audioKey ||
+        btn.dataset.word ||
+        card.dataset?.audioKey ||
+        card.dataset?.word ||
+        "";
+      const text =
+        btn.dataset.text ||
+        card.dataset?.text ||
+        card.querySelector(".word, .term, .en, h3, h4, strong")?.textContent?.trim() ||
+        "";
+      return { unit, key, text };
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(
+        "[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn, button, [role='button']"
+      );
+      if (!btn) return;
+      const label = (
+        (btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.getAttribute("title") || "")
+      ).toLowerCase();
+      const isExplicitAudio = btn.matches("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
+      const isLabelAudio = /nghe|speak|audio|pronounce|loa|sound/.test(label) && !/âm thanh:\s*(bật|tắt)/.test(label);
+      if (!isExplicitAudio && !isLabelAudio) return;
+
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
       }
-      window.playSmartAudio = function (text, key = "") {
-        const cleanText = String(text || "").replace(/[’‘`´]/g, "'").trim();
-        if (!cleanText) return;
-        try {
-          if (window.SharedAudio && typeof window.SharedAudio.playUnitAudio === "function") {
-            const hasMp3 = window.SharedAudio.hasAudio ? window.SharedAudio.hasAudio(defaultUnit, key || cleanText) : false;
-            if (hasMp3) { window.SharedAudio.playUnitAudio(defaultUnit, key || cleanText, cleanText); return; }
-          }
-        } catch (_) {}
-        if ("speechSynthesis" in window) {
-          try {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(cleanText);
-            u.lang = "en-US";
-            u.rate = 0.94;
-            window.speechSynthesis.speak(u);
-          } catch (_) {}
-        }
-      };
-    })();
-  </script>
-  <!-- SHARED_AUDIO_END -->
-  <script>
+
+      const { unit, key, text } = extractTarget(btn);
+      if (!key && !text) return;
+      if (typeof window.SharedAudio.playUnitAudio === "function") {
+        window.SharedAudio.playUnitAudio(unit, key, text);
+      }
+    }, true);
+  })();
+</script>
+<!-- SHARED_AUDIO_END -->
+<script>
     (function () {
       "use strict";
       const U2_VOCAB = [

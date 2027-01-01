@@ -273,12 +273,48 @@
 <script>
   (function () {
     if (!window.SharedAudio) return;
-    const m = window.location.pathname.match(/\/u(\d+)\//i);
-    const defaultUnit = m ? Number(m[1]) : 1;
+    const defaultGrade = "lop4";
+    const pathMatch = window.location.pathname.match(/\/u(\d+)\//i);
+    const revMatch = window.location.pathname.match(/review([1-4])\.html$/i);
+    const defaultUnit = pathMatch
+      ? Number(pathMatch[1])
+      : (revMatch ? `review${revMatch[1]}` : 1);
+
     window.SharedAudio.ttsEnabled = false;
-    window.SharedAudio.allowTts = false;
-    if (typeof window.SharedAudio.setMode === "function") window.SharedAudio.setMode("mp3");
-    if (typeof window.SharedAudio.loadManifest === "function") window.SharedAudio.loadManifest(defaultUnit);
+    window.SharedAudio.allowTts = true;
+    if (typeof window.SharedAudio.setMode === "function") {
+      window.SharedAudio.setMode("mp3");
+    }
+    if (typeof window.SharedAudio.loadManifest === "function") {
+      try {
+        window.SharedAudio.loadManifest(defaultUnit, defaultGrade);
+      } catch (_) {
+        try { window.SharedAudio.loadManifest(defaultUnit); } catch (__) {}
+      }
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-audio-key], [data-word], .btn-speak, .speak-btn, .audio-btn");
+      if (!btn) return;
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      const rawUnit = btn.dataset.unit;
+      const unit = rawUnit
+        ? (/^\d+$/.test(rawUnit) ? Number(rawUnit) : rawUnit)
+        : defaultUnit;
+      const key = btn.dataset.audioKey || btn.dataset.word || "";
+      const text = btn.dataset.text || btn.textContent.trim();
+      if (typeof window.SharedAudio.playUnitAudio === "function") {
+        window.SharedAudio.playUnitAudio(unit, key, text, {
+          grade: defaultGrade,
+          allowTts: true
+        });
+      }
+    });
   })();
 </script>
 <!-- SHARED_AUDIO_END -->
